@@ -1,0 +1,79 @@
+name: 提交群聊 / Submit a group chat
+description: 提交某个城市集会或悼念活动的群聊（审核通过后才会显示在网站上）
+title: "[群聊] "
+labels: ["群聊待审核"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢帮忙！所有群聊都会人工审核，只收录主办方或社区公开发布的群。
+        **请不要提交**：要求付款或转账的群、索要证件或住址的群、来路不明的群。
+  - type: input
+    id: city
+    attributes:
+      label: 城市 / 地区
+      placeholder: 例如：波士顿
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: 群聊类型
+      options:
+        - 微信群（二维码）
+        - WhatsApp
+        - Telegram
+        - Discord
+        - LINE
+        - Signal
+        - 主办方联系方式（邮箱 / 官网 / 社媒）
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: 群名称
+      placeholder: 例如：波士顿 12/12 悼念集会群
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: 邀请链接（微信群可以不填）
+      placeholder: https://chat.whatsapp.com/...
+  - type: textarea
+    id: qr
+    attributes:
+      label: 微信群二维码图片
+      description: 把二维码图片拖进这个框里上传。微信群码 7 天过期，请写上生成日期。
+  - type: input
+    id: expires
+    attributes:
+      label: 二维码过期日期（微信群必填）
+      placeholder: 2026-12-16
+  - type: input
+    id: organizer
+    attributes:
+      label: 谁建的群 / 主办方
+      placeholder: 例如：大波士顿华人协会
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 公开出处
+      description: 这个群是在哪里公开发布的？（活动海报、主办方官网或社媒帖子链接、新闻报道）
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 备注
+      placeholder: 例如：进群请备注城市
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 这个群是公开发布的，群主同意被分享，不涉及收费。
+          required: true
