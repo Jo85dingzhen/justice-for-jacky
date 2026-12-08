@@ -35,7 +35,7 @@ const EVENTS=[
  {cid:'atlanta',iso:'2026-12-12',date:'12/12（六）',time:'14:00–16:00 ET',city:'亚特兰大（Doraville）',venue:'Asian Square，5150 Buford Hwy, Doraville, GA 30340',org:'亚特兰大华人社团联合',what:'烛光悼念，“不要仇恨、不要暴力”，要求依法严惩、保障公共安全。',st:'ok',en:{date:'12/12 (Sat)',time:'2–4 PM ET',city:'Atlanta (Doraville)',venue:'Asian Square, 5150 Buford Hwy, Doraville, GA 30340',org:'Coalition of Atlanta Chinese associations',what:'Candlelight vigil: "No hate, no violence." Calls for severe punishment under the law and for public safety.'},s:[['亚特兰大华人生活','https://atlanta.americachineselife.com/']]},
  {cid:'seattle',iso:'2026-12-12',date:'12/12（六）',time:'11:00–12:00 PT',city:'西雅图地区 贝尔维尤 Bellevue',venue:'Bellevue Downtown Park',org:'友和 United Hub、UCA 华盛顿州分会及大西雅图华人团体',what:'和平悼念集会，对公众开放。',st:'ok',en:{date:'12/12 (Sat)',time:'11 AM–12 PM PT',city:'Bellevue (Seattle area)',org:'United Hub, UCA Washington chapter and Greater Seattle Chinese groups',what:'Peaceful memorial rally, open to the public.'},s:[['西雅图华人电台',CRS]]},
  {cid:'sf',iso:'2026-12-12',date:'12/12（六）',time:'未公布',city:'旧金山',venue:'中华总会馆，843 Stockton St（华埠）',org:'中华总会馆 CCBA，退休法官 Julie Tang 主持',what:'集会，会馆呼吁大家踊跃参加。',st:'part',en:{date:'12/12 (Sat)',time:'TBA',city:'San Francisco',venue:'Chinese Consolidated Benevolent Association, 843 Stockton St (Chinatown)',org:'Chinese Consolidated Benevolent Association (CCBA), hosted by retired judge Julie Tang',what:'Rally; the CCBA is urging people to turn out.'},s:[['GSM','https://gsmglobalnews.com/article/d20261207-sfliangrally1.html']]},
- {cid:'pittsburgh',iso:'2026-12-12',date:'12/12（六）',time:'未公布',city:'匹兹堡',venue:'未公布',org:'未公布',what:'只出现在世界日报的响应城市名单里。英文和中文本地媒体都没找到时间地点。',st:'part',en:{date:'12/12 (Sat)',time:'TBA',city:'Pittsburgh',venue:'TBA',org:'TBA',what:'Appears only on World Journal\'s list of participating cities. No time or place found in English- or Chinese-language local media.'},s:[['世界日报',WJ]]},
+ {cid:'pittsburgh',iso:'2026-12-12',date:'12/12（六）',time:'15:30–18:00 ET',city:'匹兹堡',venue:'City-County Building，Grant Street 门廊（414 Grant St, Pittsburgh, PA 15219）',org:'Pittsburgh Chinese Restaurant Association（PCRA）、Pittsburgh Chinese Cultural Center（PCCC）及其他本地社区团体',what:'和平集会和烛光守夜（Community Rally and Candlelight Vigil for Justice and Safety），谴责暴力、要求公正、呼吁社区安全。主办方预计 300–500 人。',issue:'集会许可已经申请，邀请函写明尚待批准。目前只见到主办方邀请函在 Instagram 快拍里流传的截图（12/08），还没找到主办方公开发布的公告，出发前请再确认。',st:'unv',en:{date:'12/12 (Sat)',time:'3:30–6 PM ET',city:'Pittsburgh',venue:'City-County Building, Grant Street Portico (414 Grant St, Pittsburgh, PA 15219)',org:'Pittsburgh Chinese Restaurant Association (PCRA), Pittsburgh Chinese Cultural Center (PCCC) and other local community groups',what:'Community Rally and Candlelight Vigil for Justice and Safety: condemning violence, calling for justice and community safety. Organizers expect 300–500 people.',issue:'A demonstration permit has been applied for; the invitation says it is still pending. So far this is only a screenshot of the organizers\' invitation letter shared in an Instagram story (12/08); no public announcement from the organizers yet. Check again before you go.'},s:[['主办方邀请函截图（Instagram 快拍，12/08）',''],['世界日报',WJ]]},
  ...[['brooklyn','纽约市（UCA 场次，可能就是上面布鲁克林那场）'],['nj','新泽西（州级）'],['philly','费城'],['dc','华盛顿特区'],['nc','北卡罗来纳'],['miami','迈阿密'],['houston','休斯顿','德州民主党也计划在休斯顿、达拉斯、奥斯汀办声援游行','https://www.chron.com/news/article/nyc-subway-attack-jacky-liang-texas-22570864.php'],['dallas','达拉斯','当地只见“12/12 点一支蜡烛”的呼吁','https://dallas.americachineselife.com/'],['austin','奥斯汀'],['slc','盐湖城'],['portland','俄勒冈 波特兰'],['la','洛杉矶'],['sd','圣地亚哥'],['sv','硅谷'],['iowa','爱荷华城']].map(([k,c,w,u])=>({iso:'2026-12-12',date:'12/12（六）',cid:k,time:'未公布',city:c,venue:'',org:'UCA 号召的响应城市',what:w||'只公布了城市。',st:'part',en:{date:'12/12 (Sat)',time:'TBA',city:UCA_EN[k][0],venue:'',org:'City responding to the UCA call',what:UCA_EN[k][1]||'Only the city has been announced.'},s:[['GSM',GSM],['世界日报',WJ]].concat(u?[['补充',u]]:[])})),
  {cid:'brooklyn',iso:'2026-12-14',date:'12/14（一）',time:'未公布',city:'纽约 布鲁克林',venue:'Kings County 最高法院（青少年庭 Part YP1）',org:'—',what:'17 岁嫌犯就谋杀罪名提审。这不是集会，但 12/07 家庭法院开庭时有人自发到庭外聚集，这天可能也会。',issue:'出庭日期各报道不一',st:'part',en:{date:'12/14 (Mon)',time:'TBA',city:'Brooklyn, New York',venue:'Kings County Supreme Court (youth part, Part YP1)',what:'The 17-year-old is arraigned on the murder charge. This is not a rally, but people gathered outside on their own at the 12/07 Family Court hearing, and may do so again.',issue:'Reports differ on the court date'},s:[['Particle','https://particle.news/story/17-year-old-indicted-as-13-year-old-stays-in-family-court-in-jacky-liang-subway-killing']]}
 ];
@@ -147,7 +147,7 @@ const PEOPLE=[
 PEOPLE.splice(8,0,{who:'周杰伦',g:'娱乐',pf:'社交媒体',date:'12 月上旬',what:'转发 GoFundMe 筹款页。',st:'ok',en:{who:'Jay Chou',g:'Entertainment',pf:'Social media',date:'Early Dec.',what:'Shared the GoFundMe fundraising page.'},s:[['自由时报','https://ent.ltn.com.tw/article/breakingnews/5666679']]});
 const GAPS=[
  'UCA 没有公布官方城市清单：ucausa.org 的活动页还写着“正在建设”。各家媒体说 17 城或约 20 城，名单也不完全一样。',
- '匹兹堡：只出现在世界日报的名单里，没有时间地点和主办方。可以发邮件问 UCA（info@ucausa.org）。网上查到的电话有两个说法（304-216-3261 来自 2022 年资料；上一版汇总写的是 304-362-9935），打之前先在官网核对。',
+ '匹兹堡：网上流传的主办方邀请函写 12/12 15:30–18:00 在 City-County Building（414 Grant St）集会和烛光守夜，主办为 PCRA 和 PCCC，集会许可尚待批准。只有 Instagram 快拍里的截图，还没找到主办方公开发布的公告。',
  '多伦多：上一版汇总提到有一场活动，这次在中英文搜索里都没找到来源，暂不列入。',
  '美国以外：截至 12/08 没找到任何线下集会，包括加拿大、英国、澳洲和中国。12/12 前后可能会有新消息。',
  'Facebook、Instagram、微信公众号、小红书的原帖这次没能直接打开，各地场次很可能先发在这些地方。现有条目都靠新闻报道佐证。',
@@ -160,7 +160,7 @@ const GAPS=[
 ];
 const GAPS_EN=[
  'UCA has not published an official list of cities: the events page on ucausa.org still says "under construction." Media reports say 17 cities or about 20, and their lists don\'t fully match.',
- 'Pittsburgh: appears only on World Journal\'s list, with no time, place or organizer. You can email UCA (info@ucausa.org). Two phone numbers turn up online (304-216-3261 from 2022 material; the previous version of this roundup listed 304-362-9935); check the official website before calling.',
+ 'Pittsburgh: an organizers\' invitation letter shared online gives a rally and candlelight vigil on 12/12, 3:30–6 PM, at the City-County Building (414 Grant St), organized by PCRA and PCCC, with the permit still pending. It has only been seen as a screenshot in an Instagram story; no public announcement from the organizers yet.',
  'Toronto: the previous roundup mentioned an event, but no source turned up this time in either Chinese or English searches, so it is not listed for now.',
  'Outside the US: as of 12/08, no in-person rallies have been found, including in Canada, the UK, Australia and China. There may be news around 12/12.',
  'Original posts on Facebook, Instagram, WeChat official accounts and Xiaohongshu could not be opened directly this time, and many local events were likely announced there first. All current entries are backed by news reports.',
@@ -209,8 +209,6 @@ const CITIES=[
  {id:'la',name:'洛杉矶',en:'Los Angeles',ll:[-118.24,34.05],off:-8},
  {id:'sd',name:'圣地亚哥',en:'San Diego',ll:[-117.16,32.72],off:-8}
 ];
-/* GitHub 仓库（“提交群聊”“更正信息”按钮用），格式 用户名/仓库名 */
-const REPO='Jo85dingzhen/justice-for-jacky';
 /* 美国以外的地点（没有线下活动，只有声援、网上反应或筹款）。WORLD 里的条目用 pid 指向这里；在美国的侨团条目用 cid 指向 CITIES */
 const PLACES=[
  {id:'enping',name:'广东江门 · 恩平（家乡）',en:'Enping, Guangdong, China',ll:[112.31,22.18]},
@@ -220,5 +218,5 @@ const PLACES=[
  {id:'ve',name:'委内瑞拉',en:'Venezuela',ll:[-66.9,10.49]},
  {id:'pr',name:'波多黎各',en:'Puerto Rico',ll:[-66.1,18.47]}
 ];
-window.SITE={PLACES,UPDATED,CASE,EVENTS,WORLD,OFFICIAL,FUND,DONORS,PETITIONS,PEOPLE,GAPS,GAPS_EN,JOIN,LEDE,LEDE_EN,FIGS,FIGS_EN,CITIES,REPO,GFM};
+window.SITE={PLACES,UPDATED,CASE,EVENTS,WORLD,OFFICIAL,FUND,DONORS,PETITIONS,PEOPLE,GAPS,GAPS_EN,JOIN,LEDE,LEDE_EN,FIGS,FIGS_EN,CITIES,GFM};
 })();

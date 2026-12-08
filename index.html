@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>还梁杰财公道</title>
-<meta name="claude:search" content="为纽约地铁遇袭身亡的华人厨师梁杰财（Jacky Liang）整理的全球动员信息网站，可切换中英文。版式像一份中文社区报纸：白纸黑字、细线分栏，首屏是一个可拖动的地球，每个集会地点点着一支蜡烛，旁边是各地集会一览。点开城市能看到时间、地点、主办方、导航、加入日历和审核过的群聊，也能提交本地群聊。下方有案情时间线、全部活动表、海外声援、官方表态、筹款、请愿和公众人物发声。">
+<meta name="claude:search" content="为纽约地铁遇袭身亡的华人厨师梁杰财（Jacky Liang）整理的全球动员信息网站，可切换中英文。版式像一份中文社区报纸：白纸黑字、细线分栏，首屏是一个可拖动的地球，每个集会地点点着一支蜡烛，旁边是各地集会一览。点开城市能看到时间、地点、主办方、导航、加入日历和审核过的群聊，也能发邮件补充群聊或更正信息。下方有案情时间线、全部活动表、海外声援、官方表态、筹款、请愿和公众人物发声。">
 <meta name="description" content="梁杰财（Jacky Liang）案全球动员信息：12/12 各城市悼念集会时间地点、群聊、筹款、请愿与各方表态，每条附来源。Worldwide mobilization for Jie Cai 'Jacky' Liang.">
 <meta property="og:title" content="还梁杰财公道 · Justice for Jacky Liang">
 <meta property="og:description" content="12/12 全国 Jacky Liang 日：各城市集会时间地点、群聊、筹款与请愿汇总。Dec 12 National Jacky Liang Day: rallies, group chats, fundraising and petitions.">
@@ -141,7 +141,7 @@ td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-n
 .tag{font-size:13px;font-weight:700;white-space:nowrap}
 .ok{color:var(--ok)}.part{color:var(--part)}.unv{color:var(--unv)}.none{color:var(--mute)}
 .soon{color:var(--flame);font-size:13px;font-weight:700;white-space:nowrap}
-.src a{font-size:13px;color:var(--mute);margin-right:8px;white-space:nowrap}
+.src a,.src i{font-size:13px;color:var(--mute);margin-right:8px;white-space:nowrap}.src i{font-style:normal;white-space:normal}
 .uc{font-size:13px;color:var(--mute);white-space:nowrap}
 .empty{color:var(--mute);padding:14px 0}
 .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
@@ -330,24 +330,25 @@ const D={
  'pe.h':['公众人物发声','What public figures said'],'pe.i':['明星、运动员、网红、商界人士和政界人士在社交媒体或采访中的公开表态。内容是转述，不是原话。','Public statements by entertainers, athletes, influencers, business people and politicians. Paraphrased, not quoted.'],
  'g.ent':['娱乐','Entertainment'],'g.sp':['体育','Sports'],'g.inf':['网红 / 媒体','Influencers & media'],'g.biz':['商界','Business'],'g.pol':['政界','Politics'],'pe.empty':['这个类别暂时没有收录。','Nothing in this category yet.'],
  'gap.h':['还没查清的事','Still unclear'],'join.h':['想参与，可以这样做','How you can help'],
- 'ft.h':['提交群聊或更正信息','Submit a group chat or a correction'],'ft.p1':['群聊和活动信息都由志愿者人工审核后才上架。提交需要一个免费的 GitHub 账号。','Volunteers review every group chat and event before it goes up. Submitting needs a free GitHub account.'],'ft.p2':['本页只汇总公开报道和主办方公告，每条都附来源。标“未证实”的内容不要当成事实转发。数字随时在变，以来源页面为准。','This page only collects public reporting and organizer announcements, each with a source. Do not share “unverified” items as fact. Numbers change; the source page is final.'],'ft.top':['回到顶部','Back to top'],
+ 'ft.h':['群聊和更正信息，请发邮件','Group chats and corrections: send an email'],'ft.p1':['知道当地主办方公开的群聊，或者发现哪里写错了、漏了，请发邮件到下面的地址，写明城市、要改的内容和来源链接（主办方帖子、新闻等）。核实之后才会更新到页面上。','Know a group chat the organizers posted publicly, or spotted something wrong or missing? Email the address below with the city, what should change and a source link (organizer post, news story). Nothing goes up until it has been checked.'],'ft.p2':['本页只汇总公开报道和主办方公告，每条都附来源。标“未证实”的内容不要当成事实转发。数字随时在变，以来源页面为准。','This page only collects public reporting and organizer announcements, each with a source. Do not share “unverified” items as fact. Numbers change; the source page is final.'],'ft.top':['回到顶部','Back to top'],
  close:['关闭','Close'],
  upd:['信息截至 {d}（美东），每天更新','Updated {d} (US Eastern), daily'],
  cdn:['<b>12 月 12 日（星期六）全国 Jacky Liang 日</b>还有 {n} 天。各地集会时间地点见下方一览。','<b>Saturday, Dec 12: National Jacky Liang Day</b>{n} days to go. See the listing below for each city.'],
  cd0:['<b>今天是全国 Jacky Liang 日</b>各地集会时间地点见下方一览。出发前再确认一次。','<b>Today is National Jacky Liang Day</b>See the listing below and double-check before you go.'],
  cdp:['<b>12 月 12 日全国 Jacky Liang 日已举行</b>各地到场情况和后续进展见下方。','<b>National Jacky Liang Day was held on Dec 12</b>Turnout and follow-ups are below.'],
  pname:['梁杰财','Jie Cai "Jacky" Liang'],pname2:['Jie Cai "Jacky" Liang','梁杰财'],credit:['照片：网络流传的悼念图','Photo: memorial image shared online'],
- 'dir.h':['各地集会一览','Where and when'],'dir.ok':['12 月 12 日 · 已公布时间地点','Dec 12 · time and place announced'],'dir.part':['只公布了城市 · 已举行','City announced only · already held'],'dir.pl':['美国以外','Outside the US'],
+ 'dir.h':['各地集会一览','Where and when'],'dir.ok':['12 月 12 日 · 已公布时间地点','Dec 12 · time and place announced'],'dir.part':['时间地点未确认 · 已举行','Not yet confirmed · already held'],'dir.pl':['美国以外','Outside the US'],
  tba:['待定','TBA'],held:['已举行','Held'],stmt:['侨团声明','Community statement'],noRally:['无线下集会','No rally'],cityOnly:['只公布了城市','City only'],
  back:['← 返回一览','← All locations'],
  'd.where':['地点','Where'],'d.org':['主办','Organizer'],'d.what':['内容','What'],'d.issue':['变动','Changes'],'d.st':['状态','Status'],'d.by':['发起','Started by'],
- grp:['群聊','Group chats'],noGrp:['还没有审核通过的群聊。知道当地主办方公开的群，欢迎提交。','No reviewed group chats yet. If you know one the organizers posted publicly, please submit it.'],grpWarn:['群聊都经过人工审核。凡是要求付款、转账或索要证件住址的，都是骗局，请举报。','Every group is reviewed by a person. Anything that asks for money, transfers, ID or your address is a scam. Report it.'],
- subGrp:['提交本地群聊','Submit a local group chat'],fix:['更正 / 补充活动','Add or correct an event'],copy:['复制本地链接','Copy link'],nav:['导航','Directions'],cal:['加入日历','Add to calendar'],
+ grp:['群聊','Group chats'],noGrp:['还没有收录群聊。知道当地主办方公开的群，欢迎发邮件告知。','No group chats listed yet. If you know one the organizers posted publicly, please email it.'],grpWarn:['群聊都经过人工审核。凡是要求付款、转账或索要证件住址的，都是骗局，请举报。','Every group is reviewed by a person. Anything that asks for money, transfers, ID or your address is a scam. Report it.'],
+ mailBtn:['发邮件补充 / 更正','Email an addition or correction'],copy:['复制本地链接','Copy link'],nav:['导航','Directions'],cal:['加入日历','Add to calendar'],
  gSrc:['来源：','Source: '],gAdd:[' 收录',' added'],gExp:[' 前有效','valid until '],gOld:['二维码可能已过期','QR code may have expired'],join:['加入','Join'],open:['打开','Open'],
  pf:{wechat:['微信群','WeChat group'],whatsapp:['WhatsApp','WhatsApp'],telegram:['Telegram','Telegram'],discord:['Discord','Discord'],line:['LINE','LINE'],signal:['Signal','Signal'],contact:['主办方联系方式','Organizer contact']},
  tCal:['已生成日历文件','Calendar file created'],tCopy:['链接已复制','Link copied'],tFail:['复制失败，请手动复制地址栏','Copy failed. Please copy the address bar.'],
  today:['今天','Today'],soon:['即将','Upcoming'],na:['未公布','TBA'],nr:['暂无报道','None reported'],
- fGrp:['提交群聊','Submit a group chat'],fEv:['新增 / 更正活动','Add or correct an event'],fRepo:['GitHub 仓库','GitHub repository'],last:['最后整理：','Last updated: ']
+ copyMail:['复制邮箱','Copy email'],tMail:['邮箱已复制','Email copied'],tMailFail:['复制失败，请手动复制邮箱','Copy failed. Please copy the address by hand.'],
+ mSub:['还梁杰财公道：群聊 / 更正','Justice for Jacky Liang: group chat / correction'],mBody:['城市：{c}\n要补充或更正的内容：\n来源链接（主办方帖子、新闻等）：\n','City: {c}\nWhat to add or correct:\nSource link (organizer post, news story):\n'],last:['最后整理：','Last updated: ']
 };
 let lang='zh';
 try{lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('jl-lang')||'zh'}catch(_){}
@@ -358,12 +359,12 @@ const L=(o,k)=>EN()&&o&&o.en&&typeof o.en==='object'&&o.en[k]!=null&&o.en[k]!=='
 const N=c=>EN()?c.en:c.name;
 const ST={ok:'st.ok',part:'st.part',unv:'st.unv',none:'st.none'};
 const tag=s=>`<span class="tag ${ST[s]?s:'unv'}">${t(ST[s]||'st.unv')}</span>`;
-const src=a=>`<span class="src">${(a||[]).map(([n,u])=>`<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</span>`;
+const src=a=>`<span class="src">${(a||[]).map(([n,u])=>u?`<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:`<i>${esc(n)}</i>`).join('')}</span>`;
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const pd=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd)};
 const fut=e=>e.iso&&pd(e.iso)>=today;
 const toast=k=>{const el=$('toast');el.textContent=t(k);el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),1800)};
-const issue=(tpl,title,city)=>`https://github.com/${S.REPO}/issues/new?template=${tpl}&title=${encodeURIComponent(title)}${city?'&city='+encodeURIComponent(city):''}`;
+const mailto=city=>`mailto:${MAIL}?subject=${encodeURIComponent(t('mSub')+(city?' · '+city:''))}&body=${encodeURIComponent(t('mBody').replace('{c}',city||''))}`;
 
 /* 地点 */
 const cityEv=id=>S.EVENTS.filter(e=>e.cid===id);
@@ -444,7 +445,7 @@ const nav=(e,c)=>`https://www.google.com/maps/search/?api=1&query=${encodeURICom
 
 /* 右栏：一览 / 详情 */
 const liSub=c=>{const m=main(c.id);if(c.kind==='place')return [t('noRally'),''];if(!m){const last=cityEv(c.id).slice().sort((a,b)=>b.iso.localeCompare(a.iso))[0];return [last?t('held'):t('stmt'),last?L(last,'date'):'']}
- return m.st==='ok'?[L(m,'time'),hasV(m)?L(m,'venue'):'']:[t('tba'),hasV(m)?L(m,'venue'):t('cityOnly')]};
+ return m.st==='ok'?[L(m,'time'),hasV(m)?L(m,'venue'):'']:[/\d/.test(m.time||'')?L(m,'time')+' · '+t(ST[m.st]||'st.unv'):t('tba'),hasV(m)?L(m,'venue'):t('cityOnly')]};
 const li=c=>{const [tm,v]=liSub(c);return `<button type="button" class="li" data-c="${c.id}" aria-pressed="${c.id===sel}"><span class="t">${esc(tm)}</span><span><span class="c">${esc(N(c))}</span>${v?`<span class="v">${esc(v)}</span>`:''}</span></button>`};
 const renderCities=()=>{$('cities').innerHTML=`<h3>${t('dir.ok')}</h3><div class="row">${C.filter(c=>c.lv==='ok').map(li).join('')}</div><h3>${t('dir.part')}</h3><div class="row">${C.filter(c=>c.lv!=='ok').map(li).join('')}</div><h3>${t('dir.pl')}</h3><div class="row">${P.map(li).join('')}</div>`};
 const grpHtml=g=>{const exp=g.expires&&pd(g.expires)<today,pf=D.pf[g.type];
@@ -463,7 +464,7 @@ const detHtml=c=>{const mn=c.kind==='city'&&main(c.id),ev=c.kind==='city'?cityEv
  <div class="ev"><div class="when">${t('grp')}</div>
  ${gs.length?`<ul class="grp">${gs.map(grpHtml).join('')}</ul>`:`<p class="small">${t('noGrp')}</p>`}
  <p class="small">${t('grpWarn')}</p>
- <div class="acts"><a class="btn pri" href="${issue('group-chat.yml','[群聊] '+c.name,c.name)}" target="_blank" rel="noopener">${t('subGrp')}</a><a class="btn" href="${issue('event-update.yml','[活动] '+c.name,c.name)}" target="_blank" rel="noopener">${t('fix')}</a><button type="button" class="btn" id="share">${t('copy')}</button></div></div></div>`};
+ <div class="acts"><a class="btn pri" href="${mailto(N(c))}">${t('mailBtn')}</a><button type="button" class="btn" id="share">${t('copy')}</button></div></div></div>`};
 const renderSide=()=>{const c=byId(sel)||C[0];$('side').innerHTML=c?detHtml(c):'';document.querySelectorAll('.li').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===(c&&c.id)))};
 const pick=(id,go)=>{const c=byId(id);if(!c)return;sel=id;
  if(location.hash!=='#c-'+id)history.replaceState(null,'','#c-'+id);
@@ -476,6 +477,7 @@ $('side').addEventListener('click',async e=>{
  const b=e.target.closest('[data-ics]');if(b){const [cid,iso,time]=b.dataset.ics.split('|'),ev=S.EVENTS.find(x=>x.cid===cid&&x.iso===iso&&x.time===time),c=byId(cid),tx=ev&&ics(ev,c);if(!tx)return;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([tx],{type:'text/calendar'}));a.download=`jacky-liang-${cid}.ics`;document.body.appendChild(a);a.click();a.remove();toast('tCal');return}
  if(e.target.id==='share'){try{await navigator.clipboard.writeText(location.href);toast('tCopy')}catch(_){toast('tFail')}}});
+$('footActs').addEventListener('click',async e=>{if(e.target.id==='copyMail'){try{await navigator.clipboard.writeText(MAIL);toast('tMail')}catch(_){toast('tMailFail')}}});
 const fromHash=()=>{const m=/^#c-([a-z]+)$/.exec(location.hash);return m&&byId(m[1])?m[1]:null};
 addEventListener('hashchange',()=>{const h=fromHash();if(h){pick(h,true);$('top').scrollIntoView({behavior:'smooth'})}});
 
@@ -531,7 +533,7 @@ const render=()=>{
  $('pRows').innerHTML=S.PETITIONS.map(p=>`<tr><td>${esc(L(p,'pf'))}</td><td>${esc(L(p,'t'))}</td><td>${esc(L(p,'to'))}</td><td class="num">${esc(L(p,'n'))}</td><td class="nw">${esc(L(p,'at'))}</td><td>${src(p.s)}</td></tr>`).join('');
  $('gapList').innerHTML=(EN()&&S.GAPS_EN?S.GAPS_EN:S.GAPS).map(g=>`<li>${esc(g)}</li>`).join('');
  $('joinList').innerHTML=S.JOIN.map(g=>`<li>${esc(L(g,'t'))} ${src(g.s)}</li>`).join('');
- $('footActs').innerHTML=`<a class="btn pri" href="${issue('group-chat.yml','[群聊] ')}" target="_blank" rel="noopener">${t('fGrp')}</a><a class="btn" href="${issue('event-update.yml','[活动] ')}" target="_blank" rel="noopener">${t('fEv')}</a><a class="btn" href="https://github.com/${esc(S.REPO)}" target="_blank" rel="noopener">${t('fRepo')}</a>`;
+ $('footActs').innerHTML=`<a class="btn pri" href="${mailto('')}">${esc(MAIL)}</a><button type="button" class="btn" id="copyMail">${t('copyMail')}</button>`;
  $('upd2').textContent=t('last')+S.UPDATED;
 };
 $('lang').addEventListener('click',()=>{lang=EN()?'zh':'en';try{localStorage.setItem('jl-lang',lang)}catch(_){}render()});
