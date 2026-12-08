@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>还梁杰财公道</title>
 <meta name="claude:search" content="为纽约地铁遇袭身亡的华人厨师梁杰财（Jacky Liang）整理的全球动员信息网站，可切换中英文。版式像一份中文社区报纸：白纸黑字、细线分栏，首屏是一个可拖动的地球，每个集会地点点着一支蜡烛，旁边是各地集会一览。点开城市能看到时间、地点、主办方、导航、加入日历和审核过的群聊，也能提交本地群聊。下方有案情时间线、全部活动表、海外声援、官方表态、筹款、请愿和公众人物发声。">
-<meta name="description" content="梁杰财（Jacky Liang）案全球动员信息：12/12 各城市悼念集会时间地点、群聊、筹款、请愿与各方表态，每条附来源。Worldwide mobilization for Jie Cai “Jacky” Liang.">
+<meta name="description" content="梁杰财（Jacky Liang）案全球动员信息：12/12 各城市悼念集会时间地点、群聊、筹款、请愿与各方表态，每条附来源。Worldwide mobilization for Jie Cai 'Jacky' Liang.">
 <meta property="og:title" content="还梁杰财公道 · Justice for Jacky Liang">
 <meta property="og:description" content="12/12 全国 Jacky Liang 日：各城市集会时间地点、群聊、筹款与请愿汇总。Dec 12 National Jacky Liang Day: rallies, group chats, fundraising and petitions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,16 +35,29 @@ button{font:inherit;color:inherit}
 .mast .r{display:flex;gap:14px;align-items:center;color:var(--mute)}
 .lang{border:1px solid var(--ink);background:none;padding:4px 12px;min-height:36px;cursor:pointer;font-size:14px}
 .lang:hover{background:var(--ink);color:var(--bg)}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,21em);gap:20px 40px;align-items:end;padding:22px 0 20px;border-bottom:1px solid var(--ink)}
-h1{margin:0;font:400 clamp(58px,9.5vw,124px)/1 "Ma Shan Zheng","STKaiti","KaiTi",serif}
+.portrait{margin:28px auto 0;width:min(300px,64vw);text-align:center}
+.frame{position:relative;aspect-ratio:4/5;border:1px solid var(--ink);padding:8px;background:var(--bg)}
+.frame::after{content:"";position:absolute;top:-1px;right:-1px;width:44px;height:44px;background:linear-gradient(225deg,var(--ink) 0 30%,transparent 30%)}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.05)}
+.frame .mum{display:none;width:52%;height:auto;margin:22% auto 0;color:var(--mute)}
+.noimg .frame img{display:none}.noimg .frame .mum{display:block}
+.portrait figcaption{margin-top:10px;line-height:1.4}
+.portrait figcaption b{display:block;font-size:22px}
+.portrait figcaption span{display:block;font-size:15px;color:var(--mute)}
+.portrait small{display:block;font:12px "Noto Sans SC",sans-serif;color:var(--mute);margin-top:4px}
+.noimg small{display:none}
+.head{text-align:center;padding:18px 0 22px;border-bottom:1px solid var(--ink)}
+h1{margin:0;white-space:nowrap;font:400 clamp(40px,14vw,124px)/1 "Ma Shan Zheng","STKaiti","KaiTi",serif}
 .en{font:700 clamp(18px,2vw,23px)/1.3 "Noto Serif SC",serif;margin:8px 0 0}
-.lede{max-width:40em;margin:12px 0 0}
-.notice{border:1px solid var(--ink);padding:14px 16px;font-size:16px;line-height:1.6}
+.lede{max-width:40em;margin:12px auto 0;text-align:left}
+.notice{display:inline-block;border:1px solid var(--ink);padding:12px 18px;font-size:16px;line-height:1.6;margin-top:16px;text-align:left;max-width:40em}
 .notice b{display:block;font-size:20px;line-height:1.35;margin-bottom:4px}
 .stage{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0 36px;padding-top:20px}
 .globe{position:relative;width:100%;aspect-ratio:1/.9;max-height:640px;touch-action:none;cursor:grab;user-select:none}
 .globe.drag{cursor:grabbing}
 .globe canvas,.globe svg{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:var(--bg);padding:5px 10px;font:700 15px/1.35 "Noto Sans SC",sans-serif;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px))}
+.tip small{display:block;font-weight:400;font-size:13px;opacity:.8}
 .globe .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);text-align:center;padding:20px}
 .ctl{position:absolute;right:0;bottom:0;display:flex;flex-direction:column}
 .ctl button{width:44px;height:44px;border:1px solid var(--ink);background:var(--bg);cursor:pointer;font-size:20px;margin-top:-1px}
@@ -73,16 +86,17 @@ h1{margin:0;font:400 clamp(58px,9.5vw,124px)/1 "Ma Shan Zheng","STKaiti","KaiTi"
 .globe text{font:700 15px "Noto Sans SC",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.mk:not(.past) .fl{animation:fk 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}.mk.part .fl{animation-name:fk2}.mk:nth-child(3n) .fl{animation-delay:-.8s}.mk:nth-child(3n+1) .fl{animation-delay:-1.6s}@keyframes fk{50%{transform:scale(.88,1.08) skewX(-3deg)}}@keyframes fk2{0%,100%{transform:scale(.6)}50%{transform:scale(.53,.66)}}}
 .side{border-left:1px solid var(--line);padding-left:24px}
-.side h2{font-size:24px;margin:0 0 4px;border-bottom:1px solid var(--ink);padding-bottom:6px}
-.dir h3{font-size:13px;color:var(--mute);font-weight:700;margin:14px 0 2px}
-.li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 4px;cursor:pointer;min-height:44px;line-height:1.4}
+.cities{margin-top:26px}
+.cities h2{font-size:24px;margin:0;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.cities h3{font:700 13px "Noto Sans SC",sans-serif;color:var(--mute);margin:16px 0 0}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(12.5em,1fr));border-left:1px solid var(--line)}
+.li{display:block;text-align:left;background:none;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 12px;cursor:pointer;min-height:44px;line-height:1.4;font-family:"Noto Sans SC",sans-serif}
 .li:hover,.li[aria-pressed=true]{background:var(--soft)}
-.li .t{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.li .c{font-weight:700}
-.li .v{display:block;font-size:13px;color:var(--mute);font-weight:400}
-.back{background:none;border:0;padding:6px 0;cursor:pointer;font-size:14px;color:var(--mute);min-height:40px;font-family:"Noto Sans SC",sans-serif}
-.back:hover{color:var(--ink)}
-.det h2{border:0;padding:0;font-size:28px}
+.li[aria-pressed=true]{box-shadow:inset 0 -3px 0 var(--ink)}
+.li .t{display:block;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;color:var(--mute)}
+.li .c{display:block;font:900 19px/1.3 "Noto Serif SC",serif}
+.li .v{display:block;font-size:13px;color:var(--mute)}
+.det h2{font-size:28px;margin:0}
 .det .sub{color:var(--mute);font-size:14px;margin:0 0 6px;font-family:"Noto Sans SC",sans-serif}
 .ev{border-top:1px solid var(--ink);padding:12px 0}
 .ev .when{font-weight:900;font-size:19px;line-height:1.35}
@@ -107,7 +121,7 @@ h1{margin:0;font:400 clamp(58px,9.5vw,124px)/1 "Ma Shan Zheng","STKaiti","KaiTi"
 nav.scroll{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--ink);padding:4px max(4vw,16px);background:var(--bg);font-size:15px;white-space:nowrap}
 nav.scroll a{flex:none;padding:8px 10px;text-decoration:none}
 nav.scroll a:hover{text-decoration:underline}
-@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}.side{height:0;min-height:100%;overflow-y:auto;overscroll-behavior:contain;padding-right:6px}}
 .sec h2{font-size:clamp(23px,2.8vw,30px);line-height:1.25;font-weight:900;margin:0 0 6px;padding-top:10px;border-top:3px solid var(--ink);text-wrap:balance}
 h3{font-size:17px;margin:20px 0 8px}
 .intro{color:var(--mute);max-width:46em;margin:0 0 14px;font-size:16px}
@@ -141,14 +155,14 @@ ul.plain{padding-left:1.2em;margin:8px 0}
 ul.plain li{margin:6px 0}
 footer{font-size:15px}
 footer p{color:var(--mute)}
-.btn:focus-visible,.li:focus-visible,.back:focus-visible,.tools button:focus-visible,.tools input:focus-visible,a:focus-visible,.mk:focus-visible,.ctl button:focus-visible,.views button:focus-visible,.lang:focus-visible{outline:2px solid var(--flame);outline-offset:2px}
+.btn:focus-visible,.li:focus-visible,.tools button:focus-visible,.tools input:focus-visible,a:focus-visible,.mk:focus-visible,.ctl button:focus-visible,.views button:focus-visible,.lang:focus-visible{outline:2px solid var(--flame);outline-offset:2px}
 dialog{border:1px solid #111;padding:16px;max-width:min(92vw,420px);background:#fff;color:#111}
 dialog img{width:100%;height:auto;display:block}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;font:15px "Noto Sans SC",sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.show{opacity:1}
 .cv{position:absolute;width:0;height:0;overflow:hidden}
-@media(max-width:899px){.stage{grid-template-columns:1fr}.side{border-left:0;padding-left:0;border-top:1px solid var(--ink);margin-top:16px;padding-top:10px}.head{grid-template-columns:1fr}}
+@media(max-width:899px){.stage{grid-template-columns:1fr}.side{border-left:0;padding-left:0;border-top:1px solid var(--ink);margin-top:16px;padding-top:10px}}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute)}.stack td:empty{display:none}.tools input{margin-left:0}.figs div{border-left:0;padding-left:0}}
 </style>
@@ -158,19 +172,22 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <header class="band" id="top" style="padding-bottom:0">
  <div class="wrap">
   <div class="mast"><span data-i="mast">梁杰财案 · 全球动员信息汇总</span><span class="r"><span id="upd"></span><button type="button" class="lang" id="lang" aria-label="Switch language">English</button></span></div>
+  <figure class="portrait" id="portrait">
+   <div class="frame"><img src="assets/jacky.jpg" alt="梁杰财 Jie Cai &quot;Jacky&quot; Liang" onerror="this.closest('figure').classList.add('noimg')"><svg class="mum" viewBox="0 0 100 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M50 62 C50 85 46 100 40 118"/><path d="M48 92 C38 86 30 88 24 94 C34 98 42 97 48 92Z"/></g><g id="pt"><ellipse cx="50" cy="22" rx="6" ry="20" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/></g><g fill="var(--bg)" stroke="currentColor" stroke-width="1.4"><use href="#pt" transform="rotate(30 50 40)"/><use href="#pt" transform="rotate(60 50 40)"/><use href="#pt" transform="rotate(90 50 40)"/><use href="#pt" transform="rotate(120 50 40)"/><use href="#pt" transform="rotate(150 50 40)"/><use href="#pt" transform="rotate(180 50 40)"/><use href="#pt" transform="rotate(210 50 40)"/><use href="#pt" transform="rotate(240 50 40)"/><use href="#pt" transform="rotate(270 50 40)"/><use href="#pt" transform="rotate(300 50 40)"/><use href="#pt" transform="rotate(330 50 40)"/></g><circle cx="50" cy="40" r="6" fill="currentColor"/></svg></div>
+   <figcaption><b data-i="pname">梁杰财</b><span data-i="pname2">Jie Cai "Jacky" Liang</span><small id="credit"></small></figcaption>
+  </figure>
   <div class="head">
-   <div>
-    <h1 lang="zh">还梁杰财公道</h1>
-    <p class="en" lang="en">Justice for Jie Cai “Jacky” Liang</p>
-    <p class="lede" id="lede"></p>
-   </div>
+   <h1 lang="zh">还梁杰财公道</h1>
+   <p class="en" lang="en">Justice for Jie Cai "Jacky" Liang</p>
+   <p class="lede" id="lede"></p>
    <div class="notice" id="count"></div>
   </div>
-  <div class="stage">
+  <div class="stage" id="stage">
    <div>
     <div class="globe" id="globe">
      <canvas id="gc"></canvas><svg id="gs" role="group" aria-label="地球"></svg>
      <div class="msg" id="gmsg" data-i="gload">地球加载中…</div>
+     <div class="tip" id="tip" hidden></div>
      <div class="ctl"><button type="button" id="zin" aria-label="+">+</button><button type="button" id="zout" aria-label="−">−</button></div>
     </div>
     <div class="under"><div class="views" role="group"><button type="button" data-v="us" aria-pressed="true" data-i="v.us">美国</button><button type="button" data-v="ne" aria-pressed="false" data-i="v.ne">美东</button><button type="button" data-v="world" aria-pressed="false" data-i="v.world">全球</button><button type="button" data-v="china" aria-pressed="false" data-i="v.china">中国</button></div><span class="hint" data-i="hint">拖动地球旋转，点蜡烛看当地详情</span></div>
@@ -184,6 +201,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
    </div>
    <aside class="side" id="side" aria-live="polite"></aside>
   </div>
+  <section class="cities" aria-labelledby="dirH"><h2 id="dirH" data-i="dir.h">各地集会一览</h2><div id="cities"></div></section>
   <div class="figs" id="figs"></div>
  </div>
 </header>
@@ -318,6 +336,7 @@ const D={
  cdn:['<b>12 月 12 日（星期六）全国 Jacky Liang 日</b>还有 {n} 天。各地集会时间地点见下方一览。','<b>Saturday, Dec 12: National Jacky Liang Day</b>{n} days to go. See the listing below for each city.'],
  cd0:['<b>今天是全国 Jacky Liang 日</b>各地集会时间地点见下方一览。出发前再确认一次。','<b>Today is National Jacky Liang Day</b>See the listing below and double-check before you go.'],
  cdp:['<b>12 月 12 日全国 Jacky Liang 日已举行</b>各地到场情况和后续进展见下方。','<b>National Jacky Liang Day was held on Dec 12</b>Turnout and follow-ups are below.'],
+ pname:['梁杰财','Jie Cai "Jacky" Liang'],pname2:['Jie Cai "Jacky" Liang','梁杰财'],credit:['照片：家属 GoFundMe 页面','Photo: family’s GoFundMe page'],
  'dir.h':['各地集会一览','Where and when'],'dir.ok':['12 月 12 日 · 已公布时间地点','Dec 12 · time and place announced'],'dir.part':['只公布了城市 · 已举行','City announced only · already held'],'dir.pl':['美国以外','Outside the US'],
  tba:['待定','TBA'],held:['已举行','Held'],stmt:['侨团声明','Community statement'],noRally:['无线下集会','No rally'],cityOnly:['只公布了城市','City only'],
  back:['← 返回一览','← All locations'],
@@ -362,7 +381,7 @@ const ALL=[...C,...P],byId=id=>ALL.find(x=>x.id===id);
 /* 地球 */
 const box=$('globe'),cv=$('gc'),sv=$('gs'),ctx=cv.getContext('2d');
 const VIEWS={us:{r:[97,-38],z:2.1},ne:{r:[78,-40],z:5.2},world:{r:[60,-20],z:1},china:{r:[-112,-28],z:2.6}};
-let rot=VIEWS.us.r.slice(),zoom=VIEWS.us.z,sel=null,W=0,H=0,anim=0,col={};
+let rot=VIEWS.us.r.slice(),zoom=VIEWS.us.z,sel=null,W=0,H=0,anim=0,col={},hov=null,curK=1;
 const ok=!!(window.d3&&window.WORLD_GEO);
 const proj=ok?d3.geoOrthographic().clipAngle(90).precision(.4):null;
 const path=ok?d3.geoPath(proj,ctx):null;
@@ -377,16 +396,24 @@ const draw=()=>{if(!ok||!W)return;const R0=Math.min(W,H)*.46;proj.scale(R0*zoom)
  ctx.beginPath();path(WORLD_GEO.borders);ctx.strokeStyle=col.coast;ctx.lineWidth=.5;ctx.setLineDash([2,2]);ctx.stroke();ctx.setLineDash([]);
  if(zoom>1.6){ctx.beginPath();path(WORLD_GEO.states);ctx.strokeStyle=col.coast;ctx.globalAlpha=.45;ctx.lineWidth=.5;ctx.stroke();ctx.globalAlpha=1}
  ctx.beginPath();path({type:'Sphere'});ctx.strokeStyle=col.ink;ctx.lineWidth=1.2;ctx.stroke();
- const ctr=[-rot[0],-rot[1]],k=Math.max(.7,Math.min(1.2,.55+zoom*.12));
+ const ctr=[-rot[0],-rot[1]],k=Math.max(.7,Math.min(1.2,.55+zoom*.12));curK=k;
  const vis=ALL.filter(c=>d3.geoDistance(c.ll,ctr)<1.5).map(c=>({c,p:proj(c.ll)})).sort((a,b)=>(a.c.id===sel)-(b.c.id===sel)||a.p[1]-b.p[1]);
  let o=`<defs><linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e0480b"/><stop offset=".6" stop-color="#f5a03a"/><stop offset="1" stop-color="#ffe2a8"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#f5a03a" stop-opacity=".35"/><stop offset="1" stop-color="#f26a1b" stop-opacity="0"/></radialGradient></defs>`;
  for(const {c,p:[x,y]} of vis){const on=c.id===sel?' on':'',gb=groupsOf(c.id).length?'<circle class="gb" cx="8" cy="-3" r="3.5"/>':'',tr=`transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${k})"`,lab=esc(N(c));
-  if(c.kind==='place'){o+=`<g class="mk pl${on}" data-c="${c.id}" tabindex="0" role="button" aria-label="${lab}" ${tr}><title>${lab}</title><circle class="hit" r="14"/><circle class="ring" r="11"/><circle class="dot" r="6"/>${gb}</g>`;continue}
+  if(c.kind==='place'){o+=`<g class="mk pl${on}" data-c="${c.id}" tabindex="0" role="button" aria-label="${lab}" ${tr}><circle class="hit" r="14"/><circle class="ring" r="11"/><circle class="dot" r="6"/>${gb}</g>`;continue}
   const lit=c.lv!=='past';
-  o+=`<g class="mk ${c.lv}${on}" data-c="${c.id}" tabindex="0" role="button" aria-label="${lab}" ${tr}><title>${lab}</title><rect class="hit" x="-14" y="-38" width="28" height="42"/>${lit?'<circle class="glow" cy="-21" r="16"/>':''}<circle class="ring" cy="-12" r="17"/><rect class="body" x="-4" y="-12" width="8" height="13"/><line class="wick" x1="0" y1="-12" x2="0" y2="-15"/>${lit?`<path class="fl" d="${FL}"/>`:''}${gb}</g>`}
+  o+=`<g class="mk ${c.lv}${on}" data-c="${c.id}" tabindex="0" role="button" aria-label="${lab}" ${tr}><rect class="hit" x="-14" y="-38" width="28" height="42"/>${lit?'<circle class="glow" cy="-21" r="16"/>':''}<circle class="ring" cy="-12" r="17"/><rect class="body" x="-4" y="-12" width="8" height="13"/><line class="wick" x1="0" y1="-12" x2="0" y2="-15"/>${lit?`<path class="fl" d="${FL}"/>`:''}${gb}</g>`}
  const s=vis.find(v=>v.c.id===sel);
  if(s){const [x,y]=s.p,r=x>W*.7;o+=`<text x="${x+(r?-18:18)}" y="${y-14}" text-anchor="${r?'end':'start'}">${esc(N(s.c))}</text>`}
- sv.innerHTML=o};
+ sv.innerHTML=o;if(hov)showTip(hov)};
+const tip=$('tip');
+const showTip=id=>{const c=byId(id);if(!ok||!c||d3.geoDistance(c.ll,[-rot[0],-rot[1]])>=1.5){tip.hidden=true;return}
+ const [x,y]=proj(c.ll);tip.innerHTML=`${esc(N(c))}<small>${esc(liSub(c)[0])}</small>`;tip.style.left=x+'px';tip.style.top=(y-(c.kind==='city'?36:12)*curK)+'px';tip.hidden=false};
+const hideTip=()=>{hov=null;tip.hidden=true};
+sv.addEventListener('pointerover',e=>{const g=e.target.closest('.mk');if(g&&!box.classList.contains('drag')){hov=g.dataset.c;showTip(hov)}});
+sv.addEventListener('pointerout',e=>{const g=e.target.closest('.mk');if(g&&!(e.relatedTarget&&g.contains(e.relatedTarget)))hideTip()});
+sv.addEventListener('focusin',e=>{const g=e.target.closest('.mk');if(g){hov=g.dataset.c;showTip(hov)}});
+sv.addEventListener('focusout',hideTip);
 const size=()=>{W=box.clientWidth;H=box.clientHeight;cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);draw()};
 if(ok){$('gmsg').remove();readCol();const ro=new ResizeObserver(size);ro.observe(box);
  const re=()=>{readCol();draw()};matchMedia('(prefers-color-scheme: dark)').addEventListener('change',re);new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})}
@@ -399,7 +426,7 @@ const pts=new Map();let moved=0,pinch=0;
 box.addEventListener('pointerdown',e=>{if(e.target.closest('.ctl'))return;box.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;cancelAnimationFrame(anim);if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
 box.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const [px,py]=pts.get(e.pointerId),dx=e.clientX-px,dy=e.clientY-py;pts.set(e.pointerId,[e.clientX,e.clientY]);
  if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch){zoom=Math.max(.8,Math.min(9,zoom*d/pinch));draw()}pinch=d;moved=9;return}
- moved+=Math.abs(dx)+Math.abs(dy);if(moved>4){box.classList.add('drag');const f=.28/zoom;rot=[rot[0]+dx*f,Math.max(-80,Math.min(80,rot[1]-dy*f))];draw()}});
+ moved+=Math.abs(dx)+Math.abs(dy);if(moved>4){if(hov)hideTip();box.classList.add('drag');const f=.28/zoom;rot=[rot[0]+dx*f,Math.max(-80,Math.min(80,rot[1]-dy*f))];draw()}});
 const up=e=>{const was=moved;pts.delete(e.pointerId);if(pts.size<2)pinch=0;box.classList.remove('drag');
  if(was<=4&&e.type==='pointerup'){const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.mk');if(el)pick(el.dataset.c,false)}};
 box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
@@ -419,7 +446,7 @@ const nav=(e,c)=>`https://www.google.com/maps/search/?api=1&query=${encodeURICom
 const liSub=c=>{const m=main(c.id);if(c.kind==='place')return [t('noRally'),''];if(!m){const last=cityEv(c.id).slice().sort((a,b)=>b.iso.localeCompare(a.iso))[0];return [last?t('held'):t('stmt'),last?L(last,'date'):'']}
  return m.st==='ok'?[L(m,'time'),hasV(m)?L(m,'venue'):'']:[t('tba'),hasV(m)?L(m,'venue'):t('cityOnly')]};
 const li=c=>{const [tm,v]=liSub(c);return `<button type="button" class="li" data-c="${c.id}" aria-pressed="${c.id===sel}"><span class="t">${esc(tm)}</span><span><span class="c">${esc(N(c))}</span>${v?`<span class="v">${esc(v)}</span>`:''}</span></button>`};
-const dirHtml=()=>`<h2>${t('dir.h')}</h2><div class="dir"><h3>${t('dir.ok')}</h3>${C.filter(c=>c.lv==='ok').map(li).join('')}<h3>${t('dir.part')}</h3>${C.filter(c=>c.lv!=='ok').map(li).join('')}<h3>${t('dir.pl')}</h3>${P.map(li).join('')}</div>`;
+const renderCities=()=>{$('cities').innerHTML=`<h3>${t('dir.ok')}</h3><div class="row">${C.filter(c=>c.lv==='ok').map(li).join('')}</div><h3>${t('dir.part')}</h3><div class="row">${C.filter(c=>c.lv!=='ok').map(li).join('')}</div><h3>${t('dir.pl')}</h3><div class="row">${P.map(li).join('')}</div>`};
 const grpHtml=g=>{const exp=g.expires&&pd(g.expires)<today,pf=D.pf[g.type];
  const act=g.qr?`<img src="${safeUrl(g.qr)}" alt="${esc(g.name)}" data-qr="${safeUrl(g.qr)}" data-cap="${esc(g.name)}">`:g.url?`<a class="btn pri" href="${safeUrl(g.url)}" target="_blank" rel="noopener">${t(g.type==='contact'?'open':'join')}</a>`:'';
  const meta=[g.by&&t('gSrc')+esc(g.by),g.added&&esc(g.added)+t('gAdd'),g.expires&&(exp?`<span class="x">${t('gOld')}</span>`:EN()?t('gExp')+esc(g.expires):esc(g.expires)+t('gExp')),g.note&&esc(g.note)].filter(Boolean).join(' · ');
@@ -431,21 +458,20 @@ const evCard=(e,c)=>{const soon=fut(e),cal=soon&&ics(e,c);
  ${soon&&(hasV(e)||cal)?`<div class="acts">${hasV(e)?`<a class="btn" href="${nav(e,c)}" target="_blank" rel="noopener">${t('nav')}</a>`:''}${cal?`<button type="button" class="btn" data-ics="${esc(e.cid)}|${esc(e.iso)}|${esc(e.time)}">${t('cal')}</button>`:''}</div>`:''}</div>`};
 const wCard=w=>`<div class="ev"><div class="when">${esc(L(w,'date'))}</div><dl>${dd('d.where',esc(L(w,'place')))}${dd('d.what',esc(L(w,'what')))}${w.org&&w.org!=='—'?dd('d.by',esc(L(w,'org'))):''}${dd('d.st',tag(w.st)+' '+src(w.s))}</dl></div>`;
 const detHtml=c=>{const mn=c.kind==='city'&&main(c.id),ev=c.kind==='city'?cityEv(c.id).slice().sort((a,b)=>((b===mn)-(a===mn))||(fut(b)-fut(a))||(fut(a)?a.iso.localeCompare(b.iso):b.iso.localeCompare(a.iso))):[],gs=groupsOf(c.id);
- return `<button type="button" class="back" id="back">${t('back')}</button><div class="det"><h2>${esc(N(c))}</h2><p class="sub">${esc(EN()?c.name:c.en)}</p>
+ return `<div class="det"><h2>${esc(N(c))}</h2><p class="sub">${esc(EN()?c.name:c.en)}</p>
  ${ev.map(e=>evCard(e,c)).join('')}${worldOf(c).map(wCard).join('')}
  <div class="ev"><div class="when">${t('grp')}</div>
  ${gs.length?`<ul class="grp">${gs.map(grpHtml).join('')}</ul>`:`<p class="small">${t('noGrp')}</p>`}
  <p class="small">${t('grpWarn')}</p>
  <div class="acts"><a class="btn pri" href="${issue('group-chat.yml','[群聊] '+c.name,c.name)}" target="_blank" rel="noopener">${t('subGrp')}</a><a class="btn" href="${issue('event-update.yml','[活动] '+c.name,c.name)}" target="_blank" rel="noopener">${t('fix')}</a><button type="button" class="btn" id="share">${t('copy')}</button></div></div></div>`};
-const renderSide=()=>{const c=sel&&byId(sel);$('side').innerHTML=c?detHtml(c):dirHtml()};
+const renderSide=()=>{const c=byId(sel)||C[0];$('side').innerHTML=c?detHtml(c):'';document.querySelectorAll('.li').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===(c&&c.id)))};
 const pick=(id,go)=>{const c=byId(id);if(!c)return;sel=id;
  if(location.hash!=='#c-'+id)history.replaceState(null,'','#c-'+id);
  if(go)fly([-c.ll[0],-c.ll[1]+(c.kind==='city'?4:0)],Math.max(zoom,c.kind==='city'?3:2));else draw();
  renderSide();
- if(innerWidth<900){const r=$('side').getBoundingClientRect();if(r.top>innerHeight*.6)$('side').scrollIntoView({behavior:'smooth'})}};
+ const tg=innerWidth<900?$('side'):$('stage'),r=tg.getBoundingClientRect();if(r.top<-40||r.top>innerHeight*.6)tg.scrollIntoView({behavior:'smooth'})};
+$('cities').addEventListener('click',e=>{const l=e.target.closest('.li');if(l)pick(l.dataset.c,true)});
 $('side').addEventListener('click',async e=>{
- const l=e.target.closest('.li');if(l){pick(l.dataset.c,true);return}
- if(e.target.id==='back'){sel=null;history.replaceState(null,'',location.pathname+location.search);renderSide();draw();return}
  const q=e.target.closest('[data-qr]');if(q){$('qrImg').src=q.dataset.qr;$('qrCap').textContent=q.dataset.cap;$('qrDlg').showModal();return}
  const b=e.target.closest('[data-ics]');if(b){const [cid,iso,time]=b.dataset.ics.split('|'),ev=S.EVENTS.find(x=>x.cid===cid&&x.iso===iso&&x.time===time),c=byId(cid),tx=ev&&ics(ev,c);if(!tx)return;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([tx],{type:'text/calendar'}));a.download=`jacky-liang-${cid}.ics`;document.body.appendChild(a);a.click();a.remove();toast('tCal');return}
@@ -489,7 +515,8 @@ const render=()=>{
  const days=Math.round((pd('2026-12-12')-today)/864e5);
  $('count').innerHTML=(days>0?t('cdn'):days===0?t('cd0'):t('cdp')).replace('{n}',days);
  $('figs').innerHTML=(EN()&&S.FIGS_EN?S.FIGS_EN:S.FIGS).map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
- renderSide();draw();drawTL();
+ renderCities();renderSide();draw();drawTL();
+ $('credit').innerHTML=`<a href="${safeUrl(S.GFM)}" target="_blank" rel="noopener">${t('credit')}</a>`;
  $('caseRows').innerHTML=S.CASE.map(c=>`<tr><td class="nw">${esc(L(c,'d'))}</td><td>${esc(L(c,'t'))}</td><td>${src(c.s)}</td></tr>`).join('');
  renderEv();renderPe();
  const wLink=w=>{const id=w.pid||w.cid;return id&&byId(id)?`<a href="#c-${esc(id)}">${esc(L(w,'place'))}</a>`:esc(L(w,'place'))};
@@ -508,7 +535,7 @@ const render=()=>{
  $('upd2').textContent=t('last')+S.UPDATED;
 };
 $('lang').addEventListener('click',()=>{lang=EN()?'zh':'en';try{localStorage.setItem('jl-lang',lang)}catch(_){}render()});
-const h0=fromHash();sel=h0;render();if(h0){const c=byId(h0);rot=[-c.ll[0],-c.ll[1]+4];zoom=3;draw()}
+const h0=fromHash();sel=h0||'brooklyn';render();if(h0){const c=byId(h0);rot=[-c.ll[0],-c.ll[1]+4];zoom=3;draw()}
 }
 </script>
 </body>
