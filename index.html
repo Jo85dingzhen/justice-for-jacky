@@ -336,7 +336,7 @@ const D={
  cdn:['<b>12 月 12 日（星期六）全国 Jacky Liang 日</b>还有 {n} 天。各地集会时间地点见下方一览。','<b>Saturday, Dec 12: National Jacky Liang Day</b>{n} days to go. See the listing below for each city.'],
  cd0:['<b>今天是全国 Jacky Liang 日</b>各地集会时间地点见下方一览。出发前再确认一次。','<b>Today is National Jacky Liang Day</b>See the listing below and double-check before you go.'],
  cdp:['<b>12 月 12 日全国 Jacky Liang 日已举行</b>各地到场情况和后续进展见下方。','<b>National Jacky Liang Day was held on Dec 12</b>Turnout and follow-ups are below.'],
- pname:['梁杰财','Jie Cai "Jacky" Liang'],pname2:['Jie Cai "Jacky" Liang','梁杰财'],credit:['照片：家属 GoFundMe 页面','Photo: family’s GoFundMe page'],
+ pname:['梁杰财','Jie Cai "Jacky" Liang'],pname2:['Jie Cai "Jacky" Liang','梁杰财'],credit:['照片：网络流传的悼念图','Photo: memorial image shared online'],
  'dir.h':['各地集会一览','Where and when'],'dir.ok':['12 月 12 日 · 已公布时间地点','Dec 12 · time and place announced'],'dir.part':['只公布了城市 · 已举行','City announced only · already held'],'dir.pl':['美国以外','Outside the US'],
  tba:['待定','TBA'],held:['已举行','Held'],stmt:['侨团声明','Community statement'],noRally:['无线下集会','No rally'],cityOnly:['只公布了城市','City only'],
  back:['← 返回一览','← All locations'],
@@ -516,7 +516,7 @@ const render=()=>{
  $('count').innerHTML=(days>0?t('cdn'):days===0?t('cd0'):t('cdp')).replace('{n}',days);
  $('figs').innerHTML=(EN()&&S.FIGS_EN?S.FIGS_EN:S.FIGS).map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
  renderCities();renderSide();draw();drawTL();
- $('credit').innerHTML=`<a href="${safeUrl(S.GFM)}" target="_blank" rel="noopener">${t('credit')}</a>`;
+ $('credit').textContent=t('credit');
  $('caseRows').innerHTML=S.CASE.map(c=>`<tr><td class="nw">${esc(L(c,'d'))}</td><td>${esc(L(c,'t'))}</td><td>${src(c.s)}</td></tr>`).join('');
  renderEv();renderPe();
  const wLink=w=>{const id=w.pid||w.cid;return id&&byId(id)?`<a href="#c-${esc(id)}">${esc(L(w,'place'))}</a>`:esc(L(w,'place'))};
