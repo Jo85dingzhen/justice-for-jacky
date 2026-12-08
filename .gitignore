@@ -23,6 +23,7 @@ cookies.txt
 # 本地用、不公开的文件
 style-sample.html
 更新日志.md
+待审核.md
 *.log
 *.bundle
 tmp/
