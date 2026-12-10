@@ -237,7 +237,7 @@ tr.xtra{display:none}.morebtn:not([hidden]){display:flex;justify-content:center;
      <div class="tip" id="tip" hidden></div>
      <div class="ctl"><button type="button" id="zin" aria-label="+">+</button><button type="button" id="zout" aria-label="−">−</button></div>
     </div>
-    <div class="under"><div class="views" role="group"><button type="button" data-v="us" aria-pressed="true" data-i="v.us">美国</button><button type="button" data-v="ne" aria-pressed="false" data-i="v.ne">美东</button><button type="button" data-v="world" aria-pressed="false" data-i="v.world">全球</button><button type="button" data-v="china" aria-pressed="false" data-i="v.china">中国</button></div><span class="hint" data-i="hint">拖动地球旋转，点蜡烛看当地详情</span></div>
+    <div class="under"><div class="views" role="group"><button type="button" data-v="us" aria-pressed="true" data-i="v.us">美国</button><button type="button" data-v="ne" aria-pressed="false" data-i="v.ne">美东</button><button type="button" data-v="world" aria-pressed="false" data-i="v.world">全球</button><button type="button" data-v="china" aria-pressed="false" data-i="v.china">中国</button></div><span class="hint" data-i="hint">按住拖动旋转地球，点蜡烛看详情，＋／－缩放</span></div>
     <div class="legend">
      <span><svg viewBox="0 0 12 20"><path d="M6 1C9 5 10 8 8.5 10.3 7.6 11.6 4.4 11.6 3.5 10.3 2 8 3 5 6 1Z" fill="#f26a1b"/><rect x="3.5" y="11.5" width="5" height="7.5" fill="none" stroke="currentColor"/></svg><span data-i="lg.ok">已公布时间地点</span></span>
      <span><svg viewBox="0 0 12 20"><path d="M6 6C8 8.4 8.4 9.8 7.5 11 6.9 11.6 5.1 11.6 4.5 11 3.6 9.8 4 8.4 6 6Z" fill="#f26a1b"/><rect x="3.5" y="11.5" width="5" height="7.5" fill="none" stroke="currentColor"/></svg><span data-i="lg.part">只公布了城市</span></span>
@@ -359,7 +359,7 @@ const D={
  mast:['梁杰财案 · 全球动员信息汇总','The Jacky Liang case · worldwide mobilization'],
  gload:['地球加载中…','Loading the globe…'],gfail:['地球没加载出来（可能网络拦截了 d3），右侧和下方的列表仍可使用。','The globe could not load (d3 may be blocked). The lists still work.'],
  'v.us':['美国','US'],'v.ne':['美东','US East'],'v.world':['全球','World'],'v.china':['中国','China'],
- hint:['拖动地球旋转，点蜡烛看当地详情','Drag to turn the globe. Tap a candle for details.'],
+ hint:['按住拖动旋转地球，点蜡烛看详情，＋／－缩放','Press and drag to turn the globe. Tap a candle for details; + / − to zoom.'],
  'lg.ok':['已公布时间地点','Time and place announced'],'lg.part':['只公布了城市','City announced only'],'lg.past':['只有已举行的活动','Past events only'],'lg.pl':['海外声援，没有线下集会','Overseas solidarity, no rally'],'lg.g':['有审核过的群聊','Has a reviewed group chat'],
  'n.case':['案情','The case'],'n.events':['全部活动','All events'],'n.world':['海外与侨团','Overseas'],'n.official':['官方表态','Officials'],'n.money':['筹款','Fundraising'],'n.pet':['请愿','Petitions'],'n.people':['公众人物','Public figures'],'n.gaps':['待核实','Open questions'],'n.join':['如何参与','How to help'],'n.method':['关于本页','About this page'],
  'case.h':['案情：三名未成年人被控，其中两人在家庭法院受审','The case: three minors charged, two of them in Family Court'],
@@ -478,14 +478,16 @@ const fly=(r,z,ms=900)=>{if(!ok)return;cancelAnimationFrame(anim);const r0=rot.s
 document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{const v=VIEWS[b.dataset.v];document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));fly(v.r,v.z)}));
 $('zin').onclick=()=>fly(rot,Math.min(9,zoom*1.5));$('zout').onclick=()=>fly(rot,Math.max(.8,zoom/1.5));
 const pts=new Map();let moved=0,pinch=0;
-box.addEventListener('pointerdown',e=>{if(e.target.closest('.ctl'))return;box.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;cancelAnimationFrame(anim);if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
-box.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const [px,py]=pts.get(e.pointerId),dx=e.clientX-px,dy=e.clientY-py;pts.set(e.pointerId,[e.clientX,e.clientY]);
+/* 只有按住左键（或触控板按下、手指按住）拖动才转地球；单纯移过、滚动都不动 */
+box.addEventListener('pointerdown',e=>{if(e.target.closest('.ctl')||e.button!==0)return;box.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;cancelAnimationFrame(anim);if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+const endDrag=id=>{pts.delete(id);if(pts.size<2)pinch=0;box.classList.remove('drag')};
+box.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;if(e.pointerType==='mouse'&&!(e.buttons&1)){endDrag(e.pointerId);return}const [px,py]=pts.get(e.pointerId),dx=e.clientX-px,dy=e.clientY-py;pts.set(e.pointerId,[e.clientX,e.clientY]);
  if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch){zoom=Math.max(.8,Math.min(9,zoom*d/pinch));draw()}pinch=d;moved=9;return}
  moved+=Math.abs(dx)+Math.abs(dy);if(moved>4){if(hov)hideTip();box.classList.add('drag');const f=.28/zoom;rot=[rot[0]+dx*f,Math.max(-80,Math.min(80,rot[1]-dy*f))];draw()}});
 const up=e=>{const was=moved;pts.delete(e.pointerId);if(pts.size<2)pinch=0;box.classList.remove('drag');
  if(was<=4&&e.type==='pointerup'){const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.mk');if(el)pick(el.dataset.c,false)}};
-box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
-box.addEventListener('wheel',e=>{if(!ok)return;e.preventDefault();cancelAnimationFrame(anim);zoom=Math.max(.8,Math.min(9,zoom*Math.exp(-e.deltaY*.0015)));draw()},{passive:false});
+box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);box.addEventListener('lostpointercapture',e=>endDrag(e.pointerId));
+box.addEventListener('wheel',e=>{if(!ok||!(e.ctrlKey||e.metaKey))return;e.preventDefault();cancelAnimationFrame(anim);zoom=Math.max(.8,Math.min(9,zoom*Math.exp(-e.deltaY*.0015)));draw()},{passive:false});
 sv.addEventListener('keydown',e=>{const g=e.target.closest('.mk');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.c,true)}});
 
 /* 日历和导航 */
