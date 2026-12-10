@@ -164,7 +164,28 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .cv{position:absolute;width:0;height:0;overflow:hidden}
 @media(max-width:899px){.stage{grid-template-columns:1fr}.side{border-left:0;padding-left:0;border-top:1px solid var(--ink);margin-top:16px;padding-top:10px}}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
-@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute)}.stack td:empty{display:none}.tools input{margin-left:0}.figs div{border-left:0;padding-left:0}}
+.morebtn{display:none}
+details.older{border-top:1px solid var(--ink)}
+details.older>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 15px "Noto Sans SC",sans-serif;color:var(--mute)}
+/* 手机：表格每行变成一段，标签放在行内；长表只显示前几条；城市名单两列；地球上下滑动时让页面滚动 */
+@media(max-width:600px){
+header>.wrap{display:flex;flex-direction:column}header .figs{order:1}header .stage{order:2}header .cities{order:3}
+.portrait{width:min(200px,52vw);margin-top:16px}
+.figs{grid-template-columns:1fr 1fr}.figs div{border-left:0;padding:10px 10px 10px 0}
+.globe{touch-action:pan-y}
+.row{grid-template-columns:1fr 1fr}.li{padding:8px 10px}.li .c{font-size:17px}.li .v{display:none}
+table{font-size:15px}th,td{padding:6px 4px}.stack thead{display:none}
+.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}
+.stack td{display:block;border:0;padding:2px 0;text-align:start;white-space:normal;line-height:1.6}
+.stack td::before{content:attr(data-l) "：";color:var(--mute);font:13px "Noto Sans SC",sans-serif}
+html[lang=en] .stack td::before{content:attr(data-l) ": "}
+.stack td:first-child{font-weight:700}.stack td:first-child::before,#evRows td:nth-child(2)::before{content:none}
+#evRows td:nth-child(2){font-weight:700;font-size:17px}
+#evRows td:first-child br{display:none}#evRows td:first-child>span{margin-right:.6em}
+.stack .nw{white-space:normal}.stack td:empty{display:none}
+tr.xtra{display:none}.morebtn:not([hidden]){display:flex;justify-content:center;width:100%;margin-top:10px}
+.tools input{margin-left:0}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -346,6 +367,7 @@ const D={
  pf:{wechat:['微信群','WeChat group'],whatsapp:['WhatsApp','WhatsApp'],telegram:['Telegram','Telegram'],discord:['Discord','Discord'],line:['LINE','LINE'],signal:['Signal','Signal'],contact:['主办方联系方式','Organizer contact']},
  tCal:['已生成日历文件','Calendar file created'],tCopy:['链接已复制','Link copied'],tFail:['复制失败，请手动复制地址栏','Copy failed. Please copy the address bar.'],
  today:['今天','Today'],soon:['即将','Upcoming'],na:['未公布','TBA'],nr:['暂无报道','None reported'],
+ older:['更早的活动和声明（{n} 条）','Earlier events and statements ({n})'],more:['显示全部（共 {n} 条）','Show all ({n})'],less:['收起','Show less'],
  last:['最后整理：','Last updated: ']
 };
 let lang='zh';
@@ -458,7 +480,7 @@ const evCard=(e,c)=>{const soon=fut(e),cal=soon&&ics(e,c);
 const wCard=w=>`<div class="ev"><div class="when">${esc(L(w,'date'))}</div><dl>${dd('d.where',esc(L(w,'place')))}${dd('d.what',esc(L(w,'what')))}${w.org&&w.org!=='—'?dd('d.by',esc(L(w,'org'))):''}${dd('d.st',tag(w.st)+' '+src(w.s))}</dl></div>`;
 const detHtml=c=>{const mn=c.kind==='city'&&main(c.id),ev=c.kind==='city'?cityEv(c.id).slice().sort((a,b)=>((b===mn)-(a===mn))||(fut(b)-fut(a))||(fut(a)?a.iso.localeCompare(b.iso):b.iso.localeCompare(a.iso))):[],gs=groupsOf(c.id);
  return `<div class="det"><h2>${esc(N(c))}</h2><p class="sub">${esc(EN()?c.name:c.en)}</p>
- ${ev.map(e=>evCard(e,c)).join('')}${worldOf(c).map(wCard).join('')}
+ ${(()=>{const up=ev.filter(e=>e===mn||fut(e)),old=ev.filter(e=>!(e===mn||fut(e))),ws=worldOf(c),rest=old.map(e=>evCard(e,c)).join('')+ws.map(wCard).join(''),n=old.length+ws.length;return up.length?up.map(e=>evCard(e,c)).join('')+(n?`<details class="older"><summary>${t('older').replace('{n}',n)}</summary>${rest}</details>`:''):rest})()}
  <div class="ev"><div class="when">${t('grp')}</div>
  ${gs.length?`<ul class="grp">${gs.map(grpHtml).join('')}</ul>`:`<p class="small">${t('noGrp')}</p>`}
  <p class="small">${t('grpWarn')}</p>
@@ -492,13 +514,19 @@ const ro2=new ResizeObserver(drawTL);ro2.observe(tl);
 
 /* 表格 */
 let ef='all',pg='all';
+const MORE={evRows:8,wRows:6,oRows:6,peRows:8,dRows:8},OPEN=new Set();
+const clip=id=>{const tb=$(id),n=MORE[id],rows=[...tb.rows],wrap=tb.closest('.scroll');rows.forEach((r,i)=>r.classList.toggle('xtra',!OPEN.has(id)&&i>=n));
+ let b=$(id+'More');if(!b){b=document.createElement('button');b.type='button';b.className='btn morebtn';b.id=id+'More';wrap.after(b);b.addEventListener('click',()=>{const was=OPEN.has(id);was?OPEN.delete(id):OPEN.add(id);clip(id);if(was)wrap.scrollIntoView({block:'start'})})}
+ b.hidden=rows.length<=n;b.textContent=OPEN.has(id)?t('less'):t('more').replace('{n}',rows.length)};
+/* 手机上“全部活动”默认只看即将举行的 */
+if(matchMedia('(max-width:600px)').matches){ef='up';document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='up'))}
 const renderEv=()=>{const q=$('q').value.trim().toLowerCase();
  const list=S.EVENTS.filter(e=>{if(ef==='up'&&!fut(e))return false;if(ef==='past'&&fut(e))return false;if(['ok','part','unv'].includes(ef)&&e.st!==ef)return false;return !q||[e.city,e.venue,e.org,e.what,JSON.stringify(e.en||'')].join(' ').toLowerCase().includes(q)}).sort((a,b)=>(a.iso||'9').localeCompare(b.iso||'9')||a.city.localeCompare(b.city,'zh'));
  $('evRows').innerHTML=list.map(e=>`<tr><td><span class="nw">${esc(L(e,'date'))}</span>${e.time?`<br><span class="nw">${esc(L(e,'time'))}</span>`:''}${fut(e)?`<br><span class="soon">${t('soon')}</span>`:''}</td><td>${e.cid&&byId(e.cid)?`<a href="#c-${esc(e.cid)}">${esc(L(e,'city'))}</a>`:esc(L(e,'city'))}</td><td>${esc(hasV(e)?L(e,'venue'):t('na'))}</td><td>${esc(e.org?L(e,'org'):t('na'))}</td><td>${esc(L(e,'what')||'')}</td><td>${esc(e.issue?L(e,'issue'):t('nr'))}</td><td>${tag(e.st)}</td><td>${src(e.s)}</td></tr>`).join('');
- $('evEmpty').hidden=list.length>0};
+ $('evEmpty').hidden=list.length>0;clip('evRows')};
 const renderPe=()=>{const l=S.PEOPLE.filter(p=>pg==='all'||p.g===pg);
  $('peRows').innerHTML=l.map(p=>`<tr><td><b>${esc(L(p,'who'))}</b></td><td>${esc(L(p,'g'))}</td><td>${esc(L(p,'pf'))}</td><td class="nw">${esc(L(p,'date'))}</td><td>${esc(L(p,'what'))}</td><td>${tag(p.st)}</td><td>${src(p.s)}</td></tr>`).join('');
- $('peEmpty').hidden=l.length>0};
+ $('peEmpty').hidden=l.length>0;clip('peRows')};
 document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{ef=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderEv()}));
 document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{pg=b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPe()}));
 $('q').addEventListener('input',renderEv);
@@ -530,6 +558,7 @@ const render=()=>{
  $('pRows').innerHTML=S.PETITIONS.map(p=>`<tr><td>${esc(L(p,'pf'))}</td><td>${esc(L(p,'t'))}</td><td>${esc(L(p,'to'))}</td><td class="num">${esc(L(p,'n'))}</td><td class="nw">${esc(L(p,'at'))}</td><td>${src(p.s)}</td></tr>`).join('');
  $('gapList').innerHTML=(EN()&&S.GAPS_EN?S.GAPS_EN:S.GAPS).map(g=>`<li>${esc(g)}</li>`).join('');
  $('joinList').innerHTML=S.JOIN.map(g=>`<li>${esc(L(g,'t'))} ${src(g.s)}</li>`).join('');
+ ['wRows','oRows','dRows'].forEach(clip);
  $('upd2').textContent=t('last')+S.UPDATED;
 };
 $('lang').addEventListener('click',()=>{lang=EN()?'zh':'en';try{localStorage.setItem('jl-lang',lang)}catch(_){}render()});
