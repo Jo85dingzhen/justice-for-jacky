@@ -221,7 +221,7 @@ tr.xtra{display:none}.morebtn:not([hidden]){display:flex;justify-content:center;
   <div class="mast"><span data-i="mast">梁杰财案 · 全球动员信息汇总</span><span class="r"><span id="upd"></span><button type="button" class="lang" id="lang" aria-label="Switch language">English</button></span></div>
   <figure class="portrait" id="portrait">
    <div class="frame"><img src="assets/jacky.jpg" alt="梁杰财 Jie Cai &quot;Jacky&quot; Liang" onerror="this.closest('figure').classList.add('noimg')"><svg class="mum" viewBox="0 0 100 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M50 62 C50 85 46 100 40 118"/><path d="M48 92 C38 86 30 88 24 94 C34 98 42 97 48 92Z"/></g><g id="pt"><ellipse cx="50" cy="22" rx="6" ry="20" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/></g><g fill="var(--bg)" stroke="currentColor" stroke-width="1.4"><use href="#pt" transform="rotate(30 50 40)"/><use href="#pt" transform="rotate(60 50 40)"/><use href="#pt" transform="rotate(90 50 40)"/><use href="#pt" transform="rotate(120 50 40)"/><use href="#pt" transform="rotate(150 50 40)"/><use href="#pt" transform="rotate(180 50 40)"/><use href="#pt" transform="rotate(210 50 40)"/><use href="#pt" transform="rotate(240 50 40)"/><use href="#pt" transform="rotate(270 50 40)"/><use href="#pt" transform="rotate(300 50 40)"/><use href="#pt" transform="rotate(330 50 40)"/></g><circle cx="50" cy="40" r="6" fill="currentColor"/></svg></div>
-   <figcaption><b data-i="pname">梁杰财</b><span data-i="pname2">Jie Cai "Jacky" Liang</span><small id="credit"></small></figcaption>
+   <figcaption><b data-i="pname">梁杰财</b><span data-i="pname2">Jie Cai "Jacky" Liang</span></figcaption>
   </figure>
   <div class="head">
    <h1 lang="zh">还梁杰财公道</h1>
@@ -385,7 +385,7 @@ const D={
  cdn:['<b>12 月 12 日（星期六）全国 Jacky Liang 日</b>还有<span class="dn">{n}</span>天。各地时间地点见下方一览。','<b>Saturday, Dec 12: National Jacky Liang Day</b><span class="dn">{n}</span> days to go. See the listing below for each city.'],
  cd0:['<b>今天是全国 Jacky Liang 日</b>各地集会时间地点见下方一览。出发前再确认一次。','<b>Today is National Jacky Liang Day</b>See the listing below and double-check before you go.'],
  cdp:['<b>12 月 12 日全国 Jacky Liang 日已举行</b>各地到场情况和后续进展见下方。','<b>National Jacky Liang Day was held on Dec 12</b>Turnout and follow-ups are below.'],
- pname:['梁杰财','Jie Cai "Jacky" Liang'],pname2:['Jie Cai "Jacky" Liang','梁杰财'],credit:['照片：网络流传的悼念图','Photo: memorial image shared online'],
+ pname:['梁杰财','Jie Cai "Jacky" Liang'],pname2:['Jie Cai "Jacky" Liang','梁杰财'],
  'dir.h':['各地集会一览','Where and when'],'dir.ok':['12 月 12 日 · 已公布时间地点','Dec 12 · time and place announced'],'dir.part':['时间地点未确认 · 已举行','Not yet confirmed · already held'],'dir.pl':['美国以外','Outside the US'],
  tba:['待定','TBA'],held:['已举行','Held'],stmt:['侨团声明','Community statement'],noRally:['无线下集会','No rally'],cityOnly:['只公布了城市','City only'],
  back:['← 返回一览','← All locations'],
@@ -583,7 +583,7 @@ const render=()=>{
  $('figs').innerHTML=(EN()&&S.FIGS_EN?S.FIGS_EN:S.FIGS).map(f=>`<div><b data-v="${esc(f[0])}">${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
  if(ANIM&&!figsDone)$('figs').querySelectorAll('b').forEach(b=>b.textContent=numAt(b.dataset.v,0));
  renderCities();renderSide();draw();drawTL();
- $('credit').textContent=t('credit');
+ 
  $('caseRows').innerHTML=S.CASE.map(c=>`<tr><td class="nw"><b>${esc(L(c,'d'))}</b></td><td>${esc(L(c,'t'))}</td><td>${src(c.s)}</td></tr>`).join('');
  renderEv();renderPe();
  const wLink=w=>{const id=w.pid||w.cid;return id&&byId(id)?`<a href="#c-${esc(id)}">${esc(L(w,'place'))}</a>`:esc(L(w,'place'))};
