@@ -365,7 +365,7 @@ const toast=k=>{const el=$('toast');el.textContent=t(k);el.classList.add('show')
 
 /* 地点 */
 const cityEv=id=>S.EVENTS.filter(e=>e.cid===id);
-const main=id=>cityEv(id).find(e=>e.iso==='2026-12-12'&&e.st==='ok')||cityEv(id).find(e=>e.iso==='2026-12-12');
+const main=id=>cityEv(id).find(e=>e.iso==='2026-12-12'&&e.st==='ok')||cityEv(id).find(e=>e.iso==='2026-12-12')||cityEv(id).filter(fut).sort((a,b)=>a.iso.localeCompare(b.iso))[0];
 const groupsOf=id=>G.filter(g=>g.city===id);
 const worldOf=p=>S.WORLD.filter(w=>p.kind==='city'?w.cid===p.id:w.pid===p.id);
 const tmin=e=>{const m=/(\d{1,2}):(\d{2})/.exec(e?.time||'');return m?+m[1]*60+ +m[2]:9999};
@@ -442,9 +442,10 @@ const nav=(e,c)=>`https://www.google.com/maps/search/?api=1&query=${encodeURICom
 
 /* 右栏：一览 / 详情 */
 const liSub=c=>{const m=main(c.id);if(c.kind==='place')return [t('noRally'),''];if(!m){const last=cityEv(c.id).slice().sort((a,b)=>b.iso.localeCompare(a.iso))[0];return [last?t('held'):t('stmt'),last?L(last,'date'):'']}
- return m.st==='ok'?[L(m,'time'),hasV(m)?L(m,'venue'):'']:[/\d/.test(m.time||'')?L(m,'time')+' · '+t(ST[m.st]||'st.unv'):t('tba'),hasV(m)?L(m,'venue'):t('cityOnly')]};
+ const pre=m.iso!=='2026-12-12'?L(m,'date')+' ':'';
+ return m.st==='ok'?[pre+L(m,'time'),hasV(m)?L(m,'venue'):'']:[/\d/.test(m.time||'')?pre+L(m,'time')+' · '+t(ST[m.st]||'st.unv'):t('tba'),hasV(m)?L(m,'venue'):t('cityOnly')]};
 const li=c=>{const [tm,v]=liSub(c);return `<button type="button" class="li" data-c="${c.id}" aria-pressed="${c.id===sel}"><span class="t">${esc(tm)}</span><span><span class="c">${esc(N(c))}</span>${v?`<span class="v">${esc(v)}</span>`:''}</span></button>`};
-const renderCities=()=>{$('cities').innerHTML=`<h3>${t('dir.ok')}</h3><div class="row">${C.filter(c=>c.lv==='ok').map(li).join('')}</div><h3>${t('dir.part')}</h3><div class="row">${C.filter(c=>c.lv!=='ok').map(li).join('')}</div><h3>${t('dir.pl')}</h3><div class="row">${P.map(li).join('')}</div>`};
+const renderCities=()=>{$('cities').innerHTML=`<h3>${t('dir.ok')}</h3><div class="row">${C.filter(c=>!c.intl&&c.lv==='ok').map(li).join('')}</div><h3>${t('dir.part')}</h3><div class="row">${C.filter(c=>!c.intl&&c.lv!=='ok').map(li).join('')}</div><h3>${t('dir.pl')}</h3><div class="row">${[...C.filter(c=>c.intl),...P].map(li).join('')}</div>`};
 const grpHtml=g=>{const exp=g.expires&&pd(g.expires)<today,pf=D.pf[g.type];
  const act=g.qr?`<img src="${safeUrl(g.qr)}" alt="${esc(g.name)}" data-qr="${safeUrl(g.qr)}" data-cap="${esc(g.name)}">`:g.url?`<a class="btn pri" href="${safeUrl(g.url)}" target="_blank" rel="noopener">${t(g.type==='contact'?'open':'join')}</a>`:'';
  const meta=[g.by&&t('gSrc')+esc(g.by),g.added&&esc(g.added)+t('gAdd'),g.expires&&(exp?`<span class="x">${t('gOld')}</span>`:EN()?t('gExp')+esc(g.expires):esc(g.expires)+t('gExp')),g.note&&esc(g.note)].filter(Boolean).join(' · ');
