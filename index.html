@@ -483,7 +483,7 @@ const drawTL=()=>{const W=tl.clientWidth,H=tl.clientHeight;if(!W||!TL.length)ret
  const L0=24,R0=24,y=H/2,a=pd(TL[0].iso),b=pd(TL[TL.length-1].iso),span=(b-a)||1,x=d=>L0+(W-L0-R0)*((pd(d)-a)/span),narrow=W<560;
  let o=`<line x1="${L0}" y1="${y}" x2="${W-R0}" y2="${y}" stroke="currentColor" stroke-width="1.5"/>`;
  const tx=L0+(W-L0-R0)*((today-a)/span);
- if(tx>=L0&&tx<=W-R0)o+=`<line x1="${tx}" y1="${y-46}" x2="${tx}" y2="${y+46}" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="3 4"/><text x="${tx}" y="${y-52}" text-anchor="middle" style="font-size:13px">${t('today')}</text>`;
+ if(tx>=L0&&tx<=W-R0)o+=`<line x1="${tx}" y1="${y-60}" x2="${tx}" y2="${y+46}" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="3 4"/><text x="${tx}" y="${y-66}" text-anchor="middle" style="font-size:13px">${t('today')}</text>`;
  TL.forEach((c,i)=>{const X=x(c.iso),upr=i%2===0,f=pd(c.iso)>today,ty=upr?y-22:y+36,an=X<L0+60?'start':X>W-R0-60?'end':'middle';
   o+=`<circle cx="${X}" cy="${y}" r="${f?7:5}" fill="${f?'#f26a1b':'currentColor'}"/><text x="${X}" y="${ty}" text-anchor="${an}" font-weight="700">${esc(c.d.replace(/^2026-/,'').replace('-','/'))}</text><text x="${X}" y="${ty+(upr?-18:18)}" text-anchor="${an}">${esc(narrow?L(c,'ks'):L(c,'k'))}</text>`});
  tl.innerHTML=o};
