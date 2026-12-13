@@ -2,6 +2,8 @@
 
 梁杰财（Jie Cai "Jacky" Liang）案的全球动员信息汇总网站：12/12「全国 Jacky Liang 日」各城市集会的时间地点、群聊，以及筹款、请愿和各方表态。每条信息都附来源，未经证实的会标出来。
 
+网址：https://justiceforjackyliang.com
+
 ## 文件
 
 | 文件 | 内容 |
