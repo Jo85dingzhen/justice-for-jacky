@@ -88,7 +88,8 @@ h1{margin:0;white-space:nowrap;font:400 clamp(40px,14vw,124px)/1 "Ma Shan Zheng"
 .side{border-left:1px solid var(--line);padding-left:24px}
 .cities{margin-top:26px}
 .cities h2{font-size:24px;margin:0;border-bottom:1px solid var(--ink);padding-bottom:6px}
-.cities h3{font:700 13px "Noto Sans SC",sans-serif;color:var(--mute);margin:16px 0 0}
+.cities h3{font:700 13px "Noto Sans SC",sans-serif;color:var(--mute);margin:16px 0 0}.cities h3 .n{font-weight:400;margin-left:8px}
+.row.cut .li.x:not(.on){display:none}.dmore{display:flex;justify-content:center;width:100%;margin-top:8px}
 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(12.5em,1fr));border-left:1px solid var(--line)}
 .li{position:relative;display:block;text-align:left;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 12px;cursor:pointer;min-height:44px;line-height:1.4;font-family:"Noto Sans SC",sans-serif}
 .lb{display:block;width:100%;text-align:left;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}.lb::after{content:"";position:absolute;inset:0}
@@ -405,7 +406,7 @@ const D={
  cd0:['<b>今天是全国 Jacky Liang 日</b>各地集会时间地点见下方一览。出发前再确认一次。','<b>Today is National Jacky Liang Day</b>See the listing below and double-check before you go.'],
  cdp:['<b>12 月 12 日全国 Jacky Liang 日已举行</b>各地到场情况和后续进展见下方。','<b>National Jacky Liang Day was held on Dec 12</b>Turnout and follow-ups are below.'],
  pname:['梁杰财','Jie Cai "Jacky" Liang'],pname2:['Jie Cai "Jacky" Liang','梁杰财'],
- 'dir.h':['各地集会一览','Where and when'],'dir.ok':['12 月 12 日 · 已公布时间地点','Dec 12 · time and place announced'],'dir.part':['时间地点未确认 · 已举行','Not yet confirmed · already held'],'dir.pl':['美国以外','Outside the US'],
+ 'dir.h':['各地集会一览','Where and when'],'dir.ok':['12 月 12 日 · 时间地点已证实','Dec 12 · time and place confirmed'],'dir.part':['部分公开、未证实或其他日期','Partly confirmed, unverified or other dates'],'dir.pl':['美国以外','Outside the US'],
  tba:['待定','TBA'],held:['已举行','Held'],stmt:['侨团声明','Community statement'],noRally:['无线下集会','No rally'],cityOnly:['只公布了城市','City only'],
  back:['← 返回一览','← All locations'],
  'd.where':['地点','Where'],'d.org':['主办','Organizer'],'d.what':['内容','What'],'d.issue':['变动','Changes'],'d.st':['状态','Status'],'d.by':['发起','Started by'],
@@ -528,8 +529,12 @@ const byDate=(a,f)=>a.map((x,i)=>({x,i,k:dk(f(x))})).sort((p,q)=>(!p.k)-(!q.k)||
 const liSub=c=>{const m=main(c.id);if(c.kind==='place')return [t('noRally'),''];if(!m){const last=cityEv(c.id).slice().sort((a,b)=>b.iso.localeCompare(a.iso))[0];return [last?t('held'):t('stmt'),last?L(last,'date'):'']}
  const pre=m.iso!=='2026-12-12'?L(m,'date')+' ':'';
  return m.st==='ok'?[pre+L(m,'time'),hasV(m)?L(m,'venue'):'',hasV(m)&&m]:[/\d/.test(m.time||'')?pre+L(m,'time')+' · '+t(ST[m.st]||'st.unv'):t('tba'),hasV(m)?L(m,'venue'):t('cityOnly'),hasV(m)&&m]};
-const li=c=>{const [tm,v,ev]=liSub(c);return `<div class="li${c.id===sel?' on':''}" data-c="${c.id}"><button type="button" class="lb" aria-pressed="${c.id===sel}"><span class="t">${esc(tm)}</span><span class="c">${esc(N(c))}</span></button>${v?mapA(ev,esc(v),'v'):''}</div>`};
-const renderCities=()=>{$('cities').innerHTML=`<h3>${t('dir.ok')}</h3><div class="row">${C.filter(c=>!c.intl&&c.lv==='ok').map(li).join('')}</div><h3>${t('dir.part')}</h3><div class="row">${C.filter(c=>!c.intl&&c.lv!=='ok').map(li).join('')}</div><h3>${t('dir.pl')}</h3><div class="row">${[...C.filter(c=>c.intl),...P].map(li).join('')}</div>`};
+const li=(c,x)=>{const [tm,v,ev]=liSub(c);return `<div class="li${c.id===sel?' on':''}${x?' x':''}" data-c="${c.id}"><button type="button" class="lb" aria-pressed="${c.id===sel}"><span class="t">${esc(tm)}</span><span class="c">${esc(N(c))}</span></button>${v?mapA(ev,esc(v),'v'):''}</div>`};
+/* 城市多了以后，每组先只显示前两行，点“显示全部”展开；选中的城市始终显示 */
+const DOPEN=new Set();
+const dirSec=(k,l)=>{if(!l.length)return '';const lim=matchMedia('(max-width:600px)').matches?6:10,o=DOPEN.has(k);
+ return `<h3>${t(k)}<span class="n">${l.length}</span></h3><div class="row${o?'':' cut'}">${l.map((c,i)=>li(c,i>=lim)).join('')}</div>${l.length>lim?`<button type="button" class="btn dmore" data-k="${k}">${o?t('less'):t('more').replace('{n}',l.length)}</button>`:''}`};
+const renderCities=()=>{$('cities').innerHTML=dirSec('dir.ok',C.filter(c=>!c.intl&&c.lv==='ok'))+dirSec('dir.part',C.filter(c=>!c.intl&&c.lv!=='ok'))+dirSec('dir.pl',[...C.filter(c=>c.intl),...P])};
 const grpHtml=g=>{const exp=g.expires&&pd(g.expires)<today,pf=D.pf[g.type];
  const act=g.qr?`<img src="${safeUrl(g.qr)}" alt="${esc(g.name)}" data-qr="${safeUrl(g.qr)}" data-cap="${esc(g.name)}">`:g.url?`<a class="btn pri" href="${safeUrl(g.url)}" target="_blank" rel="noopener">${t(g.type==='contact'?'open':'join')}</a>`:'';
  const meta=[g.by&&t('gSrc')+esc(g.by),g.added&&esc(g.added)+t('gAdd'),g.expires&&(exp?`<span class="x">${t('gOld')}</span>`:EN()?t('gExp')+esc(g.expires):esc(g.expires)+t('gExp')),g.note&&esc(g.note)].filter(Boolean).join(' · ');
@@ -553,7 +558,7 @@ const pick=(id,go)=>{const c=byId(id);if(!c)return;sel=id;
  if(go)fly([-c.ll[0],-c.ll[1]+(c.kind==='city'?4:0)],Math.max(zoom,c.kind==='city'?3:2));else draw();
  renderSide();
  const tg=innerWidth<900?$('side'):$('stage'),r=tg.getBoundingClientRect();if(r.top<-40||r.top>innerHeight*.6)tg.scrollIntoView({behavior:'smooth'})};
-$('cities').addEventListener('click',e=>{if(e.target.closest('a'))return;const l=e.target.closest('.li');if(l)pick(l.dataset.c,true)});
+$('cities').addEventListener('click',e=>{const d=e.target.closest('.dmore');if(d){const k=d.dataset.k,was=DOPEN.has(k);was?DOPEN.delete(k):DOPEN.add(k);renderCities();if(was)$('cities').querySelector(`[data-k="${k}"]`)?.previousElementSibling.previousElementSibling.scrollIntoView({block:'nearest'});return}if(e.target.closest('a'))return;const l=e.target.closest('.li');if(l)pick(l.dataset.c,true)});
 $('side').addEventListener('click',async e=>{
  const q=e.target.closest('[data-qr]');if(q){$('qrImg').src=q.dataset.qr;$('qrCap').textContent=q.dataset.cap;$('qrDlg').showModal();return}
  const b=e.target.closest('[data-ics]');if(b){const [cid,iso,time]=b.dataset.ics.split('|'),ev=S.EVENTS.find(x=>x.cid===cid&&x.iso===iso&&x.time===time),c=byId(cid),tx=ev&&ics(ev,c);if(!tx)return;
