@@ -50,6 +50,7 @@ button{font:inherit;color:inherit}
 h1{margin:0;white-space:nowrap;font:400 clamp(40px,14vw,124px)/1 "Ma Shan Zheng","STKaiti","KaiTi",serif}
 .en{font:700 clamp(18px,2vw,23px)/1.3 "Noto Serif SC",serif;margin:8px 0 0}
 .lede{max-width:40em;margin:12px auto 0;text-align:left}
+.notice[hidden]{display:none}
 .notice{display:inline-block;border:1px solid var(--ink);padding:12px 18px;font-size:16px;line-height:1.6;margin-top:16px;text-align:left;max-width:40em}
 .notice b{display:block;font-size:20px;line-height:1.35;margin-bottom:4px}
 .stage{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0 36px;padding-top:20px}
@@ -227,6 +228,60 @@ html[lang=en] .stack td::before{content:attr(data-l) ": "}
 tr.xtra{display:none}.morebtn:not([hidden]){display:flex;justify-content:center;width:100%;margin-top:10px}
 .tools input{margin-left:0}
 }
+/* 现场影像 */
+#photos{position:relative;margin:30px 0 18px;padding:12px 0 14px;border-block:3px solid var(--ink);border-bottom-width:1px}
+.story-anchor{position:absolute;left:0;top:0}
+.photo-heading,.photo-controls,.story-actions,.more-photos{display:flex;align-items:center;gap:10px}
+.photo-heading{justify-content:space-between;margin-bottom:14px}
+.photo-heading h2{font-size:clamp(23px,2.3vw,30px);line-height:1.3;margin:0;font-weight:900;letter-spacing:.04em}
+.photo-controls button{background:none;font:20px/1 system-ui;border:1px solid var(--line);min-width:44px;min-height:44px;cursor:pointer}
+.photo-controls button:hover{background:var(--soft)}
+.photo-controls button:focus-visible,#storyStrip a:focus-visible{outline:2px solid var(--flame);outline-offset:2px}
+#storyPosition,#photoPosition{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;margin-right:6px}
+.photo-lead{display:grid;grid-template-columns:1.75fr 1fr;gap:clamp(24px,3.5vw,52px);align-items:center}
+.photo-lead figure{margin:0}
+#storyPicture{display:block;background:var(--soft);touch-action:pan-y pinch-zoom}
+#storyImage,#storyStrip img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+#storyCredit,#photoSource{font-size:13px;color:var(--mute);line-height:1.55;padding-top:7px}
+.story-kicker{font-size:14px;letter-spacing:.06em;color:var(--mute);font-weight:600}
+.story-kicker::before{content:"";display:inline-block;background:var(--flame);width:7px;height:7px;vertical-align:2px;margin-right:10px;border-radius:50%}
+.story-copy h3{font-size:clamp(25px,2.75vw,39px);line-height:1.4;margin:14px 0;font-weight:900;text-wrap:balance}
+#storyTitle{text-decoration:none}
+#storyTitle:hover{text-decoration:underline;text-decoration-thickness:1px}
+.story-copy p{line-height:1.85;margin:0 0 24px}
+.story-actions,.more-photos{flex-wrap:wrap}
+#storyStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,32px);margin:18px 0 14px}
+#storyStrip a{display:flex;align-items:center;gap:14px;border-top:2px solid var(--line);padding:12px 0 0;text-decoration:none;font-size:16px;line-height:1.45}
+#storyStrip a:hover{border-color:var(--ink)}
+#storyStrip a[aria-current]{border-color:var(--flame);font-weight:700}
+#storyStrip img{width:29%;max-width:114px}
+#storyStrip time{display:block;color:var(--mute);font-size:13px;letter-spacing:.05em;margin-bottom:3px;font-weight:400}
+.more-photos{border-top:1px solid var(--line);padding-top:12px;gap:6px 20px;font-size:14px}
+.more-photos small{margin-left:auto;color:var(--mute);font-size:13px}
+.story-jump{display:inline-block;font-weight:600;margin-top:5px;text-underline-offset:4px}
+.story-links{display:flex;gap:0 14px;flex-wrap:wrap}
+.ev .story-jump{font-size:15px}
+#photoViewer{color:var(--ink);background:var(--bg);padding:14px;border:0;width:min(94vw,1220px);max-width:none;max-height:96dvh}
+#photoViewer::backdrop{background:rgba(0,0,0,.86)}
+#photoViewer img{max-height:67vh;max-height:67dvh;object-fit:contain;background:#111;touch-action:pan-y pinch-zoom}
+#photoViewer p{margin:8px 0 0;font-size:16px;line-height:1.5}
+#photoPosition{margin-right:auto}
+#photoViewer .photo-controls{margin-bottom:10px}
+#photoClose{font:16px/1.3 "Noto Sans SC",sans-serif;padding:0 10px}
+@media(max-width:960px){.photo-lead{grid-template-columns:1.35fr 1fr;gap:20px}.story-copy p{font-size:16px;margin-bottom:16px}.more-photos small{margin-left:0}}
+@media(max-width:760px){
+ #photos{margin:22px 0 12px}
+ .photo-lead{grid-template-columns:1fr;gap:14px}
+ .story-copy h3{margin:6px 0 8px}
+ #storyStrip{gap:10px}
+ #storyStrip a{display:block;font-size:14px;padding-top:7px}
+ #storyStrip img{width:100%;max-width:none;margin-bottom:6px}
+ #storyStrip time{font-size:12px}
+ .more-photos{gap:6px 14px}
+ .more-photos b,.more-photos small{width:100%}
+ #photoViewer{padding:10px}
+ .story-actions .btn{font-size:14px;padding:5px 10px}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -244,6 +299,38 @@ tr.xtra{display:none}.morebtn:not([hidden]){display:flex;justify-content:center;
    <p class="lede" id="lede"></p>
    <div class="notice" id="count"></div>
   </div>
+  <section id="photos" aria-labelledby="photosTitle">
+   <span id="photos-family" class="story-anchor"></span><span id="photos-bridge" class="story-anchor"></span>
+   <div class="photo-heading">
+    <h2 id="photosTitle" data-i="photosNav">现场影像</h2>
+    <div class="photo-controls sans">
+     <span id="storyPosition"></span>
+     <button id="storyPrev" type="button">←</button><button id="storyNext" type="button">→</button>
+    </div>
+   </div>
+   <div class="photo-lead">
+    <figure>
+     <a id="storyPicture" target="_blank" rel="noopener noreferrer"><img id="storyImage" width="960" height="640" alt=""></a>
+     <figcaption id="storyCredit" class="sans"></figcaption>
+    </figure>
+    <div class="story-copy" aria-live="polite" aria-atomic="true">
+     <div class="story-kicker sans"><time id="storyDate"></time> · <span id="storyPlace" data-i="storyPlace"></span></div>
+     <h3><a id="storyTitle" target="_blank" rel="noopener noreferrer"></a></h3>
+     <p id="storyIntro"></p>
+     <div class="story-actions">
+      <a id="storyReport" class="btn pri" target="_blank" rel="noopener noreferrer"></a>
+      <button class="btn" id="storyAlbum" aria-haspopup="dialog" type="button"></button>
+     </div>
+    </div>
+   </div>
+   <div id="storyStrip" class="sans"></div>
+   <div class="more-photos sans">
+    <b data-i="morePhotos">更多现场图集</b>
+    <a href="https://gsmglobalnews.com/article/d20261212-liangphotos1.html" target="_blank" rel="noopener noreferrer" data-i="calRallies"></a>
+    <a href="https://gsmglobalnews.com/article/d20261212-liangphotos2.html" target="_blank" rel="noopener noreferrer" data-i="moreRallies"></a>
+    <small data-i="externalNote"></small>
+   </div>
+  </section>
   <div class="stage" id="stage">
    <div>
     <div class="globe" id="globe">
@@ -269,7 +356,7 @@ tr.xtra{display:none}.morebtn:not([hidden]){display:flex;justify-content:center;
 </header>
 
 <nav class="scroll" aria-label="目录">
- <a href="#case" data-i="n.case">案情</a><a href="#events" data-i="n.events">全部活动</a><a href="#world" data-i="n.world">海外与侨团</a><a href="#official" data-i="n.official">官方表态</a><a href="#money" data-i="n.money">筹款</a><a href="#petitions" data-i="n.pet">请愿</a><a href="#people" data-i="n.people">公众人物</a><a href="#gaps" data-i="n.gaps">待核实</a><a href="#join" data-i="n.join">如何参与</a><a href="#method" data-i="n.method">关于本页</a>
+ <a href="#case" data-i="n.case">案情</a><a href="#photos" data-i="photosNav">现场影像</a><a href="#events" data-i="n.events">全部活动</a><a href="#world" data-i="n.world">海外与侨团</a><a href="#official" data-i="n.official">官方表态</a><a href="#money" data-i="n.money">筹款</a><a href="#petitions" data-i="n.pet">请愿</a><a href="#people" data-i="n.people">公众人物</a><a href="#gaps" data-i="n.gaps">待核实</a><a href="#join" data-i="n.join">如何参与</a><a href="#method" data-i="n.method">关于本页</a>
 </nav>
 
 <section class="band sec" id="case"><div class="wrap">
@@ -359,6 +446,17 @@ tr.xtra{display:none}.morebtn:not([hidden]){display:flex;justify-content:center;
  <p><a href="#top" data-i="ft.top">回到顶部</a></p>
 </div></footer>
 
+<dialog id="photoViewer" aria-labelledby="photoCaption">
+ <div class="photo-controls sans">
+  <span id="photoPosition"></span>
+  <button type="button" id="photoPrev">←</button>
+  <button type="button" id="photoNext">→</button>
+  <button type="button" id="photoClose" data-i="close" autofocus>关闭</button>
+ </div>
+ <img id="photoDisplay" alt="">
+ <p id="photoCaption" aria-live="polite"></p>
+ <div id="photoSource" class="sans"></div>
+</dialog>
 <dialog id="qrDlg"><img id="qrImg" alt=""><p id="qrCap"></p><form method="dialog"><button class="btn" data-i="close">关闭</button></form></dialog>
 <div class="toast" id="toast" role="status"></div>
 <div class="cv" aria-hidden="true"><i id="cSea" style="color:var(--sea)"></i><i id="cLand" style="color:var(--landc)"></i><i id="cCoast" style="color:var(--coast)"></i><i id="cGrat" style="color:var(--grat)"></i></div>
@@ -376,6 +474,14 @@ const safeUrl=u=>/^(https?:\/\/|assets\/)/.test(String(u||''))?esc(u):'#';
 
 /* 语言 */
 const D={
+ photosNav:['现场影像','Photo stories'],storyPlace:['纽约 · 布鲁克林','Brooklyn, NY'],
+ storyPrev:['上一篇报道','Previous story'],storyNext:['下一篇报道','Next story'],
+ readStory:['阅读报道','Read story'],photoAlbum:['查看组图（{n} 张）','View {n} photos'],
+ photoPrivacy:['读者提供 · 现场人脸已打码','Photo supplied to this site · Faces pixelated'],
+ morePhotos:['更多现场图集 · GSM Global','More photos · GSM Global'],
+ calRallies:['加州三地集会 ↗','California rallies ↗'],moreRallies:['多城游行与悼念 ↗','Marches and vigils across the US ↗'],
+ externalNote:['外部报道和图集可能露出参与者正脸。','External reports and galleries may show recognizable faces.'],
+ photoPrev:['上一张','Previous photo'],photoNext:['下一张','Next photo'],photoOpen:['查看大图','Enlarge photo'],
  mast:['梁杰财案 · 全球动员信息汇总','The Jacky Liang case · worldwide mobilization'],
  gload:['地球加载中…','Loading the globe…'],gfail:['地球没加载出来（可能网络拦截了 d3），右侧和下方的列表仍可使用。','The globe could not load (d3 may be blocked). The lists still work.'],
  'v.us':['美国','US'],'v.ne':['美东','US East'],'v.world':['全球','World'],'v.china':['中国','China'],
@@ -401,7 +507,7 @@ const D={
  'gap.h':['还没查清的事','Still unclear'],'join.h':['想参与，可以这样做','How you can help'],
  'ft.h':['关于本页','About this page'],'ft.p1':['本页由志愿者根据公开报道和主办方公告整理，','This page is put together by volunteers from public reporting and organizer announcements. '],'ft.p1b':['与梁家、GoFundMe 筹款发起人和各地活动主办方都没有关系，也不收任何捐款','It is not affiliated with the Liang family, the GoFundMe organizer or any event organizer, and it does not collect donations.'],'ft.p1c':['。群聊和活动信息都经过人工核实后才上架。',' Group chats and event details are checked by a person before they go up.'],'ft.p2':['每条都附来源。标“未证实”的不要当成事实转发；数字以来源页面为准。','Every item has a source. Do not share “unverified” items as fact; the source page is final for numbers.'],'ft.top':['回到顶部','Back to top'],
  close:['关闭','Close'],
- upd:['信息截至 {d}（美东），每天更新','Updated {d} (US Eastern), daily'],
+ upd:['案情与活动表截至 {d}（美东）','Case and event listings as of {d} (Eastern)'],
  cdn:['<b>12 月 12 日（星期六）全国 Jacky Liang 日</b>还有<span class="dn">{n}</span>天。各地时间地点见下方一览。','<b>Saturday, Dec 12: National Jacky Liang Day</b><span class="dn">{n}</span> days to go. See the listing below for each city.'],
  cd0:['<b>今天是全国 Jacky Liang 日</b>各地集会时间地点见下方一览。出发前再确认一次。','<b>Today is National Jacky Liang Day</b>See the listing below and double-check before you go.'],
  cdp:['<b>12 月 12 日全国 Jacky Liang 日已举行</b>各地到场情况和后续进展见下方。','<b>National Jacky Liang Day was held on Dec 12</b>Turnout and follow-ups are below.'],
@@ -543,6 +649,7 @@ const dd=(k,v,c)=>v?`<dt>${t(k)}</dt><dd${c?` class="${c}"`:''}>${v}</dd>`:'';
 const evCard=(e,c)=>{const soon=fut(e),cal=soon&&ics(e,c);
  return `<div class="ev"><div class="when">${esc(L(e,'date'))}${e.time?' · '+esc(L(e,'time')):''}${soon?` <span class="soon">${t('soon')}</span>`:''}</div>
  <dl>${dd('d.where',hasV(e)&&mapA(e,esc(L(e,'venue'))),'w')}${dd('d.org',e.org&&esc(L(e,'org')))}${dd('d.what',e.what&&esc(L(e,'what')))}${dd('d.issue',e.issue&&esc(L(e,'issue')))}${dd('d.st',tag(e.st)+' '+src(e.s))}</dl>
+ ${storyLinks(e)}
  ${soon&&(e.map||cal)?`<div class="acts">${e.map?`<a class="btn" href="${mapU(e)}" target="_blank" rel="noopener">${t('nav')}</a>`:''}${cal?`<button type="button" class="btn" data-ics="${esc(e.cid)}|${esc(e.iso)}|${esc(e.time)}">${t('cal')}</button>`:''}</div>`:''}</div>`};
 const wCard=w=>`<div class="ev"><div class="when">${esc(L(w,'date'))}</div><dl>${dd('d.where',esc(L(w,'place')))}${dd('d.what',esc(L(w,'what')))}${w.org&&w.org!=='—'?dd('d.by',esc(L(w,'org'))):''}${dd('d.st',tag(w.st)+' '+src(w.s))}</dl></div>`;
 const detHtml=c=>{const mn=c.kind==='city'&&main(c.id),ev=c.kind==='city'?cityEv(c.id).slice().sort((a,b)=>((b===mn)-(a===mn))||(fut(b)-fut(a))||(fut(a)?a.iso.localeCompare(b.iso):b.iso.localeCompare(a.iso))):[],gs=groupsOf(c.id);
@@ -591,7 +698,7 @@ const renderEv=()=>{const q=$('q').value.trim().toLowerCase();
  const l0=S.EVENTS.filter(e=>{if(ef==='up'&&!fut(e))return false;if(ef==='past'&&fut(e))return false;if(['ok','part','unv'].includes(ef)&&e.st!==ef)return false;return !q||[e.city,e.venue,e.org,e.what,JSON.stringify(e.en||'')].join(' ').toLowerCase().includes(q)}).sort((a,b)=>a.city.localeCompare(b.city,'zh'));
  const list=byDate(l0,e=>e.iso);
  const org=e=>e.org&&e.org!=='—'?`<span class="cl">${t('d.org')}${t('colon')}${esc(L(e,'org'))}</span>`:'';
- $('evRows').innerHTML=list.map(e=>`<tr><td><b class="nw">${esc(L(e,'date'))}</b>${e.time?`<br><span class="nw">${esc(L(e,'time'))}</span>`:''}${fut(e)?`<br><span class="soon">${t('soon')}</span>`:''}</td><td><b class="cty">${e.cid&&byId(e.cid)?`<a href="#c-${esc(e.cid)}">${esc(L(e,'city'))}</a>`:esc(L(e,'city'))}</b>${hasV(e)?`<span class="cl">${mapA(e,esc(L(e,'venue')))}</span>`:''}</td><td>${esc(L(e,'what')||'')}${org(e)}${e.issue?`<span class="cl chg">${t('d.issue')}${t('colon')}${esc(L(e,'issue'))}</span>`:''}</td><td class="ss">${tag(e.st)}${src(e.s)}</td></tr>`).join('');
+ $('evRows').innerHTML=list.map(e=>`<tr><td><b class="nw">${esc(L(e,'date'))}</b>${e.time?`<br><span class="nw">${esc(L(e,'time'))}</span>`:''}${fut(e)?`<br><span class="soon">${t('soon')}</span>`:''}</td><td><b class="cty">${e.cid&&byId(e.cid)?`<a href="#c-${esc(e.cid)}">${esc(L(e,'city'))}</a>`:esc(L(e,'city'))}</b>${hasV(e)?`<span class="cl">${mapA(e,esc(L(e,'venue')))}</span>`:''}</td><td>${esc(L(e,'what')||'')}${org(e)}${e.issue?`<span class="cl chg">${t('d.issue')}${t('colon')}${esc(L(e,'issue'))}</span>`:''}${storyLinks(e)}</td><td class="ss">${tag(e.st)}${src(e.s)}</td></tr>`).join('');
  $('evEmpty').hidden=list.length>0;clip('evRows')};
 const renderPe=()=>{const l=byDate(S.PEOPLE.filter(p=>pg==='all'||p.g===pg),p=>p.date);
  $('peRows').innerHTML=l.map(p=>`<tr><td><b>${esc(L(p,'who'))}</b><span class="cl">${[L(p,'g'),L(p,'pf'),L(p,'date')].filter(Boolean).map(esc).join(' · ')}</span></td><td>${esc(L(p,'what'))}</td><td class="ss">${tag(p.st)}${src(p.s)}</td></tr>`).join('');
@@ -601,17 +708,136 @@ document.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>
 document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{pg=b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPe()}));
 $('q').addEventListener('input',renderEv);
 
+/* 影像与活动按日期、地点和城市关联。同城同日可能有多场。 */
+const vigilMap='Fort Hamilton Pkwy & 44th St, Brooklyn, NY';
+const vigilSource='https://commons.wikimedia.org/wiki/File:Community_Candlelight_Vigil_after_the_Killing_of_Jacky_Jie_Cai_Liang_-_Fort_Hamilton_Parkway,_Brooklyn,_New_York_City_-_2026-12-12_-_';
+const stories=[
+ {id:'photos',date:'2026-12-12',map:vigilMap,
+  label:'烛光追思会',title:'高架桥下，人们举起了梁杰财的照片',
+  intro:'傍晚，布鲁克林的 Fort Hamilton Parkway 地铁站外，人们举起烛灯和白菊。梁杰财的表弟吴继明在追思会上唱了《每一个晚上》。',
+  outlet:'世界日报',url:'https://www.worldjournal.com/wj/story/121470/9936942',
+  en:{label:'Candlelight vigil',title:'A portrait above the crowd in Brooklyn',
+   intro:'At dusk, people raised candles and white chrysanthemums outside Fort Hamilton Parkway station. Jimmy Wu sang “Every Night” in tribute to his cousin Jacky Liang.',
+   outlet:'World Journal (中文)'},
+  photos:[
+   {file:'brooklyn-1212-011.jpg',source:vigilSource+'011.jpg',caption:'人群中，有人举起梁杰财的黑白肖像。',en:{caption:'A mourner holds up a black-and-white portrait of Jacky Liang.'}},
+   {file:'brooklyn-1212-candles.webp',caption:'地铁站楼梯下，人们俯身点亮蜡烛。',en:{caption:'Mourners light candles beneath the station stairs.'}},
+   {file:'brooklyn-1212-014.jpg',source:vigilSource+'014.jpg',caption:'鲜花和烛光旁，放着一张写有“We’re JACKY”的牌子。',en:{caption:'A “We’re JACKY” sign lies beside the flowers and candles.'}}
+  ]},
+ {id:'photos-family',date:'2026-12-12',map:vigilMap,
+  label:'家属到场',title:'儿子随家人来到父亲遇袭的车站',
+  intro:'12 月 12 日，梁杰财的儿子和姐姐来到布鲁克林，参加社区烛光追思会。家人在他遇袭的站台上祭奠。',outlet:'ABC7 纽约台',
+  url:'https://abc7ny.com/post/family-jacky-liang-attends-candlelight-vigil-subway-station-where-he-was-attacked/20154075/',
+  en:{label:'The family at the station',title:'Liang’s son joins his family at the station',
+   intro:'Jacky Liang’s son and sister attended the December 12 vigil in Brooklyn. The family paid tribute on the platform where he was attacked.',outlet:'ABC7 New York'},
+  photos:[
+   {file:'brooklyn-1212-family.webp',caption:'追思会现场，手持白玫瑰的人们陪伴家属前行。',en:{caption:'People carrying white roses accompany the family at the vigil.'}},
+   {file:'brooklyn-1212-019.jpg',source:vigilSource+'019.jpg',caption:'Fort Hamilton Parkway 站牌下，梁杰财的照片前摆着白花。',en:{caption:'White flowers stand in front of Liang’s portrait at Fort Hamilton Parkway station.'}}
+  ]},
+ {id:'photos-bridge',date:'2026-12-05',map:'Cadman Plaza Park, Brooklyn, NY',
+  label:'布鲁克林大桥游行',title:'游行队伍走过布鲁克林大桥',
+  intro:'人们在卡德曼广场公园集合，沿大桥向曼哈顿市政厅走去。他们为梁杰财讨公道，也呼吁改善地铁和社区治安。',
+  outlet:'世界日报',url:'https://www.worldjournal.com/wj/story/121172/9923124',
+  en:{label:'Brooklyn Bridge march',title:'Marchers cross the Brooklyn Bridge',
+   intro:'Starting at Cadman Plaza Park, marchers crossed the bridge toward City Hall in Manhattan. They called for justice for Jacky Liang and safer subways and neighborhoods.',outlet:'World Journal (中文)'},
+  photos:[{file:'brooklyn-1205-029.jpg',source:'https://commons.wikimedia.org/wiki/File:March_for_Justice_and_Public_Safety_in_memory_of_Jacky_Jie_Cai_Liang_in_New_York_City_on_December_5,_2026_-_029.jpg',caption:'从布鲁克林望向曼哈顿，游行队伍沿桥面前行。',en:{caption:'Marchers head toward Manhattan on the Brooklyn Bridge.'}}]}
+];
+const storyLinks=e=>{
+ if(e.cid!=='brooklyn')return '';
+ const links=stories.filter(s=>s.date===e.iso&&s.map===e.map).map(s=>
+ '<a class="story-jump sans" href="#'+s.id+'">'+t('photosNav')+' · '+esc(L(s,'label'))+' ↑</a>').join('');
+ return links?'<div class="story-links">'+links+'</div>':'';
+};
+const galleryFile=p=>'assets/gallery/'+p.file;
+const photoCredit=p=>p.source?
+ '<a target="_blank" rel="noopener noreferrer" href="'+safeUrl(p.source)+'">© 2026 Yang Li · Wikimedia Commons</a> · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>':t('photoPrivacy');
+const storyFromHash=()=>stories.findIndex(s=>'#'+s.id===location.hash);
+let storyIndex=Math.max(0,storyFromHash()),photoIndex=0;
+const viewer=$('photoViewer');
+function displayStory(i){
+ storyIndex=(i+stories.length)%stories.length;
+ const s=stories[storyIndex],cover=s.photos[0];
+ $('storyImage').src=galleryFile(cover);
+ $('storyImage').alt=L(cover,'caption');
+ $('storyCredit').innerHTML=photoCredit(cover);
+ $('storyPosition').textContent=[storyIndex+1,stories.length].map(n=>String(n).padStart(2,'0')).join(' / ');
+ $('storyDate').dateTime=s.date;
+ $('storyDate').textContent=s.date.replaceAll('-','.');
+ $('storyTitle').textContent=L(s,'title');
+ $('storyIntro').textContent=L(s,'intro');
+ $('storyReport').textContent=L(s,'outlet')+' · '+t('readStory')+' ↗';
+ for(const id of ['storyPicture','storyTitle','storyReport'])$(id).href=s.url;
+ $('storyPicture').setAttribute('aria-label',L(s,'title')+' · '+$('storyReport').textContent);
+ $('storyAlbum').textContent=s.photos.length===1?t('photoOpen'):t('photoAlbum').replace('{n}',s.photos.length);
+ [...$('storyStrip').children].forEach((a,j)=>{if(j===storyIndex)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+}
+function renderPhotos(){
+ for(const id of ['storyPrev','storyNext','photoPrev','photoNext'])$(id).setAttribute('aria-label',t(id));
+ $('storyStrip').innerHTML=stories.map(s=>'<a href="#'+s.id+'"><img width="114" height="76" src="'+galleryFile(s.photos[0])+'" alt=""><span><time datetime="'+s.date+'">'+s.date.slice(5).replace('-',' / ')+'</time>'+esc(L(s,'label'))+'</span></a>').join('');
+ displayStory(storyIndex);
+}
+function stepStory(delta){
+ displayStory(storyIndex+delta);
+ history.replaceState(null,'','#'+stories[storyIndex].id);
+}
+$('storyPrev').onclick=()=>stepStory(-1);
+$('storyNext').onclick=()=>stepStory(1);
+addEventListener('hashchange',()=>{const i=storyFromHash();if(i>=0)displayStory(i)});
+$('photos').addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stepStory(e.key==='ArrowLeft'?-1:1)}
+});
+function showPhoto(i){
+ const s=stories[storyIndex],n=s.photos.length;
+ photoIndex=(i+n)%n;
+ const p=s.photos[photoIndex];
+ $('photoPosition').textContent=(photoIndex+1)+' / '+n;
+ $('photoDisplay').src=galleryFile(p);
+ $('photoDisplay').alt=L(p,'caption');
+ $('photoCaption').textContent=s.date.replaceAll('-','.')+' · '+L(p,'caption');
+ $('photoSource').innerHTML=photoCredit(p);
+ $('photoPrev').hidden=$('photoNext').hidden=n===1;
+ if(!viewer.open)viewer.showModal();
+}
+$('storyAlbum').onclick=()=>showPhoto(0);
+$('photoPrev').onclick=()=>showPhoto(photoIndex-1);
+$('photoNext').onclick=()=>showPhoto(photoIndex+1);
+$('photoClose').onclick=()=>viewer.close();
+viewer.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPhoto(photoIndex+(e.key==='ArrowLeft'?-1:1))}
+});
+viewer.addEventListener('click',e=>{
+ if(e.target!==viewer)return;
+ const r=viewer.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close();
+});
+function swipePhotos(el,step){
+ let start=null;
+ el.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+ el.addEventListener('touchcancel',()=>{start=null});
+ el.addEventListener('touchend',e=>{
+  if(!start)return;
+  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+  start=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){e.preventDefault();step(dx<0?1:-1)}
+ },{passive:false});
+}
+swipePhotos($('storyPicture'),stepStory);
+swipePhotos($('photoDisplay'),d=>showPhoto(photoIndex+d));
+
 /* 全部渲染 */
 const render=()=>{
  document.documentElement.lang=EN()?'en':'zh-CN';
  document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=t(el.dataset.i)});
  document.querySelectorAll('[data-ph]').forEach(el=>{el.placeholder=t(el.dataset.ph)});
+ renderPhotos();
  $('lang').textContent=EN()?'中文':'English';
  $('upd').textContent=t('upd').replace('{d}',S.UPDATED);
  $('lede').innerHTML=hl(EN()&&S.LEDE_EN?S.LEDE_EN:S.LEDE);
  $('evKeys').innerHTML=['ok','part','unv'].map(k=>`<span>${tag(k)}${t('k.'+k)}</span>`).join('');
  const days=Math.round((pd('2026-12-12')-today)/864e5);
- $('count').innerHTML=(days>0?t('cdn'):days===0?t('cd0'):t('cdp')).replace('{n}',days);
+ $('count').hidden=days<0;
+ $('count').innerHTML=(days>0?t('cdn'):t('cd0')).replace('{n}',days);
  $('figs').innerHTML=(EN()&&S.FIGS_EN?S.FIGS_EN:S.FIGS).map(f=>`<div><b data-v="${esc(f[0])}">${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
  if(ANIM&&!figsDone)$('figs').querySelectorAll('b').forEach(b=>b.textContent=numAt(b.dataset.v,0));
  renderCities();renderSide();draw();drawTL();
