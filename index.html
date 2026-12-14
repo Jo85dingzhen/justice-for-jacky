@@ -949,10 +949,10 @@ const storyFromHash=()=>stories.findIndex(s=>'#'+s.id===location.hash);
 const slides=stories.flatMap((s,story)=>s.photos.map((p,frame)=>({story,frame,p}))).sort((a,b)=>a.frame-b.frame);
 let slideIndex=Math.max(0,storyFromHash()),storyIndex=slideIndex,photoIndex=0;
 const viewer=$('photoViewer');
-const stillMs=10000,fadeMs=650,motion=matchMedia('(prefers-reduced-motion: reduce)');
+const slideIntervalMs=5000,fadeMs=650,motion=matchMedia('(prefers-reduced-motion: reduce)');
 let playing=!motion.matches,inView=!('IntersectionObserver' in window),timer=null,revision=0;
 let reading=false,focused=false;
-function scheduleSlide(delay=0){
+function scheduleSlide(){
  const ticket=++revision;
  clearTimeout(timer);
  const run=playing&&inView&&!document.hidden&&!viewer.open&&!reading&&!focused&&slides.length>1;
@@ -960,7 +960,7 @@ function scheduleSlide(delay=0){
  if(!run)return;
  const current=$('storyImage');
  if(!current.complete){
-  const ready=()=>{if(ticket===revision)scheduleSlide(delay)};
+  const ready=()=>{if(ticket===revision)scheduleSlide()};
   current.onload=current.onerror=ready;
   return;
  }
@@ -972,7 +972,7 @@ function scheduleSlide(delay=0){
   // 等待下一张解码，翻页或暂停后丢弃旧计时器的结果。
   try{await preload.decode?.()}catch{if(ticket===revision)scheduleSlide();return}
   if(ticket===revision)displayStory(next);
- },stillMs+delay);
+ },slideIntervalMs);
 }
 function labelPlayback(){
  const b=$('storyPlay'),label=t(playing?'storyPause':'storyPlay');
@@ -1027,7 +1027,7 @@ function displayStory(i){
  $('storyPicture').setAttribute('aria-label',L(s,'title')+' · '+$('storyReport').textContent);
  $('storyAlbum').textContent=s.photos.length===1?t('photoOpen'):t('photoAlbum').replace('{n}',s.photos.length);
  [...$('storyStrip').children].forEach((a,j)=>{if(j===storyIndex)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
- scheduleSlide(fade?fadeMs:0);
+ scheduleSlide();
 }
 function renderPhotos(){
  for(const id of ['storyPrev','storyNext','photoPrev','photoNext'])$(id).setAttribute('aria-label',t(id.replace('story','photo')));
