@@ -145,25 +145,12 @@ td{border-bottom:1px solid var(--line);padding:15px 12px 15px 0;vertical-align:t
 .ord{display:flex;justify-content:flex-end;gap:18px;margin:6px 0 0;font:14px "Noto Sans SC",sans-serif}
 .ord button{background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;font:inherit;color:var(--mute);cursor:pointer}
 .ord button[aria-pressed=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
-.pets{margin-top:12px;border-top:2px solid var(--ink)}
-.pet{display:grid;grid-template-columns:9.5em 1fr;gap:0 32px;padding:24px 0;border-bottom:1px solid var(--line)}
-.pn b{display:block;font:900 28px/1.1 "Noto Serif SC",serif;font-variant-numeric:tabular-nums}
-.pn span{display:block;margin-top:6px;font:13px/1.4 "Noto Sans SC",sans-serif;color:var(--mute)}
-.pet h3{margin:0;font:700 18px/1.45 "Noto Serif SC",serif;text-wrap:pretty}
-.pet p{margin:6px 0 0;font-size:15px;line-height:1.7}
-.pet .pm{margin-top:10px;font:13px/1.6 "Noto Sans SC",sans-serif;color:var(--mute)}.pet .pm .src{margin-left:8px}
-@media(max-width:700px){.pet{grid-template-columns:1fr;gap:8px;padding:20px 0}.pn b{display:inline;font-size:24px}.pn span{display:inline;margin-left:10px}}
 td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .nw{white-space:nowrap}
 .tag{display:inline-block;font:700 12px/1 "Noto Sans SC",sans-serif;padding:4px 7px 3px;border:1px solid currentColor;border-radius:2px;white-space:nowrap;letter-spacing:.02em;vertical-align:1px}
 .ok{color:var(--ok)}.part{color:var(--part)}.unv{color:var(--unv)}.none{color:var(--mute)}
 .soon{color:var(--flame);font-size:13px;font-weight:700;white-space:nowrap}
 .src a,.src i{font-size:13px;color:var(--mute);margin-right:8px;white-space:nowrap}.src i{font-style:normal;white-space:normal}
-td.ss .src{display:block;margin-top:6px;line-height:1.5}td.ss{width:12em}
-#evRows td:first-child{width:9.5em}#evRows td:nth-child(2){width:15em}
-.cl{display:block;font:400 13px/1.55 "Noto Sans SC",sans-serif;color:var(--mute);margin-top:4px}
-.cl.top{margin:0 0 2px}.cl.chg{color:var(--part)}
-td b,.cty{font-weight:700}.cty a{text-decoration-color:var(--line)}
 .keys{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 6px;font:14px "Noto Sans SC",sans-serif;color:var(--mute)}.keys .tag{margin-right:6px}
 .lede b,#gapList b,#joinList b,#fundOther b{font-weight:700;color:var(--ink)}
 .notice .dn{font-size:1.7em;font-weight:900;color:var(--flame);margin:0 .12em;font-variant-numeric:tabular-nums;vertical-align:-.08em}
@@ -191,7 +178,6 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .cv{position:absolute;width:0;height:0;overflow:hidden}
 @media(max-width:899px){.stage{grid-template-columns:1fr}.side{border-left:0;padding-left:0;border-top:1px solid var(--ink);margin-top:16px;padding-top:10px}}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
-.morebtn{display:none}
 details.older{border-top:1px solid var(--ink)}
 details.older>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 15px "Noto Sans SC",sans-serif;color:var(--mute)}
 /* 动效：只在用户没有要求减少动态时启用。首屏依次出现，标题像毛笔写出来；往下滚时各版块淡入、版头粗线画出来；数字从 0 数上去；时间线和筹款条画出来 */
@@ -209,23 +195,14 @@ h1{animation:brush 1.6s .35s cubic-bezier(.6,.1,.3,1) both}.head .en{animation:r
 #tl .tl-l{transform-box:fill-box;transform-origin:0 50%;transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}#tl .tl-n{transition:opacity .5s;transition-delay:calc(var(--i,0)*110ms + .35s)}
 .anim #tl:not(.go) .tl-l{transform:scaleX(0)}.anim #tl:not(.go) .tl-n{opacity:0}
 }
-/* 手机：表格每行变成一段，标签放在行内；长表只显示前几条；城市名单两列；地球上下滑动时让页面滚动 */
+/* 手机布局 */
 @media(max-width:600px){
 header>.wrap{display:flex;flex-direction:column}header .figs{order:1}header .stage{order:2}header .cities{order:3}
 .portrait{width:min(200px,52vw);margin-top:16px}
 .figs{grid-template-columns:1fr 1fr}.figs div{border-left:0;padding:10px 10px 10px 0}
 .globe{touch-action:pan-y}
 .row{grid-template-columns:1fr 1fr}.li{padding:8px 10px}.li .c{font-size:17px}.li .v,.li a.v{display:none}
-table{font-size:15px}th,td{padding:6px 4px}.stack thead{display:none}
-.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}
-.stack td{display:block;border:0;padding:2px 0;text-align:start;white-space:normal;line-height:1.6}
-.stack td::before{content:attr(data-l) "：";color:var(--mute);font:13px "Noto Sans SC",sans-serif}
-html[lang=en] .stack td::before{content:attr(data-l) ": "}
-.stack td:first-child{font-weight:700}.stack td:first-child::before,#evRows td::before,.stack td.ss::before{content:none}
-#evRows td:nth-child(2) .cty{font-size:17px}.stack td{width:auto!important}.stack .cl{font-size:14px}td.ss .src{margin-top:4px}
-#evRows td:first-child br{display:none}#evRows td:first-child>span{margin-right:.6em}
-.stack .nw{white-space:normal}.stack td:empty{display:none}
-tr.xtra{display:none}.morebtn:not([hidden]){display:flex;justify-content:center;width:100%;margin-top:10px}
+table{font-size:15px}th,td{padding:6px 4px}
 .tools input{margin-left:0}
 }
 /* 现场影像 */
@@ -287,8 +264,112 @@ tr.xtra{display:none}.morebtn:not([hidden]){display:flex;justify-content:center;
  #photoViewer{padding:10px}
  .story-actions .btn{font-size:14px;padding:5px 10px}
 }
+/* 列表先显示摘要，点整行查看原文和资料来源 */
+.sec.band{padding-block:clamp(17px,2.2vw,32px)}
+.sec .intro{margin-bottom:8px;font-size:15px}
+.sec .ord{margin-bottom:6px}
+[hidden]{display:none!important}
+summary{cursor:pointer}
+summary:focus-visible,.page-controls button:focus-visible,#evDate:focus-visible,#resetEvents:focus-visible{outline:2px solid var(--flame);outline-offset:2px}
+.condensed,.page-controls,.event-item{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.condensed{font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.brief,.event-item,.fold{border-bottom:1px solid var(--line)}
+.brief>summary,.event-item>summary,.fold>summary{display:grid;align-items:center;list-style:none;gap:8px 20px;padding:14px 4px;position:relative;padding-right:36px}
+.brief>summary::-webkit-details-marker,.event-item>summary::-webkit-details-marker,.fold>summary::-webkit-details-marker{display:none}
+.brief>summary::after,.event-item>summary::after,.fold>summary::after{content:"+";font:400 22px/1 system-ui;color:var(--mute);position:absolute;right:7px;top:50%;transform:translateY(-50%)}
+details[open]:is(.brief,.event-item,.fold)>summary::after{content:"−";color:var(--ink)}
+details[open]:is(.brief,.event-item)>summary{align-items:start}
+@media(hover:hover){.brief>summary:hover,.event-item>summary:hover,.fold>summary:hover{background:var(--soft)}}
+.brief>summary{grid-template-columns:8.5em 1fr auto}
+.brief-meta{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.brief-copy>b{display:block;margin-bottom:2px}
+.brief-copy span{display:block}
+.brief:not([open]) .brief-copy span,.event-item:not([open]) .ev-preview,.event-item:not([open]):not(.coming) .ev-place span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.brief:not([open]) .brief-copy b+span{color:var(--mute);-webkit-line-clamp:1}
+.brief-body{margin:-4px 32px 14px calc(8.5 * 15px + 24px);color:var(--mute);font-size:14px}
+.brief-body:empty{display:none}
+.brief-body .src a,.ev-body .src a{display:inline-block;white-space:normal;line-height:1.9;text-decoration-color:currentColor;margin-right:14px}
+.page-controls{display:flex;justify-content:center;gap:18px;padding-top:6px}
+.page-controls button,#resetEvents{border:none;background:none;cursor:pointer;min-height:42px;font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.page-controls button:hover,#resetEvents:hover{text-decoration-color:currentColor}
+.event-item{padding:0;border-top:0;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.event-item.day-start{border-top:1px solid var(--ink)}
+.event-item>summary{grid-template-columns:minmax(9em,.8fr) minmax(0,2fr) minmax(0,1.4fr) auto}
+.ev-time,.ev-place,.ev-status{display:grid;gap:3px}
+.ev-time span,.ev-place span{color:var(--mute);font-size:14px}
+.ev-time{font-variant-numeric:tabular-nums}
+.ev-place b{font-size:16px}
+.ev-status{justify-items:end}
+.ev-body{padding:0 20px 12px;border-left:2px solid var(--flame);margin:0 4px 12px}
+.ev-body dl{margin:0;row-gap:7px;grid-template-columns:5.8em 1fr}
+.ev-note,.ev-body .change{color:var(--part)}
+.ev-note{grid-column:2/-1;font-size:14px}
+.event-item[open] .ev-preview{display:none}
+.event-item[open] .ev-status{grid-column:4}
+.event-item[open] .ev-place{grid-column:2/4}
+.ev-utility{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 8px;font-size:14px;color:var(--mute)}
+.ev-utility .ord{margin:0 0 0 auto}
+#evDate{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);min-height:40px;max-width:100%;padding:0 8px}
+#events .tools{margin-bottom:0}
+#evKeys{margin:4px 0;font-size:13px}
+.key-help{font-size:14px;color:var(--mute)}
+.key-help>summary{width:fit-content}
+.notes-list .brief>summary{grid-template-columns:1fr}
+.notes-list .brief-body{margin-left:4px}
+.note-short{border-bottom:1px solid var(--line);padding:14px 4px}
+#money .two{margin:16px 0 8px}
+#money .two h3{margin:0}
+#money .two .small{font-size:15px}
+#money .two .fold{border-bottom:0}
+#money .two .fold>summary{border-top:1px solid var(--line)}
+#fundLink{margin:0 0 8px;font-size:17px}
+#fundLink a{font-weight:bold}
+#events .event-item[open] .ev-place>span,.side .event-item[open] .ev-place{display:none}
+.side .event-item .ev-note{grid-column:1/-1}
+@media(max-width:760px){#events .event-item .ev-note{grid-column:1/-1}}
+
+.side .event-item>summary{grid-template-columns:1fr auto;gap:6px 8px;padding-right:28px}
+.side .event-item .ev-place,.side .event-item .ev-preview,.side .event-item .ev-note{grid-column:1/-1}
+.side .event-item .ev-time{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.side .event-item .ev-status{grid-column:2;grid-row:1}
+.side .event-item .ev-body{padding:0 6px 8px 12px}
+.side .event-item .ev-body dl{grid-template-columns:1fr}
+.side .event-item .ev-body dt{font-size:13px}
+.side .event-item .ev-preview{font-weight:700}
+.li .v,.li a.v{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fold>summary{font:600 15px/1.5 "Noto Sans SC",sans-serif;padding-block:11px}
+.fold>summary h3{margin:0;font-size:15px}
+.fold .note{border:0;padding:0;margin:4px 0 14px}
+#fundOther{font-size:15px}
+#fundOther{margin-top:6px}
+#fundBars{margin-bottom:10px}
+#fundNote{font-size:15px;line-height:1.75}
+#fundLink{overflow-wrap:anywhere}
+#pRows .brief-meta{color:var(--ink);font-weight:700}
+#pRows .brief-copy b{margin:0}
+#pRows .brief:not([open]) .brief-copy span{display:none}
+#pRows .brief[open] .brief-copy span{margin-top:6px}
+#lede button{background:none;border:0;padding:3px 6px;cursor:pointer;font:14px "Noto Sans SC",sans-serif;text-decoration:underline;text-underline-offset:4px;color:var(--mute)}
+@media(max-width:760px){
+ .brief>summary,.event-item>summary{grid-template-columns:1fr auto;gap:5px 8px;padding:12px 27px 12px 0}
+ .brief-copy,.event-item .ev-preview,.event-item .ev-note,.event-item .ev-place,.event-item[open] .ev-place{grid-column:1/-1}
+ .brief>summary>.tag,.event-item .ev-status,.event-item[open] .ev-status{grid-column:2;grid-row:1}
+ .ev-time,.ev-status{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px}
+ .ev-time span,.ev-place span,.ev-note,.ev-preview{font-size:13px}
+ .ev-place{gap:0}
+ .brief-body{margin-left:0;margin-right:10px}
+ .ev-body{padding:0 8px 6px 12px;margin-left:0}
+ .ev-body dl{grid-template-columns:1fr;gap:3px;font-size:14px}
+ .ev-body dt{margin-top:5px;font-size:13px}
+ .ev-utility{gap:3px 10px;font-size:13px}
+ .ev-utility .ord{gap:12px}
+ #events .tools button{font-size:14px;padding:4px 9px}
+ #events .tools input{margin-left:0;flex-basis:100%}
+ .li .v,.li a.v{display:none}
+ .brief>summary::after,.event-item>summary::after,.fold>summary::after{right:3px}
+ .sec h2{font-size:22px}
+}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="band" id="top" style="padding-bottom:0">
@@ -370,19 +451,24 @@ tr.xtra{display:none}.morebtn:not([hidden]){display:flex;justify-content:center;
  <p class="intro" data-i="case.i">按日期排列，只收录有可信报道的节点。各家报道对嫌疑人年龄的写法不同（遇袭时 / 现在），这里照原报道写。</p>
  <div class="fig"><svg id="tl" role="img"></svg></div>
  <div class="ord" role="group"><button type="button" data-o="desc" aria-pressed="true" data-i="ord.desc">最新在前</button><button type="button" data-o="asc" aria-pressed="false" data-i="ord.asc">最早在前</button></div>
- <div class="scroll"><table class="stack"><thead><tr><th data-i="th.date">日期</th><th data-i="th.happened">发生了什么</th><th data-i="th.src">来源</th></tr></thead><tbody id="caseRows"></tbody></table></div>
+ <div id="caseRows" class="condensed"></div>
 </div></section>
 
 <section class="band sec" id="events"><div class="wrap">
  <h2 data-i="ev.h">全部集会、游行与悼念活动</h2>
  <p class="intro" data-i="ev.i">出发前请再看一眼来源，时间地点可能临时变动。</p>
- <p class="keys" id="evKeys"></p>
+ <details class="key-help sans"><summary data-i="ev.help"></summary><p class="keys" id="evKeys"></p></details>
  <div class="tools" role="group">
   <button type="button" data-f="all" aria-pressed="true" data-i="f.all">全部</button><button type="button" data-f="up" aria-pressed="false" data-i="f.up">即将举行</button><button type="button" data-f="past" aria-pressed="false" data-i="f.past">已举行</button><button type="button" data-f="ok" aria-pressed="false" data-i="st.ok">已证实</button><button type="button" data-f="part" aria-pressed="false" data-i="st.part">部分公开</button><button type="button" data-f="unv" aria-pressed="false" data-i="st.unv">未证实</button>
   <input id="q" type="search" data-ph="f.q" placeholder="搜城市、场地、主办方…">
  </div>
+ <div class="ev-utility sans">
+  <select id="evDate" aria-label="活动日期"></select>
+  <span id="resultCount" role="status"></span>
+  <button type="button" id="resetEvents" data-i="ev.reset" hidden></button>
  <div class="ord" role="group"><button type="button" data-o="desc" aria-pressed="true" data-i="ord.desc">最新在前</button><button type="button" data-o="asc" aria-pressed="false" data-i="ord.asc">最早在前</button></div>
- <div class="scroll"><table class="stack"><thead><tr><th data-i="th.when">日期 / 时间</th><th data-i="th.cityv">城市 / 地点</th><th data-i="th.what">做什么 / 诉求</th><th data-i="th.stsrc">状态 / 来源</th></tr></thead><tbody id="evRows"></tbody></table></div>
+ </div>
+ <div id="evRows" class="condensed"></div>
  <p class="empty" id="evEmpty" hidden data-i="ev.empty">没有符合条件的活动。</p>
 </div></section>
 
@@ -390,37 +476,39 @@ tr.xtra{display:none}.morebtn:not([hidden]){display:flex;justify-content:center;
  <h2 data-i="w.h">侨团声明与美国以外的声援</h2>
  <p class="intro" data-i="w.i">截至目前，美国以外还没有发现线下集会；以下是网上反应、侨团声明和筹款。</p>
  <div class="ord" role="group"><button type="button" data-o="desc" aria-pressed="true" data-i="ord.desc">最新在前</button><button type="button" data-o="asc" aria-pressed="false" data-i="ord.asc">最早在前</button></div>
- <div class="scroll"><table class="stack"><thead><tr><th data-i="th.date">日期</th><th data-i="th.place">国家 / 城市</th><th data-i="th.content">内容</th><th data-i="th.stsrc">状态 / 来源</th></tr></thead><tbody id="wRows"></tbody></table></div>
+ <div id="wRows" class="condensed"></div>
 </div></section>
 
 <section class="band sec" id="official"><div class="wrap">
  <h2 data-i="o.h">官方表态</h2>
  <p class="intro" data-i="o.i">中美两国政府、纽约市和州、检方及国会议员的公开表态，按日期排列。</p>
  <div class="ord" role="group"><button type="button" data-o="desc" aria-pressed="true" data-i="ord.desc">最新在前</button><button type="button" data-o="asc" aria-pressed="false" data-i="ord.asc">最早在前</button></div>
- <div class="scroll"><table class="stack"><thead><tr><th data-i="th.date">日期</th><th data-i="th.who">谁</th><th data-i="th.said">说了 / 做了什么</th><th data-i="th.src">来源</th></tr></thead><tbody id="oRows"></tbody></table></div>
+ <div id="oRows" class="condensed"></div>
 </div></section>
 
 <section class="band sec" id="money"><div class="wrap">
  <h2 id="mH"></h2>
  <div class="two">
   <div>
-   <h3 data-i="m.bars">GoFundMe 累计金额（按报道时间）</h3>
-   <div class="bars" id="fundBars"></div>
-   <div class="note" id="fundNote"></div>
+   <div id="fundLink"></div>
+   <details class="fold"><summary data-i="fund.info"></summary><div id="fundNote"></div></details>
+   <details class="fold"><summary data-i="m.bars"></summary><div class="bars" id="fundBars"></div></details>
   </div>
   <div>
    <h3 data-i="m.other">其他筹款渠道与防骗提醒</h3>
-   <ul class="plain" id="fundOther"></ul>
+   <p class="small" data-i="fund.warning"></p>
+   <details class="fold"><summary data-i="fund.otherDetails"></summary><ul class="plain" id="fundOther"></ul></details>
   </div>
  </div>
- <h3 data-i="m.don">大额与知名捐款</h3>
+ <details class="fold"><summary><h3 data-i="m.don">大额与知名捐款</h3></summary>
  <p class="intro" data-i="m.doni">点名字可以看报道。GoFundMe 上的捐款人名字可以随便填，没有本人确认的已在名字后注明。</p>
  <div class="scroll"><table><thead><tr><th data-i="th.donor">捐款人</th><th class="num" data-i="th.amt">金额</th><th data-i="th.via">渠道</th></tr></thead><tbody id="dRows"></tbody></table></div>
+ </details>
 </div></section>
 
 <section class="band sec" id="petitions"><div class="wrap">
  <h2 data-i="p.h">请愿</h2>
- <div class="pets" id="pRows"></div>
+ <div class="condensed" id="pRows"></div>
 </div></section>
 
 <section class="band sec" id="people"><div class="wrap">
@@ -430,18 +518,18 @@ tr.xtra{display:none}.morebtn:not([hidden]){display:flex;justify-content:center;
   <button type="button" data-g="all" aria-pressed="true" data-i="f.all">全部</button><button type="button" data-g="娱乐" aria-pressed="false" data-i="g.ent">娱乐</button><button type="button" data-g="体育" aria-pressed="false" data-i="g.sp">体育</button><button type="button" data-g="网红" aria-pressed="false" data-i="g.inf">网红 / 媒体</button><button type="button" data-g="商界" aria-pressed="false" data-i="g.biz">商界</button><button type="button" data-g="政界" aria-pressed="false" data-i="g.pol">政界</button>
  </div>
  <div class="ord" role="group"><button type="button" data-o="desc" aria-pressed="true" data-i="ord.desc">最新在前</button><button type="button" data-o="asc" aria-pressed="false" data-i="ord.asc">最早在前</button></div>
- <div class="scroll"><table class="stack"><thead><tr><th data-i="th.person">人物</th><th data-i="th.said">说了 / 做了什么</th><th data-i="th.stsrc">状态 / 来源</th></tr></thead><tbody id="peRows"></tbody></table></div>
+ <div id="peRows" class="condensed"></div>
  <p class="empty" id="peEmpty" hidden data-i="pe.empty">这个类别暂时没有收录。</p>
 </div></section>
 
 <section class="band sec" id="gaps"><div class="wrap">
  <h2 data-i="gap.h">还没查清的事</h2>
- <ul class="plain" id="gapList"></ul>
+ <div class="condensed notes-list" id="gapList"></div>
 </div></section>
 
 <section class="band sec" id="join"><div class="wrap">
  <h2 data-i="join.h">想参与，可以这样做</h2>
- <ul class="plain" id="joinList"></ul>
+ <div class="condensed notes-list" id="joinList"></div>
 </div></section>
 
 <footer class="band sec" id="method"><div class="wrap">
@@ -480,6 +568,12 @@ const safeUrl=u=>/^(https?:\/\/|assets\/)/.test(String(u||''))?esc(u):'#';
 
 /* 语言 */
 const D={
+ 'ev.help':['核实状态说明','About verification'],
+ 'ev.anyDay':['所有日期','All dates'],'ev.count':['已显示 {n} / {total} 场','Showing {n} of {total}'],
+ 'ev.more':['再看 {n} 场','Show {n} more events'],'ev.reset':['清除筛选','Clear filters'],
+ 'fund.warning':['本页不收捐款。其他渠道的款项未必直接交给家属，请先核对收款方。','This site accepts no donations. Check the recipient, as other fundraisers may not pay the family directly.'],
+ 'fund.otherDetails':['查看其他渠道和相关报道','Other channels and reports'],
+ 'fund.info':['筹款详情与来源','Fundraiser details and sources'],'background':['展开背景','Read more'],
  photosNav:['现场影像','Photo stories'],storyPlace:['纽约 · 布鲁克林','Brooklyn, NY'],
  storyPause:['暂停轮播','Pause slideshow'],storyPlay:['播放轮播','Play slideshow'],
  readStory:['阅读报道','Read story'],photoAlbum:['查看组图（{n} 张）','View {n} photos'],
@@ -496,9 +590,9 @@ const D={
  'n.case':['案情','The case'],'n.events':['全部活动','All events'],'n.world':['海外与侨团','Overseas'],'n.official':['官方表态','Officials'],'n.money':['筹款','Fundraising'],'n.pet':['请愿','Petitions'],'n.people':['公众人物','Public figures'],'n.gaps':['待核实','Open questions'],'n.join':['如何参与','How to help'],'n.method':['关于本页','About this page'],
  'case.h':['案情：三名未成年人被控，其中两人在家庭法院受审','The case: three minors charged, two of them in Family Court'],
  'case.i':['只收录有可信报道的节点。嫌疑人年龄照各家原报道写。','Only steps backed by credible reporting. Suspects’ ages are given as each outlet reports them.'],
- 'ev.h':['全部集会、游行与悼念活动','All rallies, marches and vigils'],
- 'ev.i':['出发前请再看一眼来源，时间地点可能临时变动。','Check the source before you go; details can change.'],
- 'k.ok':['主办方或媒体公布了时间地点','organizer or media gave time and place'],'k.part':['只公布了城市','city only'],'k.unv':['只见于社交媒体','social media only'],
+ 'ev.h':['全部活动','All events'],
+ 'ev.i':['点开一场活动查看详情和来源。出发前请确认时间、地点。','Open an event for details and sources. Check the time and location before leaving.'],
+ 'k.ok':['主办方或媒体公布了时间地点','organizer or media gave time and place'],'k.part':['部分信息仍需核实','some details still need checking'],'k.unv':['只见于社交媒体','social media only'],
  'th.cityv':['城市 / 地点','City / venue'],'ord.desc':['最新在前','Newest first'],'ord.asc':['最早在前','Oldest first'],'p.sig':['签名','signatures'],'p.to':['致','To'],mapT:['在 Google 地图中打开','Open in Google Maps'],'th.stsrc':['状态 / 来源','Status / sources'],colon:['：',': '],
  'f.all':['全部','All'],'f.up':['即将举行','Upcoming'],'f.past':['已举行','Past'],'f.q':['搜城市、场地、主办方…','Search city, venue, organizer…'],
  'st.ok':['已证实','Confirmed'],'st.part':['部分公开','Partial'],'st.unv':['未证实','Unverified'],'st.none':['未发现活动','None found'],
@@ -521,7 +615,7 @@ const D={
  'dir.h':['各地集会一览','Where and when'],'dir.ok':['12 月 12 日 · 时间地点已证实','Dec 12 · time and place confirmed'],'dir.part':['部分公开、未证实或其他日期','Partly confirmed, unverified or other dates'],'dir.pl':['美国以外','Outside the US'],
  tba:['待定','TBA'],held:['已举行','Held'],stmt:['侨团声明','Community statement'],noRally:['无线下集会','No rally'],cityOnly:['只公布了城市','City only'],
  back:['← 返回一览','← All locations'],
- 'd.where':['地点','Where'],'d.org':['主办','Organizer'],'d.what':['内容','What'],'d.issue':['变动','Changes'],'d.st':['状态','Status'],'d.by':['发起','Started by'],
+ 'd.where':['地点','Where'],'d.org':['主办','Organizer'],'d.what':['内容','What'],'d.issue':['提醒','Notes'],'d.st':['状态','Status'],'d.by':['发起','Started by'],
  grp:['群聊','Group chats'],noGrp:['还没有收录群聊。','No group chats listed yet.'],grpWarn:['群聊都经过人工审核。凡是要求付款、转账或索要证件住址的，都是骗局，请举报。','Every group is reviewed by a person. Anything that asks for money, transfers, ID or your address is a scam. Report it.'],
  copy:['复制本地链接','Copy link'],nav:['导航','Directions'],cal:['加入日历','Add to calendar'],
  gSrc:['来源：','Source: '],gAdd:[' 收录',' added'],gExp:[' 前有效','valid until '],gOld:['二维码可能已过期','QR code may have expired'],join:['加入','Join'],open:['打开','Open'],
@@ -644,7 +738,7 @@ const liSub=c=>{const m=main(c.id);if(c.kind==='place')return [t('noRally'),''];
 const li=(c,x)=>{const [tm,v,ev]=liSub(c);return `<div class="li${c.id===sel?' on':''}${x?' x':''}" data-c="${c.id}"><button type="button" class="lb" aria-pressed="${c.id===sel}"><span class="t">${esc(tm)}</span><span class="c">${esc(N(c))}</span></button>${v?mapA(ev,esc(v),'v'):''}</div>`};
 /* 城市多了以后，每组先只显示前两行，点“显示全部”展开；选中的城市始终显示 */
 const DOPEN=new Set();
-const dirSec=(k,l)=>{if(!l.length)return '';const lim=matchMedia('(max-width:600px)').matches?6:10,o=DOPEN.has(k);
+const dirSec=(k,l)=>{if(!l.length)return '';const lim=matchMedia('(max-width:600px)').matches?4:5,o=DOPEN.has(k);
  return `<h3>${t(k)}<span class="n">${l.length}</span></h3><div class="row${o?'':' cut'}">${l.map((c,i)=>li(c,i>=lim)).join('')}</div>${l.length>lim?`<button type="button" class="btn dmore" data-k="${k}">${o?t('less'):t('more').replace('{n}',l.length)}</button>`:''}`};
 const renderCities=()=>{$('cities').innerHTML=dirSec('dir.ok',C.filter(c=>!c.intl&&c.lv==='ok'))+dirSec('dir.part',C.filter(c=>!c.intl&&c.lv!=='ok'))+dirSec('dir.pl',[...C.filter(c=>c.intl),...P])};
 const grpHtml=g=>{const exp=g.expires&&pd(g.expires)<today,pf=D.pf[g.type];
@@ -652,11 +746,11 @@ const grpHtml=g=>{const exp=g.expires&&pd(g.expires)<today,pf=D.pf[g.type];
  const meta=[g.by&&t('gSrc')+esc(g.by),g.added&&esc(g.added)+t('gAdd'),g.expires&&(exp?`<span class="x">${t('gOld')}</span>`:EN()?t('gExp')+esc(g.expires):esc(g.expires)+t('gExp')),g.note&&esc(g.note)].filter(Boolean).join(' · ');
  return `<li><div><span class="k">${esc(pf?pf[EN()?1:0]:g.type)}</span><br><b>${esc(g.name)}</b><div class="small">${meta}</div></div><div>${act}</div></li>`};
 const dd=(k,v,c)=>v?`<dt>${t(k)}</dt><dd${c?` class="${c}"`:''}>${v}</dd>`:'';
-const evCard=(e,c)=>{const soon=fut(e),cal=soon&&ics(e,c);
- return `<div class="ev"><div class="when">${esc(L(e,'date'))}${e.time?' · '+esc(L(e,'time')):''}${soon?` <span class="soon">${t('soon')}</span>`:''}</div>
- <dl>${dd('d.where',hasV(e)&&mapA(e,esc(L(e,'venue'))),'w')}${dd('d.org',e.org&&esc(L(e,'org')))}${dd('d.what',e.what&&esc(L(e,'what')))}${dd('d.issue',e.issue&&esc(L(e,'issue')))}${dd('d.st',tag(e.st)+' '+src(e.s))}</dl>
- ${storyLinks(e)}
- ${soon&&(e.map||cal)?`<div class="acts">${e.map?`<a class="btn" href="${mapU(e)}" target="_blank" rel="noopener">${t('nav')}</a>`:''}${cal?`<button type="button" class="btn" data-ics="${esc(e.cid)}|${esc(e.iso)}|${esc(e.time)}">${t('cal')}</button>`:''}</div>`:''}</div>`};
+const evCard=(e,c)=>{
+ const soon=fut(e),cal=soon&&ics(e,c);
+ const actions=soon&&(e.map||cal)?`<div class="acts">${e.map?`<a class="btn" href="${mapU(e)}" target="_blank" rel="noopener">${t('nav')}</a>`:''}${cal?`<button type="button" class="btn" data-ics="${esc(e.cid)}|${esc(e.iso)}|${esc(e.time)}">${t('cal')}</button>`:''}</div>`:'';
+ return eventItem(e,true,actions);
+};
 const wCard=w=>`<div class="ev"><div class="when">${esc(L(w,'date'))}</div><dl>${dd('d.where',esc(L(w,'place')))}${dd('d.what',esc(L(w,'what')))}${w.org&&w.org!=='—'?dd('d.by',esc(L(w,'org'))):''}${dd('d.st',tag(w.st)+' '+src(w.s))}</dl></div>`;
 const detHtml=c=>{const mn=c.kind==='city'&&main(c.id),ev=c.kind==='city'?cityEv(c.id).slice().sort((a,b)=>((b===mn)-(a===mn))||(fut(b)-fut(a))||(fut(a)?a.iso.localeCompare(b.iso):b.iso.localeCompare(a.iso))):[],gs=groupsOf(c.id);
  return `<div class="det"><h2>${esc(N(c))}</h2><p class="sub">${esc(EN()?c.name:c.en)}</p>
@@ -692,27 +786,114 @@ const drawTL=()=>{const W=tl.clientWidth,H=tl.clientHeight;if(!W||!TL.length)ret
  tl.innerHTML=o};
 const ro2=new ResizeObserver(drawTL);ro2.observe(tl);
 
-/* 表格 */
+/* 分批展示仅改变可见条数，搜索和筛选始终从完整资料开始。 */
 let ef='all',pg='all';
-const MORE={evRows:8,wRows:6,oRows:6,peRows:8,dRows:8},OPEN=new Set();
-const clip=id=>{const tb=$(id),n=MORE[id],rows=[...tb.rows],wrap=tb.closest('.scroll');rows.forEach((r,i)=>r.classList.toggle('xtra',!OPEN.has(id)&&i>=n));
- let b=$(id+'More');if(!b){b=document.createElement('button');b.type='button';b.className='btn morebtn';b.id=id+'More';wrap.after(b);b.addEventListener('click',()=>{const was=OPEN.has(id);was?OPEN.delete(id):OPEN.add(id);clip(id);if(was)wrap.scrollIntoView({block:'start'})})}
- b.hidden=rows.length<=n;b.textContent=OPEN.has(id)?t('less'):t('more').replace('{n}',rows.length)};
-/* 手机上“全部活动”默认只看即将举行的 */
-if(matchMedia('(max-width:600px)').matches){ef='up';document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='up'))}
-const renderEv=()=>{const q=$('q').value.trim().toLowerCase();
- const l0=S.EVENTS.filter(e=>{if(ef==='up'&&!fut(e))return false;if(ef==='past'&&fut(e))return false;if(['ok','part','unv'].includes(ef)&&e.st!==ef)return false;return !q||[e.city,e.venue,e.org,e.what,JSON.stringify(e.en||'')].join(' ').toLowerCase().includes(q)}).sort((a,b)=>a.city.localeCompare(b.city,'zh'));
- const list=byDate(l0,e=>e.iso);
- const org=e=>e.org&&e.org!=='—'?`<span class="cl">${t('d.org')}${t('colon')}${esc(L(e,'org'))}</span>`:'';
- $('evRows').innerHTML=list.map(e=>`<tr><td><b class="nw">${esc(L(e,'date'))}</b>${e.time?`<br><span class="nw">${esc(L(e,'time'))}</span>`:''}${fut(e)?`<br><span class="soon">${t('soon')}</span>`:''}</td><td><b class="cty">${e.cid&&byId(e.cid)?`<a href="#c-${esc(e.cid)}">${esc(L(e,'city'))}</a>`:esc(L(e,'city'))}</b>${hasV(e)?`<span class="cl">${mapA(e,esc(L(e,'venue')))}</span>`:''}</td><td>${esc(L(e,'what')||'')}${org(e)}${e.issue?`<span class="cl chg">${t('d.issue')}${t('colon')}${esc(L(e,'issue'))}</span>`:''}${storyLinks(e)}</td><td class="ss">${tag(e.st)}${src(e.s)}</td></tr>`).join('');
- $('evEmpty').hidden=list.length>0;clip('evRows')};
-const renderPe=()=>{const l=byDate(S.PEOPLE.filter(p=>pg==='all'||p.g===pg),p=>p.date);
- $('peRows').innerHTML=l.map(p=>`<tr><td><b>${esc(L(p,'who'))}</b><span class="cl">${[L(p,'g'),L(p,'pf'),L(p,'date')].filter(Boolean).map(esc).join(' · ')}</span></td><td>${esc(L(p,'what'))}</td><td class="ss">${tag(p.st)}${src(p.s)}</td></tr>`).join('');
- $('peEmpty').hidden=l.length>0;clip('peRows')};
-document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{ef=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderEv()}));
-document.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{if(ord===b.dataset.o)return;ord=b.dataset.o;try{localStorage.setItem('jl-ord',ord)}catch(_){}const y=b.getBoundingClientRect().top;render();scrollBy(0,b.getBoundingClientRect().top-y)}));
-document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{pg=b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPe()}));
-$('q').addEventListener('input',renderEv);
+const limits={evRows:6,caseRows:3,wRows:3,oRows:3,peRows:3,dRows:4,pRows:3,gapList:3,joinList:3};
+const shown={};
+function clip(id){
+ const list=$(id),rows=[...list.children],base=limits[id],n=shown[id]||base,total=rows.length;
+ rows.forEach((row,i)=>row.hidden=i>=n);
+ let controls=$(id+'Tools');
+ if(!controls){
+  controls=document.createElement('div');controls.className='page-controls sans';controls.id=id+'Tools';
+  (list.closest('.scroll')||list).after(controls);
+  controls.innerHTML=`<button type="button" aria-controls="${id}"></button><button type="button" aria-controls="${id}"></button>`;
+  const [more,less]=controls.children;
+  more.onclick=()=>{
+   const before=shown[id]||base;
+   shown[id]=id==='evRows'?before+12:list.children.length;
+   clip(id);
+   const first=list.children[before];
+   if(first){
+    const target=first.querySelector('summary,a')||first;
+    if(target===first)target.tabIndex=-1;
+    target.focus({preventScroll:true});first.scrollIntoView({block:'nearest'});
+   }
+  };
+  less.onclick=()=>{
+   delete shown[id];
+   list.querySelectorAll('details[open]').forEach(row=>row.open=false);
+   clip(id);
+   more.focus({preventScroll:true});list.closest('.sec').scrollIntoView({block:'start'});
+  };
+ }
+ const [more,less]=controls.children;
+ controls.hidden=total<=base;
+ more.hidden=n>=total;less.hidden=n<=base;
+ more.textContent=id==='evRows'?t('ev.more').replace('{n}',Math.min(12,Math.max(0,total-n))):t('more').replace('{n}',total);
+ less.textContent=t('less');
+ if(id==='evRows')$('resultCount').textContent=t('ev.count').replace('{n}',Math.min(total,n)).replace('{total}',total);
+}
+function brief(meta,title,body,extra='',status=''){
+ return `<details class="brief"><summary><span class="brief-meta">${esc(meta)}</span><span class="brief-copy">${title?`<b>${esc(title)}</b>`:''}<span>${esc(body)}</span></span>${status}</summary><div class="brief-body">${extra}</div></details>`;
+}
+// 保留原文，短句用作摘要。较长的预览由 CSS 限行，展开后显示全文。
+function noteItem(text,sources){
+ const links=sources?.length?`<div class="brief-body">${src(sources)}</div>`:'';
+ if(!links&&text.length<(EN()?105:55))return `<div class="note-short">${lead(text)}</div>`;
+ return `<details class="brief"><summary><span class="brief-copy"><span>${lead(text)}</span></span></summary>${links}</details>`;
+}
+function eventSummary(e,side){
+ const soon=fut(e),what=L(e,'what')||'',venue=L(e,'venue')||t('tba');
+ const intro=e.st==='unv'||/^(已办完|Held\.)/.test(what)?what:
+  (what.split(EN()?/\. (?=[A-Z])/:/[，。；：]/)[0]||what);
+ const date=esc(L(e,'date')),time=esc(L(e,'time')||t('tba'));
+ return `<summary>
+  <span class="ev-time"><b>${date}</b><span>${time}</span></span>
+  <span class="ev-place">${side?'':`<b>${esc(L(e,'city'))}</b>`}<span>${esc(venue)}</span></span>
+  <span class="ev-preview">${esc(intro)}</span>
+  <span class="ev-status">${tag(e.st)}${soon?`<span class="soon">${t('soon')}</span>`:''}</span>
+  ${e.issue&&soon?`<span class="ev-note">${esc(L(e,'issue'))}</span>`:''}
+ </summary>`;
+}
+function eventItem(e,side=false,actions='',newDay=false){
+ const city=!side&&e.cid&&byId(e.cid)?`<a href="#c-${esc(e.cid)}">${esc(L(e,'city'))} ↗</a>`:'';
+ const place=hasV(e)?mapA(e,esc(L(e,'venue'))):esc(L(e,'venue'));
+ return `<details class="ev event-item${newDay?' day-start':''}${fut(e)?' coming':''}">
+  ${eventSummary(e,side)}
+  <div class="ev-body"><dl>
+   ${dd('d.where',[city,place].filter(Boolean).join(' · '),'w')}
+   ${dd('d.what',esc(L(e,'what')))}
+   ${dd('d.org',e.org&&e.org!=='—'&&esc(L(e,'org')))}
+   ${dd('d.issue',!fut(e)&&esc(L(e,'issue')),'change')}
+   ${dd('th.src',e.s?.length&&src(e.s))}
+  </dl>${storyLinks(e)}${actions}</div>
+ </details>`;
+}
+function renderEv(){
+ const q=$('q').value.trim().toLowerCase(),select=$('evDate'),day=select.value;
+ const all=S.EVENTS.filter(e=>{
+  if(ef==='up'&&!fut(e)||ef==='past'&&fut(e)||['ok','part','unv'].includes(ef)&&e.st!==ef)return false;
+  return !q||[e.city,e.venue,e.org,e.what,e.issue,e.date,e.iso,JSON.stringify(e.en||'')].join(' ').toLowerCase().includes(q);
+ }).sort((a,b)=>a.city.localeCompare(b.city,EN()?'en':'zh'));
+ const dates=new Map(),counts=new Map();
+ for(const e of all)counts.set(e.iso,(counts.get(e.iso)||0)+1);
+ for(const e of S.EVENTS)if(e.iso)dates.set(e.iso,L(e,'date'));
+ select.innerHTML=`<option value="">${t('ev.anyDay')}</option>`+[...dates.keys()].sort().reverse().map(d=>
+  `<option value="${esc(d)}"${day===d?' selected':''}>${esc(dates.get(d))} (${counts.get(d)||0})</option>`).join('');
+ const list=byDate(day?all.filter(e=>e.iso===day):all,e=>e.iso);
+ $('evRows').innerHTML=list.map((e,i)=>eventItem(e,false,'',!i||e.iso!==list[i-1].iso)).join('');
+ $('evEmpty').hidden=list.length>0;
+ $('resetEvents').hidden=!(q||day||ef!=='all');
+ clip('evRows');
+}
+function resetEvPage(){delete shown.evRows;renderEv()}
+function filterEvents(f){
+ ef=f;
+ document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===ef));
+ resetEvPage();
+}
+$('evDate').addEventListener('change',resetEvPage);
+$('resetEvents').onclick=()=>{$('q').value='';$('evDate').value='';filterEvents('all')};
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>filterEvents(b.dataset.f)));
+const renderPe=()=>{
+ const list=byDate(S.PEOPLE.filter(p=>pg==='all'||p.g===pg),p=>p.date);
+ $('peRows').innerHTML=list.map(p=>brief(L(p,'date'),L(p,'who'),L(p,'what'),[L(p,'g'),L(p,'pf')].filter(Boolean).map(esc).join(' · ')+' '+src(p.s),tag(p.st))).join('');
+ $('peEmpty').hidden=list.length>0;clip('peRows');
+};
+document.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{if(ord===b.dataset.o)return;delete shown.evRows;ord=b.dataset.o;try{localStorage.setItem('jl-ord',ord)}catch(_){}const y=b.getBoundingClientRect().top;render();scrollBy(0,b.getBoundingClientRect().top-y)}));
+document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{pg=b.dataset.g;delete shown.peRows;document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPe()}));
+$('q').addEventListener('input',resetEvPage);
 
 /* 影像与活动按日期、地点和城市关联。同城同日可能有多场。 */
 const vigilMap='Fort Hamilton Pkwy & 44th St, Brooklyn, NY';
@@ -912,7 +1093,18 @@ const render=()=>{
  renderPhotos();
  $('lang').textContent=EN()?'中文':'English';
  $('upd').textContent=t('upd').replace('{d}',S.UPDATED);
- $('lede').innerHTML=hl(EN()&&S.LEDE_EN?S.LEDE_EN:S.LEDE);
+ const intro=EN()&&S.LEDE_EN?S.LEDE_EN:S.LEDE;
+ const stop=intro.search(EN()?/\. (?=[A-Z])/:/。/);
+ const expanded=$('readBackground')?.getAttribute('aria-expanded')==='true';
+ $('lede').innerHTML=stop<0?hl(intro):hl(intro.slice(0,stop+1))+
+  `<span id="introRest"${expanded?'':' hidden'}>${hl(intro.slice(stop+1))}</span> <button id="readBackground" type="button" aria-controls="introRest" aria-expanded="${expanded}">${t(expanded?'less':'background')}</button>`;
+ if($('readBackground'))$('readBackground').onclick=()=>{
+  const rest=$('introRest');rest.hidden=!rest.hidden;
+  $('readBackground').textContent=t(rest.hidden?'background':'less');
+  $('readBackground').setAttribute('aria-expanded',String(!rest.hidden));
+ };
+ $('evDate').setAttribute('aria-label',t('th.date'));
+ $('q').setAttribute('aria-label',t('f.q'));
  $('evKeys').innerHTML=['ok','part','unv'].map(k=>`<span>${tag(k)}${t('k.'+k)}</span>`).join('');
  const days=Math.round((pd('2026-12-12')-today)/864e5);
  $('count').hidden=days<0;
@@ -921,22 +1113,29 @@ const render=()=>{
  if(ANIM&&!figsDone)$('figs').querySelectorAll('b').forEach(b=>b.textContent=numAt(b.dataset.v,0));
  renderCities();renderSide();draw();drawTL();
  
- $('caseRows').innerHTML=byDate(S.CASE,c=>c.d).map(c=>`<tr><td class="nw"><b>${esc(L(c,'d'))}</b></td><td>${esc(L(c,'t'))}</td><td>${src(c.s)}</td></tr>`).join('');
+ $('caseRows').innerHTML=byDate(S.CASE,c=>c.d).map(c=>brief(L(c,'d'),L(c,'k'),L(c,'t'),src(c.s))).join('');
  renderEv();renderPe();document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===ord));
- const wLink=w=>{const id=w.pid||w.cid;return id&&byId(id)?`<a href="#c-${esc(id)}">${esc(L(w,'place'))}</a>`:esc(L(w,'place'))};
- $('wRows').innerHTML=byDate(S.WORLD,w=>w.date).map(w=>`<tr><td class="nw">${esc(L(w,'date'))}</td><td><b class="cty">${wLink(w)}</b></td><td>${esc(L(w,'what'))}${w.org&&w.org!=='—'?`<span class="cl">${t('d.by')}${t('colon')}${esc(L(w,'org'))}</span>`:''}</td><td class="ss">${tag(w.st)}${src(w.s)}</td></tr>`).join('');
- $('oRows').innerHTML=byDate(S.OFFICIAL,o=>o.date).map(w=>`<tr><td class="nw">${esc(L(w,'date'))}</td><td><b>${esc(L(w,'who'))}</b></td><td>${esc(L(w,'what'))}</td><td>${src(w.s)}</td></tr>`).join('');
+ $('wRows').innerHTML=byDate(S.WORLD,w=>w.date).map(w=>{
+  const id=w.pid||w.cid;
+  const link=id&&byId(id)?`<a href="#c-${esc(id)}">${esc(L(w,'place'))} ↗</a> `:'';
+  const org=w.org&&w.org!=='—'?`<div>${t('d.by')}${t('colon')}${esc(L(w,'org'))}</div>`:'';
+  return brief(L(w,'date'),L(w,'place'),L(w,'what'),org+link+src(w.s),tag(w.st));
+ }).join('');
+ $('oRows').innerHTML=byDate(S.OFFICIAL,o=>o.date).map(w=>brief(L(w,'date'),L(w,'who'),L(w,'what'),src(w.s))).join('');
  const F=S.FUND,mx=Math.max(1,...F.series.map(f=>f.v)),last=F.series[F.series.length-1];
  $('mH').textContent=t('m.h')+(last?`$${(last.v/1e6).toFixed(2)}M`:'');
  $('fundBars').innerHTML=F.series.map((f,i)=>`<div class="bar"><span>${esc(L(f,'d'))}</span><i class="${i===F.series.length-1?'last':''}" style="width:${(f.v/mx*100).toFixed(1)}%;--i:${i}"></i><em>$${(f.v/1e6).toFixed(2)}M</em></div>`).join('');
  $('fundNote').innerHTML=EN()&&F.en&&F.en.note?F.en.note:F.note;
+ const link=$('fundNote').querySelector('a[href^="https://www.gofundme.com/"]');
+ $('fundLink').innerHTML=link?`<a href="${safeUrl(link.href)}" target="_blank" rel="noopener">GoFundMe ↗</a> · ${esc(last?L(last,'d'):'')}`:'';
  $('fundOther').innerHTML=F.other.map(o=>`<li>${lead(L(o,'t'))} ${src(o.s)}</li>`).join('');
  $('dRows').innerHTML=S.DONORS.map(d=>{const u=d.s&&d.s[0]?d.s[0][1]:'';return `<tr><td>${u?`<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(L(d,'who'))}</a>`:esc(L(d,'who'))}${d.st==='ok'?'':` <span class="uc">${t('uc')}</span>`}</td><td class="num"><b>${esc(L(d,'amt'))}</b></td><td>${esc(L(d,'via'))}</td></tr>`}).join('');
  $('pRows').innerHTML=S.PETITIONS.map(p=>{const num=/\d/.test(p.n||''),meta=[esc(L(p,'pf')),p.to&&p.to!=='—'?t('p.to')+t('colon')+esc(L(p,'to')):''].filter(Boolean).join(' · ');
-  return `<article class="pet"><div class="pn">${num?`<b>${esc(L(p,'n'))}</b><span>${t('p.sig')}${p.at&&p.at!=='—'?' · '+esc(L(p,'at')):''}</span>`:tag('unv')}</div><div><h3>${esc(L(p,'t'))}</h3>${L(p,'d')?`<p>${esc(L(p,'d'))}</p>`:''}<p class="pm">${meta}${src(p.s)}</p></div></article>`}).join('');
- $('gapList').innerHTML=(EN()&&S.GAPS_EN?S.GAPS_EN:S.GAPS).map(g=>`<li>${lead(g)}</li>`).join('');
- $('joinList').innerHTML=S.JOIN.map(g=>`<li>${lead(L(g,'t'))} ${src(g.s)}</li>`).join('');
- ['wRows','oRows','dRows'].forEach(clip);
+  const count=num?[L(p,'n'),t('p.sig'),p.at&&L(p,'at')].filter(Boolean).join(' '):'';
+  return brief(count,L(p,'t'),L(p,'d'),meta+' '+src(p.s),num?'':tag('unv'))}).join('');
+ $('gapList').innerHTML=(EN()&&S.GAPS_EN?S.GAPS_EN:S.GAPS).map(g=>noteItem(g)).join('');
+ $('joinList').innerHTML=S.JOIN.map(g=>noteItem(L(g,'t'),g.s)).join('');
+ ['caseRows','wRows','oRows','dRows','pRows','gapList','joinList'].forEach(clip);
  $('upd2').textContent=t('last')+S.UPDATED;
 };
 /* 动效：数字从 0 数上去；版块进入视野时淡入；时间线和筹款条画出来 */
