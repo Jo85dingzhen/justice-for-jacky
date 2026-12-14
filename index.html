@@ -286,7 +286,7 @@ details[open]:is(.brief,.event-item)>summary{align-items:start}
 .brief-copy span{display:block}
 .brief:not([open]) .brief-copy span,.event-item:not([open]) .ev-preview,.event-item:not([open]):not(.coming) .ev-place span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .brief:not([open]) .brief-copy b+span{color:var(--mute);-webkit-line-clamp:1}
-.brief-body{margin:-4px 32px 14px calc(8.5 * 15px + 24px);color:var(--mute);font-size:14px}
+.brief-body{margin:-4px 32px 14px 152px;color:var(--mute);font-size:14px}
 .brief-body:empty{display:none}
 .brief-body .src a,.ev-body .src a{display:inline-block;white-space:normal;line-height:1.9;text-decoration-color:currentColor;margin-right:14px}
 .page-controls{display:flex;justify-content:center;gap:18px;padding-top:6px}
@@ -345,7 +345,7 @@ details[open]:is(.brief,.event-item)>summary{align-items:start}
 #fundBars{margin-bottom:10px}
 #fundNote{font-size:15px;line-height:1.75}
 #fundLink{overflow-wrap:anywhere}
-#pRows .brief-meta{color:var(--ink);font-weight:700}
+#pRows .brief-meta{color:var(--ink);font-weight:700;white-space:pre-line}
 #pRows .brief-copy b{margin:0}
 #pRows .brief:not([open]) .brief-copy span{display:none}
 #pRows .brief[open] .brief-copy span{margin-top:6px}
@@ -363,8 +363,12 @@ details[open]:is(.brief,.event-item)>summary{align-items:start}
  .ev-body dt{margin-top:5px;font-size:13px}
  .ev-utility{gap:3px 10px;font-size:13px}
  .ev-utility .ord{gap:12px}
- #events .tools button{font-size:14px;padding:4px 9px}
- #events .tools input{margin-left:0;flex-basis:100%}
+ #events .tools{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px}
+ #events .tools button{font-size:14px;padding:4px;margin:0 -1px -1px 0}
+ #events .tools input{grid-column:1/-1;margin:8px 0 4px}
+ #events .intro{font-size:14px}
+ #people .tools{gap:4px 0}
+ #people .tools button{flex:auto;margin-bottom:0;font-size:14px;padding:4px 8px}
  .li .v,.li a.v{display:none}
  .brief>summary::after,.event-item>summary::after,.fold>summary::after{right:3px}
  .sec h2{font-size:22px}
@@ -591,10 +595,10 @@ const D={
  'case.h':['案情：三名未成年人被控，其中两人在家庭法院受审','The case: three minors charged, two of them in Family Court'],
  'case.i':['只收录有可信报道的节点。嫌疑人年龄照各家原报道写。','Only steps backed by credible reporting. Suspects’ ages are given as each outlet reports them.'],
  'ev.h':['全部活动','All events'],
- 'ev.i':['点开一场活动查看详情和来源。出发前请确认时间、地点。','Open an event for details and sources. Check the time and location before leaving.'],
+ 'ev.i':['点开查看详情和来源，出发前请确认时间地点。','Open an event for details and sources. Check the time and location before leaving.'],
  'k.ok':['主办方或媒体公布了时间地点','organizer or media gave time and place'],'k.part':['部分信息仍需核实','some details still need checking'],'k.unv':['只见于社交媒体','social media only'],
  'th.cityv':['城市 / 地点','City / venue'],'ord.desc':['最新在前','Newest first'],'ord.asc':['最早在前','Oldest first'],'p.sig':['签名','signatures'],'p.to':['致','To'],mapT:['在 Google 地图中打开','Open in Google Maps'],'th.stsrc':['状态 / 来源','Status / sources'],colon:['：',': '],
- 'f.all':['全部','All'],'f.up':['即将举行','Upcoming'],'f.past':['已举行','Past'],'f.q':['搜城市、场地、主办方…','Search city, venue, organizer…'],
+ 'f.all':['全部','All'],'f.up':['今天及以后','From today'],'f.past':['往期活动','Past'],'f.q':['搜城市、场地、主办方…','Search city, venue, organizer…'],
  'st.ok':['已证实','Confirmed'],'st.part':['部分公开','Partial'],'st.unv':['未证实','Unverified'],'st.none':['未发现活动','None found'],
  'th.date':['日期','Date'],'th.happened':['发生了什么','What happened'],'th.src':['来源','Sources'],'th.when':['日期 / 时间','Date / time'],'th.city':['城市','City'],'th.venue':['地点','Venue'],'th.org':['主办方','Organizer'],'th.what':['做什么 / 诉求','What / demands'],'th.issue':['阻碍或变动','Obstacles or changes'],'th.st':['状态','Status'],'th.place':['国家 / 城市','Country / city'],'th.content':['内容','What'],'th.by':['主办 / 发起','Organized by'],'th.who':['谁','Who'],'th.said':['说了 / 做了什么','What they said or did'],'th.donor':['捐款人','Donor'],'th.amt':['金额','Amount'],'th.via':['渠道','Via'],'th.pf':['平台','Platform'],'th.pt':['请愿标题 / 诉求','Petition / demand'],'th.to':['对象','Addressed to'],'th.n':['签名数','Signatures'],'th.at':['统计时间','As of'],'th.person':['人物','Person'],'th.cat':['类别','Category'],
  'ev.empty':['没有符合条件的活动。','No matching events.'],
@@ -842,7 +846,7 @@ function eventSummary(e,side){
   <span class="ev-time"><b>${date}</b><span>${time}</span></span>
   <span class="ev-place">${side?'':`<b>${esc(L(e,'city'))}</b>`}<span>${esc(venue)}</span></span>
   <span class="ev-preview">${esc(intro)}</span>
-  <span class="ev-status">${tag(e.st)}${soon?`<span class="soon">${t('soon')}</span>`:''}</span>
+  <span class="ev-status">${tag(e.st)}${soon?`<span class="soon">${t(pd(e.iso)>today?'soon':'today')}</span>`:''}</span>
   ${e.issue&&soon?`<span class="ev-note">${esc(L(e,'issue'))}</span>`:''}
  </summary>`;
 }
@@ -866,12 +870,14 @@ function renderEv(){
   if(ef==='up'&&!fut(e)||ef==='past'&&fut(e)||['ok','part','unv'].includes(ef)&&e.st!==ef)return false;
   return !q||[e.city,e.venue,e.org,e.what,e.issue,e.date,e.iso,JSON.stringify(e.en||'')].join(' ').toLowerCase().includes(q);
  }).sort((a,b)=>a.city.localeCompare(b.city,EN()?'en':'zh'));
+ // 近似日期只用 iso 排序，不把“某个周一晚”等同于确切日期。
+ const dayKey=e=>/^\d{1,2}\/\d{1,2}（[一二三四五六日]）$/.test(e.date)?e.iso:(e.iso||'')+'|'+e.date;
  const dates=new Map(),counts=new Map();
- for(const e of all)counts.set(e.iso,(counts.get(e.iso)||0)+1);
- for(const e of S.EVENTS)if(e.iso)dates.set(e.iso,L(e,'date'));
+ for(const e of all)counts.set(dayKey(e),(counts.get(dayKey(e))||0)+1);
+ for(const e of S.EVENTS)dates.set(dayKey(e),L(e,'date'));
  select.innerHTML=`<option value="">${t('ev.anyDay')}</option>`+[...dates.keys()].sort().reverse().map(d=>
   `<option value="${esc(d)}"${day===d?' selected':''}>${esc(dates.get(d))} (${counts.get(d)||0})</option>`).join('');
- const list=byDate(day?all.filter(e=>e.iso===day):all,e=>e.iso);
+ const list=byDate(day?all.filter(e=>dayKey(e)===day):all,e=>e.iso);
  $('evRows').innerHTML=list.map((e,i)=>eventItem(e,false,'',!i||e.iso!==list[i-1].iso)).join('');
  $('evEmpty').hidden=list.length>0;
  $('resetEvents').hidden=!(q||day||ef!=='all');
@@ -1131,7 +1137,7 @@ const render=()=>{
  $('fundOther').innerHTML=F.other.map(o=>`<li>${lead(L(o,'t'))} ${src(o.s)}</li>`).join('');
  $('dRows').innerHTML=S.DONORS.map(d=>{const u=d.s&&d.s[0]?d.s[0][1]:'';return `<tr><td>${u?`<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(L(d,'who'))}</a>`:esc(L(d,'who'))}${d.st==='ok'?'':` <span class="uc">${t('uc')}</span>`}</td><td class="num"><b>${esc(L(d,'amt'))}</b></td><td>${esc(L(d,'via'))}</td></tr>`}).join('');
  $('pRows').innerHTML=S.PETITIONS.map(p=>{const num=/\d/.test(p.n||''),meta=[esc(L(p,'pf')),p.to&&p.to!=='—'?t('p.to')+t('colon')+esc(L(p,'to')):''].filter(Boolean).join(' · ');
-  const count=num?[L(p,'n'),t('p.sig'),p.at&&L(p,'at')].filter(Boolean).join(' '):'';
+  const count=num?L(p,'n')+' '+t('p.sig')+(p.at?'\n'+L(p,'at'):''):'';
   return brief(count,L(p,'t'),L(p,'d'),meta+' '+src(p.s),num?'':tag('unv'))}).join('');
  $('gapList').innerHTML=(EN()&&S.GAPS_EN?S.GAPS_EN:S.GAPS).map(g=>noteItem(g)).join('');
  $('joinList').innerHTML=S.JOIN.map(g=>noteItem(L(g,'t'),g.s)).join('');
