@@ -243,6 +243,9 @@ table{font-size:15px}th,td{padding:6px 4px}
 .story-jump{display:inline-block;font-weight:600;margin-top:5px;text-underline-offset:4px}
 .story-links{display:flex;gap:0 14px;flex-wrap:wrap}
 .ev .story-jump{font-size:15px}
+.poster{margin:12px 0 4px}
+.poster img{display:block;width:100%;max-width:280px;height:auto;border:1px solid var(--line)}
+.poster figcaption{margin-top:6px;font-size:14px;color:var(--mute)}
 #photoViewer{color:var(--ink);background:var(--bg);padding:14px;border:0;width:min(94vw,1220px);max-width:none;max-height:96dvh}
 #photoViewer::backdrop{background:rgba(0,0,0,.86)}
 #photoViewer img{max-height:67vh;max-height:67dvh;object-fit:contain;background:#111;touch-action:pan-y pinch-zoom}
@@ -578,7 +581,7 @@ const D={
  'fund.warning':['本页不收捐款。其他渠道的款项未必直接交给家属，请先核对收款方。','This site accepts no donations. Check the recipient, as other fundraisers may not pay the family directly.'],
  'fund.otherDetails':['查看其他渠道和相关报道','Other channels and reports'],
  'fund.info':['筹款详情与来源','Fundraiser details and sources'],'background':['展开背景','Read more'],
- photosNav:['现场影像','Photo stories'],storyPlace:['纽约 · 布鲁克林','Brooklyn, NY'],
+ photosNav:['现场影像','Photo stories'],poster:['主办方海报','Organizers\' poster'],posterOpen:['看大图','View full size'],storyPlace:['纽约 · 布鲁克林','Brooklyn, NY'],
  storyPause:['暂停轮播','Pause slideshow'],storyPlay:['播放轮播','Play slideshow'],
  readStory:['阅读报道','Read story'],photoAlbum:['查看组图（{n} 张）','View {n} photos'],
  photoPrivacy:['读者提供 · 现场人脸已打码','Photo supplied to this site · Faces pixelated'],
@@ -850,10 +853,16 @@ function eventSummary(e,side){
   ${e.issue&&soon?`<span class="ev-note">${esc(L(e,'issue'))}</span>`:''}
  </summary>`;
 }
+// 主办方海报：放在 assets/posters/，条目里用 poster 字段；城市详情里即将举行的场次默认展开，打开 #c- 链接就能看到。
+function posterHtml(e){
+ if(!e.poster)return '';
+ const u=safeUrl(e.poster);
+ return `<figure class="poster"><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(L(e,'posterAlt'))}" loading="lazy"></a><figcaption>${t('poster')} · <a href="${u}" target="_blank" rel="noopener">${t('posterOpen')}</a></figcaption></figure>`;
+}
 function eventItem(e,side=false,actions='',newDay=false){
  const city=!side&&e.cid&&byId(e.cid)?`<a href="#c-${esc(e.cid)}">${esc(L(e,'city'))} ↗</a>`:'';
  const place=hasV(e)?mapA(e,esc(L(e,'venue'))):esc(L(e,'venue'));
- return `<details class="ev event-item${newDay?' day-start':''}${fut(e)?' coming':''}">
+ return `<details class="ev event-item${newDay?' day-start':''}${fut(e)?' coming':''}"${side&&e.poster&&fut(e)?' open':''}>
   ${eventSummary(e,side)}
   <div class="ev-body"><dl>
    ${dd('d.where',[city,place].filter(Boolean).join(' · '),'w')}
@@ -861,7 +870,7 @@ function eventItem(e,side=false,actions='',newDay=false){
    ${dd('d.org',e.org&&e.org!=='—'&&esc(L(e,'org')))}
    ${dd('d.issue',!fut(e)&&esc(L(e,'issue')),'change')}
    ${dd('th.src',e.s?.length&&src(e.s))}
-  </dl>${storyLinks(e)}${actions}</div>
+  </dl>${posterHtml(e)}${storyLinks(e)}${actions}</div>
  </details>`;
 }
 function renderEv(){
