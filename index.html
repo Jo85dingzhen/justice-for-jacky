@@ -433,7 +433,7 @@ details[open]:is(.brief,.event-item)>summary{align-items:start}
      <div class="tip" id="tip" hidden></div>
      <div class="ctl"><button type="button" id="zin" aria-label="+">+</button><button type="button" id="zout" aria-label="−">−</button></div>
     </div>
-    <div class="under"><div class="views" role="group"><button type="button" data-v="us" aria-pressed="true" data-i="v.us">美国</button><button type="button" data-v="ne" aria-pressed="false" data-i="v.ne">美东</button><button type="button" data-v="world" aria-pressed="false" data-i="v.world">全球</button><button type="button" data-v="china" aria-pressed="false" data-i="v.china">中国</button></div><span class="hint" data-i="hint">按住拖动旋转地球，点蜡烛看详情，＋／－缩放</span></div>
+    <div class="under"><div class="views" role="group"><button type="button" data-v="us" aria-pressed="true" data-i="v.us">美国</button><button type="button" data-v="ne" aria-pressed="false" data-i="v.ne">美东</button><button type="button" data-v="world" aria-pressed="false" data-i="v.world">全球</button><button type="button" data-v="asia" aria-pressed="false" data-i="v.asia">亚洲</button></div><span class="hint" data-i="hint">按住拖动旋转地球，点蜡烛看详情，＋／－缩放</span></div>
     <div class="legend">
      <span><svg viewBox="0 0 12 20"><path d="M6 1C9 5 10 8 8.5 10.3 7.6 11.6 4.4 11.6 3.5 10.3 2 8 3 5 6 1Z" fill="#f26a1b"/><rect x="3.5" y="11.5" width="5" height="7.5" fill="none" stroke="currentColor"/></svg><span data-i="lg.ok">已公布时间地点</span></span>
      <span><svg viewBox="0 0 12 20"><path d="M6 6C8 8.4 8.4 9.8 7.5 11 6.9 11.6 5.1 11.6 4.5 11 3.6 9.8 4 8.4 6 6Z" fill="#f26a1b"/><rect x="3.5" y="11.5" width="5" height="7.5" fill="none" stroke="currentColor"/></svg><span data-i="lg.part">只公布了城市</span></span>
@@ -591,7 +591,7 @@ const D={
  photoPrev:['上一张','Previous photo'],photoNext:['下一张','Next photo'],photoOpen:['查看大图','Enlarge photo'],
  mast:['梁杰财案 · 全球动员信息汇总','The Jacky Liang case · worldwide mobilization'],
  gload:['地球加载中…','Loading the globe…'],gfail:['地球没加载出来（可能网络拦截了 d3），右侧和下方的列表仍可使用。','The globe could not load (d3 may be blocked). The lists still work.'],
- 'v.us':['美国','US'],'v.ne':['美东','US East'],'v.world':['全球','World'],'v.china':['中国','China'],
+ 'v.us':['美国','US'],'v.ne':['美东','US East'],'v.world':['全球','World'],'v.asia':['亚洲','Asia'],
  hint:['按住拖动旋转地球，点蜡烛看详情，＋／－缩放','Press and drag to turn the globe. Tap a candle for details; + / − to zoom.'],
  'lg.ok':['已公布时间地点','Time and place announced'],'lg.part':['只公布了城市','City announced only'],'lg.past':['只有已举行的活动','Past events only'],'lg.pl':['海外声援，没有线下集会','Overseas solidarity, no rally'],'lg.g':['有审核过的群聊','Has a reviewed group chat'],
  'n.case':['案情','The case'],'n.events':['全部活动','All events'],'n.world':['海外与侨团','Overseas'],'n.official':['官方表态','Officials'],'n.money':['筹款','Fundraising'],'n.pet':['请愿','Petitions'],'n.people':['公众人物','Public figures'],'n.gaps':['待核实','Open questions'],'n.join':['如何参与','How to help'],'n.method':['关于本页','About this page'],
@@ -668,7 +668,7 @@ const ALL=[...C,...P],byId=id=>ALL.find(x=>x.id===id);
 
 /* 地球 */
 const box=$('globe'),cv=$('gc'),sv=$('gs'),ctx=cv.getContext('2d');
-const VIEWS={us:{r:[97,-38],z:2.1},ne:{r:[78,-40],z:5.2},world:{r:[60,-20],z:1},china:{r:[-112,-28],z:2.6}};
+const VIEWS={us:{r:[97,-38],z:2.1},ne:{r:[78,-40],z:5.2},world:{r:[60,-20],z:1},asia:{r:[-110,-25],z:1.9}};
 let rot=VIEWS.us.r.slice(),zoom=VIEWS.us.z,sel=null,W=0,H=0,anim=0,col={},hov=null,curK=1;
 const ok=!!(window.d3&&window.WORLD_GEO);
 const proj=ok?d3.geoOrthographic().clipAngle(90).precision(.4):null;
