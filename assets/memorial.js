@@ -4,7 +4,12 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const query = new URLSearchParams(location.search);
   const key = 'jl-memorial-seen';
-  if (motion.matches || location.hash || !window.HTMLDialogElement ||
+  // City shares are entry points. Other fragments go straight to their section.
+  const sectionLink = location.hash && !location.hash.startsWith('#c-');
+  const navigation = performance.getEntriesByType('navigation')[0]?.type;
+  // Even a preview URL or a browser with storage disabled should refresh quietly.
+  if (navigation === 'reload' || navigation === 'back_forward' ||
+      motion.matches || sectionLink || !window.HTMLDialogElement ||
       !HTMLDialogElement.prototype.showModal) return;
   let english = query.get('lang') === 'en';
   try {

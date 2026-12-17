@@ -387,7 +387,7 @@ details[open]:is(.brief,.event-item)>summary{align-items:start}
 <link rel="stylesheet" href="assets/memorial.css?v=2">
 </head>
 <body>
-<script src="assets/memorial.js?v=2"></script>
+<script src="assets/memorial.js?v=3"></script>
 <header class="band" id="top" style="padding-bottom:0">
  <div class="wrap">
   <div class="mast"><span data-i="mast">梁杰财案 · 全球动员信息汇总</span><span class="r"><span id="upd"></span><button type="button" class="lang" id="lang" aria-label="Switch language">English</button></span></div>
@@ -775,11 +775,12 @@ const detHtml=c=>{const mn=c.kind==='city'&&main(c.id),ev=c.kind==='city'?cityEv
  <p class="small">${t('grpWarn')}</p>
  <div class="acts"><button type="button" class="btn" id="share">${t('copy')}</button></div></div></div>`};
 const renderSide=()=>{const c=byId(sel)||C[0];$('side').innerHTML=c?detHtml(c):'';document.querySelectorAll('.li').forEach(b=>{const on=b.dataset.c===(c&&c.id);b.classList.toggle('on',on);b.querySelector('.lb').setAttribute('aria-pressed',on)})};
+const cityTarget=()=>innerWidth<900?$('side'):$('stage');
 const pick=(id,go)=>{const c=byId(id);if(!c)return;sel=id;
  if(location.hash!=='#c-'+id)history.replaceState(null,'','#c-'+id);
  if(go)fly([-c.ll[0],-c.ll[1]+(c.kind==='city'?4:0)],Math.max(zoom,c.kind==='city'?3:2));else draw();
  renderSide();
- const tg=innerWidth<900?$('side'):$('stage'),r=tg.getBoundingClientRect();if(r.top<-40||r.top>innerHeight*.6)tg.scrollIntoView({behavior:'smooth'})};
+ const tg=cityTarget(),r=tg.getBoundingClientRect();if(r.top<-40||r.top>innerHeight*.6)tg.scrollIntoView({behavior:RM?'auto':'smooth'})};
 $('cities').addEventListener('click',e=>{const d=e.target.closest('.dmore');if(d){const k=d.dataset.k,was=DOPEN.has(k);was?DOPEN.delete(k):DOPEN.add(k);renderCities();if(was)$('cities').querySelector(`[data-k="${k}"]`)?.previousElementSibling.previousElementSibling.scrollIntoView({block:'nearest'});return}if(e.target.closest('a'))return;const l=e.target.closest('.li');if(l)pick(l.dataset.c,true)});
 $('side').addEventListener('click',async e=>{
  const q=e.target.closest('[data-qr]');if(q){$('qrImg').src=q.dataset.qr;$('qrCap').textContent=q.dataset.cap;$('qrDlg').showModal();return}
@@ -787,7 +788,7 @@ $('side').addEventListener('click',async e=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([tx],{type:'text/calendar'}));a.download=`jacky-liang-${cid}.ics`;document.body.appendChild(a);a.click();a.remove();toast('tCal');return}
  if(e.target.id==='share'){try{await navigator.clipboard.writeText(location.href);toast('tCopy')}catch(_){toast('tFail')}}});
 const fromHash=()=>{const m=/^#c-([a-z]+)$/.exec(location.hash);return m&&byId(m[1])?m[1]:null};
-addEventListener('hashchange',()=>{const h=fromHash();if(h){pick(h,true);$('top').scrollIntoView({behavior:'smooth'})}});
+addEventListener('hashchange',()=>{const h=fromHash();if(h)pick(h,true)});
 
 /* 时间线 */
 const TL=S.CASE.filter(c=>c.k),tl=$('tl');
@@ -1241,7 +1242,14 @@ if(ANIM){
 $('lang').addEventListener('click',()=>{lang=EN()?'zh':'en';try{localStorage.setItem('jl-lang',lang)}catch(_){}render()});
 const h0=fromHash();sel=h0||'brooklyn';
 if(!h0&&ok&&!RM){rot=[40,-15];zoom=.95}
-render();if(h0){const c=byId(h0);rot=[-c.ll[0],-c.ll[1]+4];zoom=3;draw()}
+render();if(h0){
+ const c=byId(h0);rot=[-c.ll[0],-c.ll[1]+4];zoom=3;draw();
+ // Position the city under the opening screen. Leave scroll restoration to the
+ // browser on reload and history traversal.
+ if(performance.getEntriesByType('navigation')[0]?.type==='navigate'){
+  requestAnimationFrame(()=>{if(fromHash()===h0)cityTarget().scrollIntoView({block:'start'})});
+ }
+}
 else if(ok&&!RM)setTimeout(()=>fly(VIEWS.us.r,VIEWS.us.z,2200),500);
 }
 </script>
