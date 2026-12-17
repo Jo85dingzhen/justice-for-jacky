@@ -231,6 +231,10 @@ table{font-size:15px}th,td{padding:6px 4px}
 #storyTitle{text-decoration:none}
 #storyTitle:hover{text-decoration:underline;text-decoration-thickness:1px}
 .story-copy p{line-height:1.85;margin:0 0 24px}
+.story-copy .story-quote{border-left:3px solid var(--flame);padding:2px 0 2px 14px;margin:-6px 0 22px;font-weight:700;line-height:1.7}
+.story-quote span{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:4px}
+.story-copy .story-more{font-size:14px;color:var(--mute);line-height:1.7;margin:14px 0 0}
+.story-more a{color:inherit;text-underline-offset:3px}
 .story-actions,.more-photos{flex-wrap:wrap}
 #storyStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,32px);margin:18px 0 14px}
 #storyStrip a{display:flex;align-items:center;gap:14px;border-top:2px solid var(--line);padding:12px 0 0;text-decoration:none;font-size:16px;line-height:1.45}
@@ -258,6 +262,7 @@ table{font-size:15px}th,td{padding:6px 4px}
  #photos{margin:22px 0 12px}
  .photo-lead{grid-template-columns:1fr;gap:14px}
  .story-copy h3{margin:6px 0 8px}
+ .story-copy .story-quote{margin:-4px 0 14px;font-size:16px}
  #storyStrip{gap:10px}
  #storyStrip a{display:block;font-size:14px;padding-top:7px}
  #storyStrip img{width:100%;max-width:none;margin-bottom:6px}
@@ -393,7 +398,7 @@ details[open]:is(.brief,.event-item)>summary{align-items:start}
    <div class="notice" id="count"></div>
   </div>
   <section id="photos" aria-labelledby="photosTitle">
-   <span id="photos-family" class="story-anchor"></span><span id="photos-bridge" class="story-anchor"></span>
+   <span id="photos-family" class="story-anchor"></span><span id="photos-manhattan" class="story-anchor"></span><span id="photos-london" class="story-anchor"></span><span id="photos-dublin" class="story-anchor"></span><span id="photos-sydney" class="story-anchor"></span><span id="photos-bridge" class="story-anchor"></span>
    <div class="photo-heading">
     <h2 id="photosTitle" data-i="photosNav">现场影像</h2>
     <div class="photo-controls sans">
@@ -408,13 +413,15 @@ details[open]:is(.brief,.event-item)>summary{align-items:start}
      <figcaption id="storyCredit" class="sans"></figcaption>
     </figure>
     <div class="story-copy" id="storyCopy" aria-live="off" aria-atomic="true">
-     <div class="story-kicker sans"><time id="storyDate"></time> · <span id="storyPlace" data-i="storyPlace"></span></div>
+     <div class="story-kicker sans"><time id="storyDate"></time> · <span id="storyPlace"></span></div>
      <h3><a id="storyTitle" target="_blank" rel="noopener noreferrer"></a></h3>
      <p id="storyIntro"></p>
+     <p id="storyQuote" class="story-quote" hidden></p>
      <div class="story-actions">
       <a id="storyReport" class="btn pri" target="_blank" rel="noopener noreferrer"></a>
       <button class="btn" id="storyAlbum" aria-haspopup="dialog" type="button"></button>
      </div>
+     <p id="storyMore" class="story-more sans" hidden></p>
     </div>
    </div>
    <div id="storyStrip" class="sans"></div>
@@ -583,7 +590,7 @@ const D={
  'fund.info':['筹款详情与来源','Fundraiser details and sources'],'background':['展开背景','Read more'],
  photosNav:['现场影像','Photo stories'],poster:['主办方海报','Organizers\' poster'],posterOpen:['看大图','View full size'],storyPlace:['纽约 · 布鲁克林','Brooklyn, NY'],
  storyPause:['暂停轮播','Pause slideshow'],storyPlay:['播放轮播','Play slideshow'],
- readStory:['阅读报道','Read story'],photoAlbum:['查看组图（{n} 张）','View {n} photos'],
+ readStory:['阅读报道','Read story'],moreStory:['更多报道','More coverage'],cropped:['已裁切','cropped'],photoAlbum:['查看组图（{n} 张）','View {n} photos'],
  photoPrivacy:['读者提供 · 现场人脸已打码','Photo supplied to this site · Faces pixelated'],
  morePhotos:['更多现场图集 · GSM Global','More photos · GSM Global'],
  calRallies:['加州三地集会 ↗','California rallies ↗'],moreRallies:['多城游行与悼念 ↗','Marches and vigils across the US ↗'],
@@ -916,11 +923,11 @@ $('q').addEventListener('input',resetEvPage);
 const vigilMap='Fort Hamilton Pkwy & 44th St, Brooklyn, NY';
 const vigilSource='https://commons.wikimedia.org/wiki/File:Community_Candlelight_Vigil_after_the_Killing_of_Jacky_Jie_Cai_Liang_-_Fort_Hamilton_Parkway,_Brooklyn,_New_York_City_-_2026-12-12_-_';
 const stories=[
- {id:'photos',date:'2026-12-12',map:vigilMap,
+ {id:'photos',cid:'brooklyn',date:'2026-12-12',map:vigilMap,place:'纽约 · 布鲁克林',
   label:'烛光追思会',title:'高架桥下，人们举起了梁杰财的照片',
   intro:'傍晚，布鲁克林的 Fort Hamilton Parkway 地铁站外，人们举起烛灯和白菊。梁杰财的表弟吴继明在追思会上唱了《每一个晚上》。',
   outlet:'世界日报',url:'https://www.worldjournal.com/wj/story/121470/9936942',
-  en:{label:'Candlelight vigil',title:'A portrait above the crowd in Brooklyn',
+  en:{place:'Brooklyn, NY',label:'Candlelight vigil',title:'A portrait above the crowd in Brooklyn',
    intro:'At dusk, people raised candles and white chrysanthemums outside Fort Hamilton Parkway station. Jimmy Wu sang “Every Night” in tribute to his cousin Jacky Liang.',
    outlet:'World Journal (中文)'},
   photos:[
@@ -928,33 +935,92 @@ const stories=[
    {file:'brooklyn-1212-candles.webp',caption:'地铁站楼梯下，人们俯身点亮蜡烛。',en:{caption:'Mourners light candles beneath the station stairs.'}},
    {file:'brooklyn-1212-014.jpg',source:vigilSource+'014.jpg',caption:'鲜花和烛光旁，放着一张写有“We’re JACKY”的牌子。',en:{caption:'A “We’re JACKY” sign lies beside the flowers and candles.'}}
   ]},
- {id:'photos-family',date:'2026-12-12',map:vigilMap,
+ {id:'photos-family',cid:'brooklyn',date:'2026-12-12',map:vigilMap,place:'纽约 · 布鲁克林',
   label:'家属到场',title:'儿子随家人来到父亲遇袭的车站',
   intro:'12 月 12 日，梁杰财的儿子和姐姐来到布鲁克林，参加社区烛光追思会。家人在他遇袭的站台上祭奠。',outlet:'ABC7 纽约台',
   url:'https://abc7ny.com/post/family-jacky-liang-attends-candlelight-vigil-subway-station-where-he-was-attacked/20154075/',
-  en:{label:'The family at the station',title:'Liang’s son joins his family at the station',
+  en:{place:'Brooklyn, NY',label:'The family at the station',title:'Liang’s son joins his family at the station',
    intro:'Jacky Liang’s son and sister attended the December 12 vigil in Brooklyn. The family paid tribute on the platform where he was attacked.',outlet:'ABC7 New York'},
   photos:[
    {file:'brooklyn-1212-family.webp',caption:'追思会现场，手持白玫瑰的人们陪伴家属前行。',en:{caption:'People carrying white roses accompany the family at the vigil.'}},
    {file:'brooklyn-1212-019.jpg',source:vigilSource+'019.jpg',caption:'Fort Hamilton Parkway 站牌下，梁杰财的照片前摆着白花。',en:{caption:'White flowers stand in front of Liang’s portrait at Fort Hamilton Parkway station.'}}
   ]},
- {id:'photos-bridge',date:'2026-12-05',map:'Cadman Plaza Park, Brooklyn, NY',
+ {id:'photos-manhattan',cid:'brooklyn',date:'2026-12-12',venueHas:'Foley Square',place:'纽约 · 曼哈顿',
+  label:'曼哈顿游行',title:'黄丝带系上市政厅，“平安回家”的大屏驶过人群',
+  intro:'“全国梁杰财日”中午，人们在 Foley Square 集会后游行到市政厅，把写着“我们要求改革”等诉求的黄丝带系在市政厅外，高喊“Change the law”（修改法律）。州参议员刘醇逸、州众议员 Grace Lee、市议员 Christopher Marte 和 Susan Zhuang 先后讲话。人数说法不一：世界日报写数百人，Fox News 记者估计至少 600 人，PIX11 写数千人。',
+  quote:{t:'我们要的是平等的权利，是能够平安回家。',who:'华裔脱口秀演员黄西（星岛日报）'},
+  outlet:'PIX11',url:'https://www.yahoo.com/news/us/articles/thousands-march-national-jacky-liang-031531027.html',
+  more:[['世界日报','https://www.worldjournal.com/wj/story/121172/9937075','World Journal (Chinese)'],['星岛日报','https://www.singtaousa.com/2026/12/13/news/usa/manhattan-rally-city-hall/','Sing Tao (Chinese)'],['Fox News','https://www.foxnews.com/live-news/national-jacky-liang-day-new-york-subway-beating-12-12-26','Fox News'],['Documented','https://www.newsbreak.com/documented-524871/5070228346195-new-yorkers-flood-the-streets-for-jacky-liang-day','Documented']],
+  en:{place:'Manhattan, NY',label:'Manhattan march',title:'Yellow ribbons at City Hall, and a “Safe Way Home” screen above the crowd',
+   intro:'At noon on National Jacky Liang Day, people rallied in Foley Square and marched to City Hall, tying yellow ribbons with messages such as “We demand reform” outside it and chanting “Change the law.” State Sen. John Liu, Assembly Member Grace Lee and Council Members Christopher Marte and Susan Zhuang spoke. Estimates vary: World Journal said hundreds, a Fox News reporter at least 600, PIX11 thousands.',
+   quote:{t:'What we want is equal rights — to be able to get home safely.',who:'Comedian Joe Wong (Sing Tao, translated from Chinese)'},outlet:'PIX11'},
+  photos:[
+   {file:'manhattan-1212-billboard.jpg',source:'https://commons.wikimedia.org/wiki/File:Mobile_billboard_behind_marchers_-_National_Jacky_Liang_Day_-_Manhattan_NYC_-_2026-12-12_-_2732.jpg',caption:'游行队伍举牌走过广告车，大屏上写着“In Loving Memory of JACKY LIANG · SAFE WAY HOME”。',en:{caption:'Marchers carry signs past a mobile billboard reading “In Loving Memory of JACKY LIANG · SAFE WAY HOME.”'}},
+   {file:'manhattan-1212-blur.jpg',source:'https://commons.wikimedia.org/wiki/File:Blurred_procession_in_front_of_a_memorial_display_-_National_Jacky_Liang_Day_-_Manhattan_NYC_-_2026-12-12_-_2798.jpg',caption:'慢门下，游行人群从纪念大屏前流过。',en:{caption:'A long exposure blurs marchers passing the memorial display.'}},
+   {file:'manhattan-1212-portrait.jpg',source:'https://commons.wikimedia.org/wiki/File:Marchers_passing_a_video_portrait_-_National_Jacky_Liang_Day_-_Manhattan_NYC_-_2026-12-12_-_2727.jpg',caption:'人们举牌走过车载屏幕，屏幕上是梁杰财坐在地铁车厢里的照片。',en:{caption:'Marchers raise signs past a truck-mounted screen showing Jacky Liang seated in a subway car.'}}
+  ]},
+ {id:'photos-london',cid:'london',date:'2026-12-13',map:'Embassy of the United States, 33 Nine Elms Ln, London SW11 7US',place:'英国 · 伦敦',
+  label:'伦敦游行',title:'从美国大使馆走到特拉法加广场，手机灯光照亮广场',
+  intro:'12 月 13 日下午，数千人从美国驻英大使馆出发，过沃克斯豪尔桥、经国会广场游行，举着“We are all Jacky”“Stop Asian Hate”的标语。约 16:00 到达特拉法加广场后，人们打开手机电筒，合唱《明天会更好》《海阔天空》，在梁杰财的照片旁献花。主办方说活动由民间自发筹办，没有人代表全场发言；义工最后喊出“NO MORE SILENCED! NO MORE VIOLENCE!”。',
+  quote:{t:'没有人应该因为自己的族裔或背景而活在恐惧中。',who:'主办方活动网站（标准晚报转引，译文）'},
+  outlet:'标准晚报',url:'https://uk.news.yahoo.com/thousands-protest-trafalgar-square-murder-110207241.html',
+  more:[['China Minutes','https://chinaminutes.com/2026/12/14/london-march-justice-for-jacky-liang','China Minutes'],['CNN（WPSD 转载）','https://www.wpsdlocal6.com/news/17-year-old-charged-in-jacky-liang-s-killing-pleads-not-guilty-to-murder/article_2235c85c-03eb-4cc1-acd6-33ad93ca3a4b.html','CNN (via WPSD)'],['LivinintheUK','https://livinintheuk.com/archives/19733/london-jacky-liang-march-turnout/','LivinintheUK (Chinese)']],
+  en:{place:'London, UK',label:'London march',title:'From the US Embassy to Trafalgar Square, lit by phone torches',
+   intro:'On the afternoon of Dec 13, thousands marched from the US Embassy across Vauxhall Bridge and through Parliament Square, carrying signs reading “We are all Jacky” and “Stop Asian Hate.” Reaching Trafalgar Square around 4 pm, they switched on their phone torches, sang “Tomorrow Will Be Better” and “Boundless Oceans, Vast Skies,” and laid flowers beside Liang’s photo. Organizers said the march was a grassroots effort with no single spokesperson; volunteers closed with “NO MORE SILENCED! NO MORE VIOLENCE!”',
+   quote:{t:'No one should have to live in fear because of their ethnicity or background.',who:'Organizers’ event website (quoted by the Evening Standard)'},outlet:'Evening Standard'},
+  photos:[
+   {file:'london-1213-trafalgar.jpg',by:'Wire-md',lic:'CC BY 4.0',crop:true,source:'https://commons.wikimedia.org/wiki/File:Justice_for_Jacky_Liang_and_Stop_Asian_Hate_march_at_Trafalgar_Square,_London,_13_December_2026.jpg',caption:'从特拉法加广场望向白厅，人群一直延伸到大本钟。',en:{caption:'Looking down Whitehall from Trafalgar Square, the crowd stretches toward Big Ben.'}},
+   {file:'london-1213-westminster.jpg',by:'NorthernLife',source:'https://commons.wikimedia.org/wiki/File:London_for_Jacky_protest_-_Westminster.jpg',caption:'暮色里，亮灯的大本钟下，人们举着标语。',en:{caption:'Signs held up beneath a lit Big Ben at dusk.'}},
+   {file:'london-1213-whitehall.jpg',by:'Wire-md',lic:'CC BY 4.0',crop:true,source:'https://commons.wikimedia.org/wiki/File:Justice_for_Jacky_Liang_and_Stop_Asian_Hate_protesters_marching_along_Whitehall,_London,_13_December_2026.jpg',caption:'白厅街头，穿荧光背心的义工和举牌的人群一起前行。',en:{caption:'Stewards in high-visibility vests march with placard-carrying protesters along Whitehall.'}}
+  ]},
+ {id:'photos-dublin',cid:'',date:'2026-12-12',place:'爱尔兰 · 都柏林',
+  label:'都柏林悼念',title:'都柏林邮政总局前，鲜花和“NO MORE SILENCE”横幅',
+  intro:'新华社会前报道，都柏林 12 月 12 日有悼念活动。维基共享资源上一位用户上传的 24 张现场照片显示，人们聚在奥康奈尔街的邮政总局（GPO）和尖塔一带，手持鲜花和“Stop Asian Hate”标语，横幅写着“NO MORE SILENCE · FIGHT ANTI-ASIAN RACISM”。我们没找到会后新闻报道，人数和发言都不清楚。',
+  outlet:'新华社（会前报道）',url:'https://english.news.cn/europe/20261212/0066b38523974844bec77bf3658a967f/c.html',
+  more:[['维基共享资源图集','https://commons.wikimedia.org/wiki/Category:Justice_For_Jacky_Jie_Cai_Liang_-_Dublin','Wikimedia Commons gallery']],
+  en:{place:'Dublin, Ireland',label:'Dublin gathering',title:'Flowers and a “No More Silence” banner outside Dublin’s GPO',
+   intro:'Xinhua reported beforehand that a memorial would be held in Dublin on Dec 12. Twenty-four photos uploaded to Wikimedia Commons by one contributor show people gathered by the General Post Office and the Spire on O’Connell Street with flowers and “Stop Asian Hate” signs, beneath a banner reading “NO MORE SILENCE · FIGHT ANTI-ASIAN RACISM.” We have found no post-event news report; turnout and speakers are unknown.',
+   outlet:'Xinhua (preview)'},
+  photos:[
+   {file:'dublin-1212-flowers.jpg',by:'瑞丽江的河水',source:'https://commons.wikimedia.org/wiki/File:Dublin_Justice_For_Jacky_Jie_Cai_Liang_-_2026-12-12_08.jpg',caption:'人们举起鲜花，对着邮政总局的柱廊。',en:{caption:'Flowers raised toward the columns of the General Post Office.'}},
+   {file:'dublin-1212-banner.jpg',by:'瑞丽江的河水',source:'https://commons.wikimedia.org/wiki/File:Dublin_Justice_For_Jacky_Jie_Cai_Liang_-_2026-12-12_21.jpg',caption:'“NO MORE SILENCE · FIGHT ANTI-ASIAN RACISM”横幅前摆满花束。',en:{caption:'Bouquets laid in front of a “NO MORE SILENCE · FIGHT ANTI-ASIAN RACISM” banner.'}},
+   {file:'dublin-1212-spire.jpg',by:'瑞丽江的河水',source:'https://commons.wikimedia.org/wiki/File:Dublin_Justice_For_Jacky_Jie_Cai_Liang_-_2026-12-12_13.jpg',caption:'尖塔下，人群聚在奥康奈尔街上。',en:{caption:'The crowd on O’Connell Street, near the Spire.'}}
+  ]},
+ {id:'photos-sydney',cid:'',date:'2026-12-12',place:'澳大利亚 · 悉尼',
+  label:'悉尼悼念会',title:'悉尼 67 个华人社团：反对暴力，但不以仇恨回应仇恨',
+  intro:'12 月 12 日下午，悉尼 67 个华人社团在 Concord West 共同办了悼念暨反暴力活动，澳中青年企业家联合会、南北半球商业精英联盟等主办。乔治河市议员王斌讲话说，任何形式的暴力、种族歧视与仇恨，都违背澳大利亚提倡的公平、包容与法治；一位律师建议社团设立专项基金，为受侵害的同胞提供法律援助。没有公布人数；目前只有主办方的通稿，没找到独立新闻报道。',
+  quote:{t:'我们反对暴力，但绝不以仇恨回应仇恨。',who:'南北半球商业精英联盟主席（主办方通稿）'},
+  outlet:'华人头条（主办方通稿）',url:'https://www.52hrtt.com/xn/n/w/info/A1796864819141',
+  more:[['会前通告（12/11）','https://www.52hrtt.com/xn/n/w/info/fifm202612111358131920836','Announcement (Dec 11, Chinese)']],
+  en:{place:'Sydney, Australia',label:'Sydney memorial',title:'Sydney: 67 Chinese community groups reject violence — and hate',
+   intro:'On the afternoon of Dec 12, 67 Chinese community organizations in Sydney co-hosted a memorial and anti-violence gathering in Concord West. Georges River councillor Wang Bin said violence, racial discrimination and hate in any form run against Australia’s values of fairness, inclusion and the rule of law; a lawyer proposed a community fund to give legal aid to people who are targeted. No turnout was given. So far the only account is the organizers’ own release; we found no independent news report.',
+   quote:{t:'We oppose violence, but we will never answer hate with hate.',who:'Chair of a co-hosting business association (organizers’ release, translated from Chinese)'},outlet:'52hrtt (organizers’ release, Chinese)'},
+  photos:[
+   {file:'sydney-1212-hall.jpg',by:'PixelHarbor742',lic:'CC BY 4.0',crop:true,source:'https://commons.wikimedia.org/wiki/File:Memorial_Vigil_for_Jacky_Liang_%26_Rally_Against_Violence_(2026-12-12)_2.jpg',caption:'悼念会场：大屏上写着“梁杰财悼念暨反暴力活动”，参加者坐在台下。',en:{caption:'The memorial hall: the screen reads “Memorial Vigil for Jacky Liang & Rally Against Violence”; attendees sit below.'}}
+  ]},
+ {id:'photos-bridge',cid:'brooklyn',date:'2026-12-05',map:'Cadman Plaza Park, Brooklyn, NY',place:'纽约 · 布鲁克林',
   label:'布鲁克林大桥游行',title:'游行队伍走过布鲁克林大桥',
   intro:'人们在卡德曼广场公园集合，沿大桥向曼哈顿市政厅走去。他们为梁杰财讨公道，也呼吁改善地铁和社区治安。',
   outlet:'世界日报',url:'https://www.worldjournal.com/wj/story/121172/9923124',
-  en:{label:'Brooklyn Bridge march',title:'Marchers cross the Brooklyn Bridge',
+  en:{place:'Brooklyn, NY',label:'Brooklyn Bridge march',title:'Marchers cross the Brooklyn Bridge',
    intro:'Starting at Cadman Plaza Park, marchers crossed the bridge toward City Hall in Manhattan. They called for justice for Jacky Liang and safer subways and neighborhoods.',outlet:'World Journal (中文)'},
-  photos:[{file:'brooklyn-1205-029.jpg',source:'https://commons.wikimedia.org/wiki/File:March_for_Justice_and_Public_Safety_in_memory_of_Jacky_Jie_Cai_Liang_in_New_York_City_on_December_5,_2026_-_029.jpg',caption:'从布鲁克林望向曼哈顿，游行队伍沿桥面前行。',en:{caption:'Marchers head toward Manhattan on the Brooklyn Bridge.'}}]}
+  photos:[{file:'brooklyn-1205-029.jpg',source:'https://commons.wikimedia.org/wiki/File:March_for_Justice_and_Public_Safety_in_memory_of_Jacky_Jie_Cai_Liang_in_New_York_City_on_December_5,_2026_-_029.jpg',caption:'从布鲁克林望向曼哈顿，游行队伍沿桥面前行。',en:{caption:'Marchers head toward Manhattan on the Brooklyn Bridge.'}},
+   {file:'brooklyn-1205-031.jpg',source:'https://commons.wikimedia.org/wiki/File:March_for_Justice_and_Public_Safety_in_memory_of_Jacky_Jie_Cai_Liang_in_New_York_City_on_December_5,_2026_-_031.jpg',caption:'大桥塔楼下，队伍向曼哈顿行进，远处是下城的天际线。',en:{caption:'Marchers head toward Manhattan beneath the bridge towers, with the Lower Manhattan skyline beyond.'}},
+   {file:'brooklyn-1205-059.jpg',source:'https://commons.wikimedia.org/wiki/File:March_for_Justice_and_Public_Safety_in_memory_of_Jacky_Jie_Cai_Liang_in_New_York_City_on_December_5,_2026_-_059.jpg',caption:'一位参加者举起手写的“ASIAN LIVES MATTER”纸牌。',en:{caption:'A marcher holds up a handwritten “ASIAN LIVES MATTER” sign.'}}]}
 ];
+const storyJump=s=>'<a class="story-jump sans" href="#'+s.id+'">'+t('photosNav')+' · '+esc(L(s,'label'))+' ↑</a>';
 const storyLinks=e=>{
- if(e.cid!=='brooklyn')return '';
- const links=stories.filter(s=>s.date===e.iso&&s.map===e.map).map(s=>
- '<a class="story-jump sans" href="#'+s.id+'">'+t('photosNav')+' · '+esc(L(s,'label'))+' ↑</a>').join('');
+ const links=stories.filter(s=>s.cid&&s.cid===e.cid&&s.date===e.iso&&(s.venueHas?String(e.venue||'').includes(s.venueHas):s.map===e.map)).map(storyJump).join('');
  return links?'<div class="story-links">'+links+'</div>':'';
 };
 const galleryFile=p=>'assets/gallery/'+p.file;
-const photoCredit=p=>p.source?
- '<a target="_blank" rel="noopener noreferrer" href="'+safeUrl(p.source)+'">© 2026 Yang Li · Wikimedia Commons</a> · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>':t('photoPrivacy');
+// 维基共享资源照片：作者默认 Yang Li，授权默认 CC BY-SA 4.0；裁切过的注明。
+const licUrl={'CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/'};
+const photoCredit=p=>{
+ if(!p.source)return t('photoPrivacy');
+ const by=p.by||'Yang Li',lic=p.lic||'CC BY-SA 4.0';
+ return '<a target="_blank" rel="noopener noreferrer" href="'+safeUrl(p.source)+'">© 2026 '+esc(by)+' · Wikimedia Commons</a> · <a target="_blank" rel="noopener noreferrer" href="'+licUrl[lic]+'">'+esc(lic)+'</a>'+(p.crop?' · '+t('cropped'):'');
+};
 const storyFromHash=()=>stories.findIndex(s=>'#'+s.id===location.hash);
 // 先展示各篇封面，再依次穿插各篇的其余照片。前三个封面索引与专题索引一致。
 const slides=stories.flatMap((s,story)=>s.photos.map((p,frame)=>({story,frame,p}))).sort((a,b)=>a.frame-b.frame);
@@ -1033,6 +1099,12 @@ function displayStory(i){
  $('storyDate').textContent=s.date.replaceAll('-','.');
  $('storyTitle').textContent=L(s,'title');
  $('storyIntro').textContent=L(s,'intro');
+ $('storyPlace').textContent=L(s,'place')||t('storyPlace');
+ const q=L(s,'quote'),more=s.more||[];
+ $('storyQuote').hidden=!q;
+ $('storyQuote').innerHTML=q?'“'+esc(q.t)+'”<span>—— '+esc(q.who)+'</span>':'';
+ $('storyMore').hidden=!more.length;
+ $('storyMore').innerHTML=more.length?t('moreStory')+t('colon')+more.map(m=>'<a href="'+safeUrl(m[1])+'" target="_blank" rel="noopener noreferrer">'+esc(EN()&&m[2]||m[0])+'</a>').join(' · '):'';
  $('storyReport').textContent=L(s,'outlet')+' · '+t('readStory')+' ↗';
  for(const id of ['storyPicture','storyTitle','storyReport'])$(id).href=s.url;
  $('storyPicture').setAttribute('aria-label',L(s,'title')+' · '+$('storyReport').textContent);
@@ -1136,7 +1208,8 @@ const render=()=>{
   const id=w.pid||w.cid;
   const link=id&&byId(id)?`<a href="#c-${esc(id)}">${esc(L(w,'place'))} ↗</a> `:'';
   const org=w.org&&w.org!=='—'?`<div>${t('d.by')}${t('colon')}${esc(L(w,'org'))}</div>`:'';
-  return brief(L(w,'date'),L(w,'place'),L(w,'what'),org+link+src(w.s),tag(w.st));
+  const sj=w.story&&stories.find(s=>s.id===w.story);
+  return brief(L(w,'date'),L(w,'place'),L(w,'what'),org+link+src(w.s)+(sj?'<div class="story-links">'+storyJump(sj)+'</div>':''),tag(w.st));
  }).join('');
  $('oRows').innerHTML=byDate(S.OFFICIAL,o=>o.date).map(w=>brief(L(w,'date'),L(w,'who'),L(w,'what'),src(w.s))).join('');
  const F=S.FUND,mx=Math.max(1,...F.series.map(f=>f.v)),last=F.series[F.series.length-1];
