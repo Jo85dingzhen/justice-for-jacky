@@ -49,7 +49,8 @@ button{font:inherit;color:inherit}
 .head{text-align:center;padding:18px 0 22px;border-bottom:1px solid var(--ink)}
 h1{margin:0;white-space:nowrap;font:400 clamp(40px,14vw,124px)/1 "Ma Shan Zheng","STKaiti","KaiTi",serif}
 .en{font:700 clamp(18px,2vw,23px)/1.3 "Noto Serif SC",serif;margin:8px 0 0}
-.lede{max-width:40em;margin:12px auto 0;text-align:left}
+.lede{max-width:40em;margin:12px auto 0;text-align:center}
+.lede:has(#introRest:not([hidden])){text-align:left}
 .notice[hidden]{display:none}
 .notice{display:inline-block;border:1px solid var(--ink);padding:12px 18px;font-size:16px;line-height:1.6;margin-top:16px;text-align:left;max-width:40em}
 .notice b{display:block;font-size:20px;line-height:1.35;margin-bottom:4px}
@@ -152,7 +153,7 @@ td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-n
 .soon{color:var(--flame);font-size:13px;font-weight:700;white-space:nowrap}
 .src a,.src i{font-size:13px;color:var(--mute);margin-right:8px;white-space:nowrap}.src i{font-style:normal;white-space:normal}
 .keys{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 6px;font:14px "Noto Sans SC",sans-serif;color:var(--mute)}.keys .tag{margin-right:6px}
-.lede b,#gapList b,#joinList b,#fundOther b{font-weight:700;color:var(--ink)}
+.lede b,#joinList b,#fundOther b{font-weight:700;color:var(--ink)}
 .notice .dn{font-size:1.7em;font-weight:900;color:var(--flame);margin:0 .12em;font-variant-numeric:tabular-nums;vertical-align:-.08em}
 .ev dd.w{font-weight:700}
 @media(hover:hover){tbody tr{transition:background-color .25s}tbody tr:hover{background:var(--soft)}}
@@ -460,7 +461,7 @@ details[open]:is(.brief,.event-item)>summary{align-items:start}
 </header>
 
 <nav class="scroll" aria-label="目录">
- <a href="#case" data-i="n.case">案情</a><a href="#photos" data-i="photosNav">现场影像</a><a href="#events" data-i="n.events">全部活动</a><a href="#world" data-i="n.world">海外与侨团</a><a href="#official" data-i="n.official">官方表态</a><a href="#money" data-i="n.money">筹款</a><a href="#petitions" data-i="n.pet">请愿</a><a href="#people" data-i="n.people">公众人物</a><a href="#gaps" data-i="n.gaps">待核实</a><a href="#join" data-i="n.join">如何参与</a><a href="#method" data-i="n.method">关于本页</a>
+ <a href="#case" data-i="n.case">案情</a><a href="#photos" data-i="photosNav">现场影像</a><a href="#events" data-i="n.events">全部活动</a><a href="#world" data-i="n.world">海外与侨团</a><a href="#official" data-i="n.official">官方表态</a><a href="#money" data-i="n.money">筹款</a><a href="#petitions" data-i="n.pet">请愿</a><a href="#people" data-i="n.people">公众人物</a><a href="#join" data-i="n.join">如何参与</a><a href="#method" data-i="n.method">关于本页</a>
 </nav>
 
 <section class="band sec" id="case"><div class="wrap">
@@ -539,11 +540,6 @@ details[open]:is(.brief,.event-item)>summary{align-items:start}
  <p class="empty" id="peEmpty" hidden data-i="pe.empty">这个类别暂时没有收录。</p>
 </div></section>
 
-<section class="band sec" id="gaps"><div class="wrap">
- <h2 data-i="gap.h">还没查清的事</h2>
- <div class="condensed notes-list" id="gapList"></div>
-</div></section>
-
 <section class="band sec" id="join"><div class="wrap">
  <h2 data-i="join.h">想参与，可以这样做</h2>
  <div class="condensed notes-list" id="joinList"></div>
@@ -604,7 +600,7 @@ const D={
  'v.us':['美国','US'],'v.ne':['美东','US East'],'v.world':['全球','World'],'v.asia':['亚洲','Asia'],'v.uk':['英国','UK'],
  hint:['按住拖动旋转地球，点蜡烛看详情，＋／－缩放','Press and drag to turn the globe. Tap a candle for details; + / − to zoom.'],
  'lg.ok':['已公布时间地点','Time and place announced'],'lg.part':['只公布了城市','City announced only'],'lg.past':['只有已举行的活动','Past events only'],'lg.pl':['海外声援，没有线下集会','Overseas solidarity, no rally'],'lg.g':['有审核过的群聊','Has a reviewed group chat'],
- 'n.case':['案情','The case'],'n.events':['全部活动','All events'],'n.world':['海外与侨团','Overseas'],'n.official':['官方表态','Officials'],'n.money':['筹款','Fundraising'],'n.pet':['请愿','Petitions'],'n.people':['公众人物','Public figures'],'n.gaps':['待核实','Open questions'],'n.join':['如何参与','How to help'],'n.method':['关于本页','About this page'],
+ 'n.case':['案情','The case'],'n.events':['全部活动','All events'],'n.world':['海外与侨团','Overseas'],'n.official':['官方表态','Officials'],'n.money':['筹款','Fundraising'],'n.pet':['请愿','Petitions'],'n.people':['公众人物','Public figures'],'n.join':['如何参与','How to help'],'n.method':['关于本页','About this page'],
  'case.h':['案情：三名未成年人被控，其中两人在家庭法院受审','The case: three minors charged, two of them in Family Court'],
  'case.i':['只收录有可信报道的节点。嫌疑人年龄照各家原报道写。','Only steps backed by credible reporting. Suspects’ ages are given as each outlet reports them.'],
  'ev.h':['全部活动','All events'],
@@ -621,7 +617,7 @@ const D={
  'p.h':['请愿','Petitions'],
  'pe.h':['公众人物发声','What public figures said'],'pe.i':['内容是转述，不是原话。','Paraphrased, not quoted.'],
  'g.ent':['娱乐','Entertainment'],'g.sp':['体育','Sports'],'g.inf':['网红 / 媒体','Influencers & media'],'g.biz':['商界','Business'],'g.pol':['政界','Politics'],'pe.empty':['这个类别暂时没有收录。','Nothing in this category yet.'],
- 'gap.h':['还没查清的事','Still unclear'],'join.h':['想参与，可以这样做','How you can help'],
+ 'join.h':['想参与，可以这样做','How you can help'],
  'ft.h':['关于本页','About this page'],'ft.p1':['本页由志愿者根据公开报道和主办方公告整理，','This page is put together by volunteers from public reporting and organizer announcements. '],'ft.p1b':['与梁家、GoFundMe 筹款发起人和各地活动主办方都没有关系，也不收任何捐款','It is not affiliated with the Liang family, the GoFundMe organizer or any event organizer, and it does not collect donations.'],'ft.p1c':['。群聊和活动信息都经过人工核实后才上架。',' Group chats and event details are checked by a person before they go up.'],'ft.p2':['每条都附来源。标“未证实”的不要当成事实转发；数字以来源页面为准。','Every item has a source. Do not share “unverified” items as fact; the source page is final for numbers.'],'ft.top':['回到顶部','Back to top'],
  close:['关闭','Close'],
  upd:['案情与活动表截至 {d}（美东）','Case and event listings as of {d} (Eastern)'],
@@ -807,7 +803,7 @@ const ro2=new ResizeObserver(drawTL);ro2.observe(tl);
 
 /* 分批展示仅改变可见条数，搜索和筛选始终从完整资料开始。 */
 let ef='all',pg='all';
-const limits={evRows:6,caseRows:3,wRows:3,oRows:3,peRows:3,dRows:4,pRows:3,gapList:3,joinList:3};
+const limits={evRows:6,caseRows:3,wRows:3,oRows:3,peRows:3,dRows:4,pRows:3,joinList:3};
 const shown={};
 function clip(id){
  const list=$(id),rows=[...list.children],base=limits[id],n=shown[id]||base,total=rows.length;
@@ -1226,9 +1222,8 @@ const render=()=>{
  $('pRows').innerHTML=S.PETITIONS.map(p=>{const num=/\d/.test(p.n||''),meta=[esc(L(p,'pf')),p.to&&p.to!=='—'?t('p.to')+t('colon')+esc(L(p,'to')):''].filter(Boolean).join(' · ');
   const count=num?L(p,'n')+' '+t('p.sig')+(p.at?'\n'+L(p,'at'):''):'';
   return brief(count,L(p,'t'),L(p,'d'),meta+' '+src(p.s),num?'':tag('unv'))}).join('');
- $('gapList').innerHTML=(EN()&&S.GAPS_EN?S.GAPS_EN:S.GAPS).map(g=>noteItem(g)).join('');
  $('joinList').innerHTML=S.JOIN.map(g=>noteItem(L(g,'t'),g.s)).join('');
- ['caseRows','wRows','oRows','dRows','pRows','gapList','joinList'].forEach(clip);
+ ['caseRows','wRows','oRows','dRows','pRows','joinList'].forEach(clip);
  $('upd2').textContent=t('last')+S.UPDATED;
 };
 /* 动效：数字从 0 数上去；版块进入视野时淡入；时间线和筹款条画出来 */
