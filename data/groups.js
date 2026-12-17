@@ -5,4 +5,5 @@
    type 可选：wechat（微信群，填 qr 图片，二维码 7 天过期，务必写 expires）、whatsapp、telegram、discord、line、signal、contact（主办方邮箱/官网/社媒，填 url）
    city 要和 data.js 里 CITIES 的 id 一致。不要收录来路不明、要求付款或索要个人信息的群。 */
 window.GROUPS=[
+ {city:'newcastle',type:'telegram',name:'In Memory of Jacky-20 Dec Newcastle',url:'https://t.me/+i5nYipHHpKAwMjg0',added:'2026-12-16'}
 ];
