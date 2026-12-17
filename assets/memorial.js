@@ -1,21 +1,21 @@
 /* Commemorative illustration. All coordinates follow the original 840 × 1050 portrait.
    A separate canvas leaves the archival image and its fallback untouched. */
-(() => {
+(async () => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const query = new URLSearchParams(location.search);
-  const key = 'jl-memorial-seen';
+  const key = 'jl-memorial-last-shown';
+  const interval = 12 * 60 * 60 * 1000;
   // City shares are entry points. Other fragments go straight to their section.
   const sectionLink = location.hash && !location.hash.startsWith('#c-');
   const navigation = performance.getEntriesByType('navigation')[0]?.type;
-  // Even a preview URL or a browser with storage disabled should refresh quietly.
+  // Refresh and history traversal never start a new viewing window.
   if (navigation === 'reload' || navigation === 'back_forward' ||
       motion.matches || sectionLink || !window.HTMLDialogElement ||
       !HTMLDialogElement.prototype.showModal) return;
-  let english = query.get('lang') === 'en';
+  let english;
   try {
-    if (sessionStorage.getItem(key) && query.get('intro') !== '1') return;
-    if (!query.has('lang')) english = localStorage.getItem('jl-lang') === 'en';
-  } catch { /* Storage is optional. */ }
+    english = (query.get('lang') || localStorage.getItem('jl-lang')) === 'en';
+  } catch { return; }
 
   const dialog = document.createElement('dialog');
   dialog.id = 'memorial';
@@ -29,6 +29,26 @@
   const canvas = dialog.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+
+  // Check and record together so two city links opened at once share one viewing.
+  // Skipping counts. Visits during the interval do not extend it.
+  function claimOpening() {
+    const now = Date.now();
+    const last = Number(localStorage.getItem(key));
+    if (last > 0 && last <= now && now - last < interval) return false;
+    localStorage.setItem(key, String(now));
+    return true;
+  }
+  try {
+    const play = navigator.locks
+      ? await navigator.locks.request(key, claimOpening)
+      : claimOpening();
+    if (!play) return;
+  } catch {
+    // If storage is blocked, avoid showing the opening on every visit.
+    return;
+  }
+
   const caption = dialog.querySelector('figcaption');
   const skip = dialog.querySelector('button');
   caption.style.opacity = '0';
@@ -51,7 +71,6 @@
   document.body.append(dialog);
   dialog.showModal();
   if (getComputedStyle(dialog).position !== 'fixed' || !dialog.querySelector('canvas').clientWidth) return finish();
-  try { sessionStorage.setItem(key, '1'); } catch {}
   timeout = setTimeout(finish, 1500); // Never block reading on an unavailable image.
   portrait.onerror = finish;
   portrait.onload = () => {
