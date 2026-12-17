@@ -1,0 +1,78 @@
+/* The memorial is independent of the news page and its theme. */
+html:has(#memorial[open]) { overflow: hidden; }
+#memorial {
+  --paper: #090a0b;
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  background: var(--paper);
+  color: #edece7;
+  overflow: hidden;
+  user-select: none;
+  touch-action: manipulation;
+}
+#memorial::backdrop { background: transparent; }
+#memorial[open] { display: grid; place-items: center; }
+#memorial figure { margin: 0; text-align: center; }
+#memorial canvas {
+  display: block;
+  width: min(96vw, 60vh, 552px);
+  width: min(96vw, 60svh, 552px);
+  height: auto;
+  margin: auto;
+}
+#memorial figcaption { margin-top: -4%; position: relative; }
+#memorial b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 400 clamp(23px, 3.6vh, 33px)/1.4 "Songti SC","Noto Serif SC",serif;
+  letter-spacing: .28em;
+}
+#memorial b::before, #memorial b::after {
+  content: ""; width: 1.45em; height: 1px; background: #8c7961;
+}
+#memorial b::before { margin-right: .72em; }
+#memorial b::after { margin-left: .44em; }
+#memorial span {
+  display: block;
+  margin-top: 6px;
+  font: 16px/1.35 Georgia,serif;
+  color: #c4bfb7;
+  letter-spacing: .075em;
+}
+#memorial small, #memorial button {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  color: #bcb9b3;
+  font: 13px/44px system-ui,sans-serif;
+}
+#memorial small { left: max(20px, env(safe-area-inset-left)); letter-spacing: .12em; }
+#memorial button {
+  right: max(10px, env(safe-area-inset-right));
+  background: transparent; border: 0;
+  padding: 0 14px;
+  cursor: pointer;
+}
+#memorial button:hover { color: white; }
+#memorial button:focus-visible { outline: 1px solid currentColor; }
+@media (max-height: 480px) {
+  #memorial canvas { width: min(76vw, 53vh); }
+  #memorial b { font-size: 18px; }
+  #memorial span { font-size: 13px; margin-top: 2px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes portrait-return {
+    from { opacity: 0; transform: translateY(9px) scale(.944); }
+    to { opacity: 1; transform: none; }
+  }
+  .portrait-return .portrait { animation: portrait-return .86s cubic-bezier(.18,.75,.23,1) both; }
+  .portrait-return .frame img { animation: none; }
+}
+@media print { #memorial { display: none !important; } }
