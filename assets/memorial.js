@@ -14,19 +14,18 @@
 
   const dialog = document.createElement('dialog');
   dialog.id = 'memorial';
-  dialog.setAttribute('aria-labelledby','memorial-label');
+  dialog.setAttribute('aria-label', english ? 'Memorial animation' : '纪念动画');
   dialog.innerHTML = `
     <figure>
       <canvas width="840" height="1050" aria-hidden="true"></canvas>
       <figcaption><b lang="zh">梁杰财</b><span lang="en">Jie Cai “Jacky” Liang</span></figcaption>
     </figure>
-    <small id="memorial-label">${english ? 'Memorial animation' : '纪念动画'}</small>
-    <button type="button" autofocus>${english ? 'Skip' : '跳过'}　→</button>`;
+    <button type="button" lang="en" aria-label="skip" autofocus>skip　→</button>`;
   const canvas = dialog.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const caption = dialog.querySelector('figcaption');
-  const controls = dialog.querySelectorAll('button,small');
+  const skip = dialog.querySelector('button');
   caption.style.opacity = '0';
   const portrait = new Image();
   let frame, timeout, start;
@@ -72,7 +71,7 @@
       if (t > 2.82) dissolve((t-2.82)/1.33);
       caption.style.opacity = ease(.38,1.03,t) * (1-ease(3.02,3.93,t));
       if (t >= 3.46) {
-        for (const node of controls) node.style.opacity = 1-ease(3.46,3.87,t);
+        skip.style.opacity = 1-ease(3.46,3.87,t);
       }
       if (t >= 3.88) {
         if (!dialog.classList.contains('leaving')) {

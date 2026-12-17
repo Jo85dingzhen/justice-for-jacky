@@ -47,14 +47,11 @@ html:has(#memorial[open]) { overflow: hidden; }
   color: #c4bfb7;
   letter-spacing: .075em;
 }
-#memorial small, #memorial button {
+#memorial button {
   position: absolute;
   top: max(10px, env(safe-area-inset-top));
   color: #bcb9b3;
   font: 13px/44px system-ui,sans-serif;
-}
-#memorial small { left: max(20px, env(safe-area-inset-left)); letter-spacing: .12em; }
-#memorial button {
   right: max(10px, env(safe-area-inset-right));
   background: transparent; border: 0;
   padding: 0 14px;
