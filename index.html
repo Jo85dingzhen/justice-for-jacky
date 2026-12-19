@@ -272,7 +272,7 @@ table{font-size:15px}th,td{padding:6px 4px}
 .story-copy .story-more{font-size:14px;color:var(--mute);line-height:1.7;margin:14px 0 0}
 .story-more a{color:inherit;text-underline-offset:3px}
 .story-actions,.more-photos{flex-wrap:wrap}
-#storyStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,32px);margin:18px 0 14px}
+#storyStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,32px);margin:18px 0 14px}
 #storyStrip a{display:flex;align-items:center;gap:14px;border-top:2px solid var(--line);padding:12px 0 0;text-decoration:none;font-size:16px;line-height:1.45}
 #storyStrip a:hover{border-color:var(--ink)}
 #storyStrip a[aria-current]{border-color:var(--flame);font-weight:700}
@@ -299,7 +299,7 @@ table{font-size:15px}th,td{padding:6px 4px}
  .photo-lead{grid-template-columns:1fr;gap:14px}
  .story-copy h3{margin:6px 0 8px}
  .story-copy .story-quote{margin:-4px 0 14px;font-size:16px}
- #storyStrip{gap:10px}
+ #storyStrip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  #storyStrip a{display:block;font-size:14px;padding-top:7px}
  #storyStrip img{width:100%;max-width:none;margin-bottom:6px}
  #storyStrip time{font-size:12px}
@@ -437,6 +437,7 @@ details[open]:is(.brief,.event-item)>summary{align-items:start}
    <div class="notice" id="count"></div>
   </div>
   <section id="photos" aria-labelledby="photosTitle">
+   <span id="photos-funeral" class="story-anchor"></span><span id="photos-vigil" class="story-anchor"></span>
    <span id="photos-family" class="story-anchor"></span><span id="photos-manhattan" class="story-anchor"></span><span id="photos-london" class="story-anchor"></span><span id="photos-dublin" class="story-anchor"></span><span id="photos-sydney" class="story-anchor"></span><span id="photos-bridge" class="story-anchor"></span>
    <div class="photo-heading">
     <h2 id="photosTitle" data-i="photosNav">现场影像</h2>
@@ -982,8 +983,25 @@ $('q').addEventListener('input',resetEvPage);
 /* 影像与活动按日期、地点和城市关联。同城同日可能有多场。 */
 const vigilMap='Fort Hamilton Pkwy & 44th St, Brooklyn, NY';
 const vigilSource='https://commons.wikimedia.org/wiki/File:Community_Candlelight_Vigil_after_the_Killing_of_Jacky_Jie_Cai_Liang_-_Fort_Hamilton_Parkway,_Brooklyn,_New_York_City_-_2026-12-12_-_';
+const funeralSource='https://commons.wikimedia.org/wiki/File:Funeral_and_Community_Farewell_for_Jacky_Jie_Cai_Liang_in_Brooklyn_12-18-2026_-_';
 const stories=[
- {id:'photos',cid:'brooklyn',date:'2026-12-12',map:vigilMap,place:'纽约 · 布鲁克林',
+ {id:'photos-funeral',date:'2026-12-18',place:'纽约 · 布鲁克林',
+  label:'送别梁杰财',title:'白花簇拥着遗像，布鲁克林送别梁杰财',
+  intro:'12 月 18 日上午，人们带着鲜花来到万寿殡仪馆。街边，送行者举起写着“Justice for Jacky Liang”的横幅。仪式结束后，车队在警方护送下前往史泰登岛。',
+  outlet:'世界日报',url:'https://www.worldjournal.com/wj/story/121470/9949680',
+  more:[["ABC7 纽约台 · 葬礼回放","https://www.youtube.com/watch?v=XcYCRcAhqRw","ABC7 NY · Funeral replay"],["世界日报 · 吴继明致辞","https://www.worldjournal.com/wj/story/121470/9949718","World Journal · Jimmy Wu (Chinese)"],["amNewYork","https://www.amny.com/news/funeral-murdered-chef-jacky-liang-brooklyn/","amNewYork"]],
+  en:{place:'Brooklyn, NY',label:'A final farewell',title:'Brooklyn says goodbye to Jacky Liang',
+   intro:'On the morning of December 18, mourners brought flowers to Wan Shou Funeral Home. Along the street, people held up a “Justice for Jacky Liang” banner. After the service, police escorted the procession to Staten Island.',outlet:'World Journal (中文)'},
+  photos:[
+   {file:'brooklyn-1218-01.jpg',source:funeralSource+'01.jpg',caption:'白花环绕着梁杰财的遗像，殡仪馆外的栏杆上挂着悼念横幅。',en:{caption:'White flowers frame Jacky Liang’s portrait beside memorial banners outside the funeral home.'}},
+   {file:'brooklyn-1218-20.jpg',source:funeralSource+'20.jpg',caption:'街边的送行者展开写着“Justice for Jacky Liang”的横幅。',en:{caption:'Mourners along the street hold a banner reading “Justice for Jacky Liang.”'}},
+   {file:'brooklyn-1218-04.jpg',source:funeralSource+'04.jpg',caption:'纽约州长霍楚尔在万寿殡仪馆外致辞。',en:{caption:'New York Gov. Kathy Hochul speaks outside Wan Shou Funeral Home.'}},
+   {file:'brooklyn-1218-08.jpg',source:funeralSource+'08.jpg',caption:'纽约市长曼达尼在追悼仪式上发言。',en:{caption:'New York City Mayor Zohran Mamdani addresses the mourners.'}},
+   {file:'brooklyn-1218-19.jpg',source:funeralSource+'19.jpg',caption:'梁杰财的表弟吴继明在仪式上致辞。',en:{caption:'Jimmy Wu, Jacky Liang’s cousin, speaks at the service.'}},
+   {file:'brooklyn-1218-25.jpg',source:funeralSource+'25.jpg',caption:'纽约市警车在送葬车队前方开道。',en:{caption:'An NYPD vehicle leads the funeral procession.'}},
+   {file:'brooklyn-1218-26.jpg',source:funeralSource+'26.jpg',caption:'车顶上，梁杰财的照片被白花围绕。',en:{caption:'White flowers surround a portrait of Jacky Liang on a car in the procession.'}}
+  ]},
+ {id:'photos-vigil',cid:'brooklyn',date:'2026-12-12',map:vigilMap,place:'纽约 · 布鲁克林',
   label:'烛光追思会',title:'高架桥下，人们举起了梁杰财的照片',
   intro:'傍晚，布鲁克林的 Fort Hamilton Parkway 地铁站外，人们举起烛灯和白菊。梁杰财的表弟吴继明在追思会上唱了《每一个晚上》。',
   outlet:'世界日报',url:'https://www.worldjournal.com/wj/story/121470/9936942',
@@ -1081,13 +1099,13 @@ const photoCredit=p=>{
  const by=p.by||'Yang Li',lic=p.lic||'CC BY-SA 4.0';
  return '<a target="_blank" rel="noopener noreferrer" href="'+safeUrl(p.source)+'">© 2026 '+esc(by)+' · Wikimedia Commons</a> · <a target="_blank" rel="noopener noreferrer" href="'+licUrl[lic]+'">'+esc(lic)+'</a>'+(p.crop?' · '+t('cropped'):'');
 };
-const storyFromHash=()=>stories.findIndex(s=>'#'+s.id===location.hash);
-// 先展示各篇封面，再依次穿插各篇的其余照片。前三个封面索引与专题索引一致。
+const storyFromHash=()=>location.hash==='#photos'?0:stories.findIndex(s=>'#'+s.id===location.hash);
+// 先展示各篇封面，再依次穿插各篇的其余照片。各篇封面索引与专题索引一致。
 const slides=stories.flatMap((s,story)=>s.photos.map((p,frame)=>({story,frame,p}))).sort((a,b)=>a.frame-b.frame);
 let slideIndex=Math.max(0,storyFromHash()),storyIndex=slideIndex,photoIndex=0;
 const viewer=$('photoViewer');
 const slideIntervalMs=5000,fadeMs=650,motion=matchMedia('(prefers-reduced-motion: reduce)');
-let playing=!motion.matches,inView=!('IntersectionObserver' in window),timer=null,revision=0;
+let playing=!motion.matches&&storyFromHash()<0,inView=!('IntersectionObserver' in window),timer=null,revision=0;
 let reading=false,focused=false;
 function scheduleSlide(){
  const ticket=++revision;
@@ -1123,7 +1141,7 @@ function setPlayback(enabled){
  scheduleSlide();
 }
 $('storyPlay').onclick=()=>setPlayback(!playing);
-motion.addEventListener?.('change',()=>setPlayback(!motion.matches));
+motion.addEventListener?.('change',()=>setPlayback(!motion.matches&&storyFromHash()<0));
 document.addEventListener('visibilitychange',()=>scheduleSlide());
 viewer.addEventListener('close',()=>scheduleSlide());
 if('IntersectionObserver' in window){
@@ -1184,12 +1202,19 @@ function stepStory(delta){
 }
 $('storyPrev').onclick=()=>stepStory(-1);
 $('storyNext').onclick=()=>stepStory(1);
-addEventListener('hashchange',()=>{const i=storyFromHash();if(i>=0)displayStory(i)});
+// 通过链接选定一组照片后，留在该组，直到读者选择播放或切换。
+function selectLinkedStory(){
+ const i=storyFromHash();
+ if(i<0)return;
+ setPlayback(false);
+ displayStory(i);
+}
+addEventListener('hashchange',selectLinkedStory);
 // 自动换图不修改地址栏。再次点击当前锚点时，浏览器不会触发 hashchange。
 document.addEventListener('click',e=>{
  const link=e.target.closest('a[href^="#photos"]');
  if(link&&link.hash===location.hash&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
-  const i=storyFromHash();if(i>=0)displayStory(i);
+  selectLinkedStory();
  }
 });
 $('photos').addEventListener('keydown',e=>{
@@ -1262,7 +1287,10 @@ const render=()=>{
  if(ANIM&&!figsDone)$('figs').querySelectorAll('b').forEach(b=>b.textContent=numAt(b.dataset.v,0));
  renderCities();renderSide();draw();drawTL();
  
- $('caseRows').innerHTML=byDate(S.CASE,c=>c.d).map(c=>brief(L(c,'d'),L(c,'k'),L(c,'t'),src(L(c,'s')))).join('');
+ $('caseRows').innerHTML=byDate(S.CASE,c=>c.d).map(c=>{
+  const story=c.story&&stories.find(s=>s.id===c.story);
+  return brief(L(c,'d'),L(c,'k'),L(c,'t'),src(L(c,'s'))+(story?'<div class="story-links">'+storyJump(story)+'</div>':''));
+ }).join('');
  renderEv();renderPe();document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===ord));
  $('wRows').innerHTML=byDate(S.WORLD,w=>w.date).map(w=>{
   const id=w.pid||w.cid;
