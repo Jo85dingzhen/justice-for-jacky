@@ -1313,7 +1313,7 @@ const render=()=>{
   return brief(count,L(p,'t'),L(p,'d'),meta+' '+src(p.s),num?'':tag('unv'))}).join('');
  $('joinList').innerHTML=S.JOIN.map(g=>noteItem(L(g,'t'),g.s)).join('');
  ['caseRows','wRows','oRows','dRows','pRows','joinList'].forEach(clip);
- $('upd2').textContent=t('last')+S.UPDATED;
+ $('upd2').textContent=t('last')+(F.checked>S.UPDATED?F.checked:S.UPDATED);
 };
 /* 动效：数字从 0 数上去；版块进入视野时淡入；时间线和筹款条画出来 */
 function numAt(s,u){const m=/\d[\d,]*(?:\.\d+)?/.exec(s);if(!m)return s;const str=m[0],dec=(str.split('.')[1]||'').length,v=+str.replace(/,/g,'')*u;
