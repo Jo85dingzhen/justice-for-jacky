@@ -421,9 +421,21 @@ details[open]:is(.brief,.event-item)>summary{align-items:start}
 /* 社区宣传与纪念视频 */
 #promo{margin:18px 0 12px;padding:18px 0 22px;border-bottom:1px solid var(--ink)}
 #promoTitle{font-size:clamp(23px,2.3vw,30px);line-height:1.3;font-weight:900;letter-spacing:.04em;margin:0 0 16px}
-.promo-list{display:grid;gap:20px}
-.promo-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(20px,3vw,46px)}
-.promo-cover{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#161411;color:#fff;text-decoration:none}
+.promo-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,38px)}
+.promo-card{display:flex;flex-direction:column;gap:15px}
+.promo-copy{display:flex;flex-direction:column;flex:1}
+.promo-copy h3 a{text-decoration:none}
+.promo-copy h3 a:hover{text-decoration:underline}
+.promo-copy .promo-links{margin-top:auto;gap:10px 16px;font-size:15px}
+.tw-cover{display:grid;place-items:center;container-type:inline-size;background:radial-gradient(ellipse at 30% 20%,#544135,#30251e 56%,#151311)}
+.tw-paper{display:flex;flex-direction:column;justify-content:center;position:relative;width:75%;aspect-ratio:1.86;transform:rotate(-4deg);color:#392a20;padding:0 7%;background:linear-gradient(125deg,#f5ecd9,#eee3cc 60%,#e5d6bb);box-shadow:0 12px 23px #1009008c,1px 3px 0 #bfb194;transition:transform .25s}
+.tw-paper::after{content:"";position:absolute;inset:5% 3%;border:1px solid #8c78543d}
+.tw-postmark{position:absolute;right:7%;top:10%;width:14cqw;aspect-ratio:1;display:grid;align-content:center;border:3px double currentColor;border-radius:50%;transform:rotate(15deg);text-align:center;color:#97512e;font:600 1.6cqw/1.45 system-ui,sans-serif;letter-spacing:.04em}
+.tw-script{font:italic 8cqw/1.4 Georgia,serif}
+.tw-lines{height:1px;background:#aa987777;box-shadow:0 4cqw #aa987777,0 8cqw #aa987777;margin:1cqw 0 6cqw}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.tw-cover:hover .tw-paper{transform:rotate(-2deg) scale(1.025)}}
+@media(max-width:760px){.promo-list{grid-template-columns:1fr}.promo-card+.promo-card{border-top:1px solid var(--line);padding-top:20px}}
+.promo-cover{position:relative;display:block;width:100%;flex:none;aspect-ratio:16/9;overflow:hidden;background:#161411;color:#fff;text-decoration:none}
 .promo-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
 .promo-cover img[hidden]{display:none}
 .promo-cover:hover img{transform:scale(1.025)}
@@ -503,8 +515,24 @@ details[open]:is(.brief,.event-item)>summary{align-items:start}
   </section>
 
   <section id="promo" aria-labelledby="promoTitle">
-   <h2 id="promoTitle" data-i="promo.h">宣传与纪念视频</h2>
+   <h2 id="promoTitle" data-i="promo.h">宣传与纪念作品</h2>
    <div class="promo-list">
+    <article class="promo-card" id="taipei-letter">
+     <a class="promo-cover tw-cover" href="https://jackytw-mykiwlma.manus.space/" target="_blank" rel="noopener noreferrer" aria-labelledby="twTitle twRead">
+      <span class="tw-paper" aria-hidden="true"><span class="tw-postmark">TAIPEI<br>20 DEC 2026</span><span class="tw-script">Dear Jacky,</span><span class="tw-lines"></span></span>
+     </a>
+     <div class="promo-copy">
+      <div class="promo-meta sans" data-i="tw.meta">线上追思 · 台北</div>
+      <h3 id="twTitle"><a href="https://jackytw-mykiwlma.manus.space/" target="_blank" rel="noopener noreferrer" data-i="tw.title">給 Jacky 的信</a></h3>
+      <p data-i="tw.text">台北追思会团队为梁杰财写了一封信。你可以在线点一盏烛光，留下一句话，也可以翻看 12 月 20 日自由广场的现场照片和手写留言墙。</p>
+      <div class="promo-links sans">
+       <a class="btn pri" href="https://jackytw-mykiwlma.manus.space/vigil" target="_blank" rel="noopener noreferrer" data-i="tw.light">点烛留言</a>
+       <a id="twRead" href="https://jackytw-mykiwlma.manus.space/" target="_blank" rel="noopener noreferrer" data-i="tw.letter">读信</a>
+       <a href="https://jackytw-mykiwlma.manus.space/memorial" target="_blank" rel="noopener noreferrer" data-i="tw.album">现场照片与留言墙</a>
+       <a class="promo-source" href="https://www.threads.com/@huangjialing6/post/Dhk3gcJmPx1" target="_blank" rel="noopener noreferrer" data-i="tw.share">Threads 原帖</a>
+      </div>
+     </div>
+    </article>
     <article class="promo-card">
      <a class="promo-cover" href="https://www.youtube.com/watch?v=agEybYTkYEQ" target="_blank" rel="noopener noreferrer" aria-labelledby="promoVideoTitle promoWatch">
       <img src="https://i.ytimg.com/vi/agEybYTkYEQ/hqdefault.jpg" width="480" height="360" alt="R.I.P Jacky Liang" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.parentElement.classList.add('no-cover')">
@@ -548,7 +576,7 @@ details[open]:is(.brief,.event-item)>summary{align-items:start}
 </header>
 
 <nav class="scroll" aria-label="目录">
- <a href="#case" data-i="n.case">案情</a><a href="#photos" data-i="photosNav">现场影像</a><a href="#promo" data-i="promo.nav">宣传视频</a><a href="#events" data-i="n.events">全部活动</a><a href="#world" data-i="n.world">海外与侨团</a><a href="#official" data-i="n.official">官方表态</a><a href="#money" data-i="n.money">筹款</a><a href="#petitions" data-i="n.pet">请愿</a><a href="#people" data-i="n.people">公众人物</a><a href="#join" data-i="n.join">如何参与</a><a href="#method" data-i="n.method">关于本页</a>
+ <a href="#case" data-i="n.case">案情</a><a href="#photos" data-i="photosNav">现场影像</a><a href="#promo" data-i="promo.nav">纪念作品</a><a href="#events" data-i="n.events">全部活动</a><a href="#world" data-i="n.world">海外与侨团</a><a href="#official" data-i="n.official">官方表态</a><a href="#money" data-i="n.money">筹款</a><a href="#petitions" data-i="n.pet">请愿</a><a href="#people" data-i="n.people">公众人物</a><a href="#join" data-i="n.join">如何参与</a><a href="#method" data-i="n.method">关于本页</a>
 </nav>
 
 <section class="band sec" id="case"><div class="wrap">
@@ -669,7 +697,15 @@ const safeUrl=u=>/^(https?:\/\/|assets\/)/.test(String(u||''))?esc(u):'#';
 
 /* 语言 */
 const D={
- 'promo.h':['宣传与纪念视频','Awareness & memorial videos'],'promo.nav':['宣传视频','Awareness videos'],
+ 'promo.h':["宣传与纪念作品","Community tributes"],
+ 'promo.nav':["纪念作品","Tributes"],
+ 'tw.meta':["线上追思 · 台北","Online memorial · Taipei"],
+ 'tw.title':["給 Jacky 的信","A Letter to Jacky"],
+ 'tw.text':["台北追思会团队为梁杰财写了一封信。你可以在线点一盏烛光，留下一句话，也可以翻看 12 月 20 日自由广场的现场照片和手写留言墙。","The Taipei memorial team wrote this letter to Jacky Liang. Light a virtual candle, leave a message or browse photos and handwritten notes from the December 20 vigil at Liberty Square."],
+ 'tw.light':["点烛留言","Light a candle"],
+ 'tw.album':["现场照片与留言墙","Photos & message walls"],
+ 'tw.letter':["读信","Read the letter"],
+ 'tw.share':["Threads 原帖","Threads post"],
  'promo.meta':['YouTube · 12/30 收录','YouTube · Added Dec. 30'],
  'promo.desc':['由社区成员在 Threads 分享的悼念视频，帖文呼吁让更多人了解梁杰财事件并持续关注。','A memorial video shared by a community member on Threads, whose post calls for more people to learn about the Jacky Liang case and continue following it.'],
  'promo.watch':['在 YouTube 观看原视频','Watch the original video on YouTube'],
