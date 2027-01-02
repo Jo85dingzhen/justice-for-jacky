@@ -930,7 +930,7 @@ const drawTL=()=>{const W=tl.clientWidth,H=tl.clientHeight;if(!W||!TL.length)ret
  const tx=L0+(W-L0-R0)*((today-a)/span);
  if(tx>=L0&&tx<=W-R0)o+=`<line x1="${tx}" y1="${y-60}" x2="${tx}" y2="${y+46}" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="3 4"/><text x="${tx}" y="${y-66}" text-anchor="middle" style="font-size:13px">${t('today')}</text>`;
  TL.forEach((c,i)=>{const X=x(c.iso),upr=i%2===0,f=pd(c.iso)>today,ty=upr?y-22:y+36;
-  o+=`<g class="tl-n" style="--i:${i}"><title>${esc(c.d)} · ${esc(L(c,'k'))}</title><circle cx="${X}" cy="${y}" r="${f?7:5}" fill="${f?'#f26a1b':'currentColor'}"/><text x="${X}" y="${ty}" text-anchor="middle" font-weight="700">${esc(c.d.replace(/^2026-/,'').replace('-','/'))}</text><text x="${X}" y="${ty+(upr?-22:22)}" text-anchor="middle">${esc(L(c,'k'))}</text></g>`});
+  o+=`<g class="tl-n" style="--i:${i}"><title>${esc(c.d)} · ${esc(L(c,'k'))}</title><circle cx="${X}" cy="${y}" r="${f?7:5}" fill="${f?'#f26a1b':'currentColor'}"/><text x="${X}" y="${ty}" text-anchor="middle" font-weight="700">${esc(c.d.replace(/^\d{4}-/,'').replace('-','/'))}</text><text x="${X}" y="${ty+(upr?-22:22)}" text-anchor="middle">${esc(L(c,'k'))}</text></g>`});
  tl.innerHTML=o;
  // Keep the date scale and all dots. Prefer short labels when close together.
  const nodes=[...tl.querySelectorAll('.tl-n')],limits=[W,W];
